@@ -1,0 +1,19 @@
+{
+  "name": "TODO-nome-do-componente",
+  "type": "tutor",
+  "contract_version": "1.0",
+  "transport": "stdio",
+  "run": {
+    "command": "python -m agent",
+    "env": {
+      "_comentario": "Declare aqui as variáveis de ambiente do modelo base (ex.: chave/endpoint da API gratuita). NÃO versione segredos."
+    }
+  },
+  "tutor": {
+    "skills": ["tutor-explica", "tutor-simulado"],
+    "skills_opcionais": ["tutor-revisa"],
+    "base_model": "TODO (ex.: Qwen2.5-7B-Instruct local / Llama-3.1-8B-Instruct via API NVIDIA)",
+    "model_access": "TODO (local | api) — documentar no relatório",
+    "memory_format": "TODO (json | sqlite)"
+  }
+}

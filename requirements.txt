@@ -1,0 +1,13 @@
+# Trilha A — Agente Tutor. FIXE as versões (==) refletindo seu ambiente real (Seção 6.5).
+# Núcleo (obrigatório):
+mcp>=1.27,<2
+
+# Cliente do modelo base — escolha UMA via de acesso e fixe a versão:
+# openai>=1.0          # para APIs compatíveis com OpenAI (ex.: endpoint NVIDIA)
+# huggingface-hub      # para inferência via HF
+# transformers, torch  # para execução local do modelo 7-8B
+
+# RAG no lado do cliente (opcional — justifique a escolha no relatório):
+# langchain
+# llama-index
+# sentence-transformers   # reranking de chunks
