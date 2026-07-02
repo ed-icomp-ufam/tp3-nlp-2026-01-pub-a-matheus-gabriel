@@ -65,9 +65,19 @@ Defina o acesso ao **modelo base** por variável de ambiente. Para LM Studio
 local, copie `.env.example` para `.env` ou exporte:
 
 ```bash
+export LLM_PROVIDER="lmstudio"
 export LMSTUDIO_BASE_URL="http://localhost:1234/v1"
 export LMSTUDIO_API_KEY="lm-studio"
 export LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx"
+```
+
+Para usar a API da NVIDIA sem LM Studio:
+
+```bash
+export LLM_PROVIDER="nvidia"
+export NVIDIA_BASE_URL="https://integrate.api.nvidia.com/v1"
+export NVIDIA_API_KEY="sua-chave"
+export NVIDIA_MODEL="meta/llama-3.1-8b-instruct"
 ```
 
 Documente a escolha do modelo no relatório.
