@@ -1,6 +1,7 @@
 {
   "passed": true,
   "llm_enabled": true,
+  "deterministic_fallbacks": [],
   "cases": [
     {
       "name": "saudacao",
@@ -52,10 +53,8 @@
         "chunk-0004",
         "chunk-0005"
       ],
-      "errors": [
-        "LLM não seguiu o formato obrigatório; resposta determinística usada"
-      ],
-      "answer_excerpt": "Resposta curta:\nA precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S1]\n\nExplicação:\nA evidência recuperada pelo MCP indica que este ponto deve ser entendido a partir do trecho citado. Use a fonte [S1] como base principal.\n\nExemplo:\nPense no conceito como uma relação entre os elementos descritos no corpus, sem extrapolar além da fonte [S1].\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos (chunk_id=chunk-0"
+      "errors": [],
+      "answer_excerpt": "Resposta curta:\nPrecipitação é o processo pelo qual gotas de água caem da atmosfera, formando chuva, neve ou granizo.\n\nExplicação:\nA precipitação ocorre quando o vapor d'água na atmosfera condensa e atinge tamanho suficiente para cair sob ação da gravidade. Existem vários tipos principais de precipitação, incluindo precipitação convectiva (geralmente associada a tempestades), orográfica (ocorrendo quando ventos levam umidade contra uma montanha, fazendo com que ela caia como chuva) e frontal (oc"
     },
     {
       "name": "fontes_anteriores",
@@ -114,10 +113,8 @@
         "chunk-0003",
         "chunk-0002"
       ],
-      "errors": [
-        "LLM não seguiu o formato obrigatório; resposta determinística usada"
-      ],
-      "answer_excerpt": "Alternativa: A\n\nJustificativa curta:\nA alternativa deve ser escolhida apenas se corresponder ao trecho: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico (chunk_id=chunk-0001; tópicos=ciclo-hidrologico)"
+      "errors": [],
+      "answer_excerpt": "Alternativa: a) envolve evaporação e precipitação\nJustificativa curta: O ciclo hidrológico envolve evaporação e precipitação, conforme definido em [S1]. A evapotranspiração é mencionada como parte do ciclo, mas não é a única alternativa correta. A precipitação é detalhada em [S2], reforçando a presença nesse ciclo. A alternativa b) é incorreta, pois o ciclo hidrológico não é uma teoria musical.\nFontes: [S1], [S2]"
     },
     {
       "name": "revisa_pergunta",
@@ -144,9 +141,9 @@
         "chunk-0005"
       ],
       "errors": [
-        "LLM respondeu sem citação MCP válida; resposta determinística usada"
+        "LLM normalizado para o formato obrigatório"
       ],
-      "answer_excerpt": "Pergunta:\nExplique, com suas palavras, o ponto central sobre ciclo-hidrologico apresentado na fonte [S1].\n\nAvaliação:\nAinda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.\n\nLacunas percebidas:\nVerifique se sua resposta menciona: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nRecomendação de revisão:\nRevise ciclo-hidrologico usando passos curtos e compar"
+      "answer_excerpt": "Pergunta:\nQual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?\n\nAvaliação:\nAinda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.\n\nLacunas percebidas:\n1. Falta de informações sobre bacias hidrográficas e como elas se integram no ciclo hidrológico.\n2. Não foi mencionado o papel da evapotranspiração no ciclo.\n\nRecomendação de revisão:\nInclua informações sobre bacias hidrográficas, explicando como elas se formam e como contribuem p"
     },
     {
       "name": "revisa_avalia",
@@ -173,9 +170,9 @@
         "chunk-0005"
       ],
       "errors": [
-        "LLM respondeu sem citação MCP válida; resposta determinística usada"
+        "LLM normalizado para o formato obrigatório"
       ],
-      "answer_excerpt": "Pergunta:\nExplique, com suas palavras, o ponto central sobre ciclo-hidrologico apresentado na fonte [S1].\n\nAvaliação:\nSua resposta foi comparada com o trecho recuperado. Lacunas aparecem se ela não menciona os elementos centrais da fonte.\n\nLacunas percebidas:\nVerifique se sua resposta menciona: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nRecomendação de revisão:\nRevise ciclo-hidrologico"
+      "answer_excerpt": "Pergunta:\nExplique, com suas palavras, o ponto central sobre ciclo-hidrologico apresentado na fonte [S1].\n\nAvaliação: A resposta do aluno demonstra uma deficiência em entender o ciclo hidrológico, que é um conceito fundamental na hidrologia. O aluno não forneceu nenhuma informação ou definição sobre o ciclo hidrológico, indicando uma falta de conhecimento nesse tópico.\n\nLacunas percebidas: \n1. Definição do ciclo hidrológico.\n2. Componentes principais do ciclo (evaporação, condensação, precipitaç"
     }
   ],
   "memory_counts": {

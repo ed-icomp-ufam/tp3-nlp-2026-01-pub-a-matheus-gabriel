@@ -86,6 +86,16 @@ CASES = [
 ]
 
 
+def _llm_enabled() -> bool:
+    flag = os.getenv("TUTOR_USE_LLM")
+    if flag is not None:
+        return flag.strip().lower() not in {"0", "false", "no", "off"}
+    legacy = os.getenv("TUTOR_USE_LMSTUDIO")
+    if legacy is not None:
+        return legacy == "1"
+    return True
+
+
 def _case_checks(case: dict[str, Any], answer: str, state: dict[str, Any]) -> list[str]:
     failures = []
     if state.get("skill") != case["skill"]:
@@ -146,9 +156,21 @@ async def main() -> None:
                 }
             )
         counts = store.table_counts()
+    llm_enabled = _llm_enabled()
+    deterministic_fallbacks = [
+        {"case": item["name"], "errors": item["errors"]}
+        for item in results
+        if any("resposta determinística usada" in error for error in item["errors"])
+    ]
     report = {
-        "passed": all(item["passed"] for item in results) and counts["topic_mastery"] >= 1 and counts["frequent_doubts"] >= 1,
-        "llm_enabled": os.getenv("TUTOR_USE_LLM") == "1" or os.getenv("TUTOR_USE_LMSTUDIO") == "1",
+        "passed": (
+            all(item["passed"] for item in results)
+            and counts["topic_mastery"] >= 1
+            and counts["frequent_doubts"] >= 1
+            and (not llm_enabled or not deterministic_fallbacks)
+        ),
+        "llm_enabled": llm_enabled,
+        "deterministic_fallbacks": deterministic_fallbacks,
         "cases": results,
         "memory_counts": counts,
     }

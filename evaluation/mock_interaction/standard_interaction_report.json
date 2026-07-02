@@ -1,6 +1,7 @@
 {
   "passed": true,
   "llm_enabled": false,
+  "deterministic_fallbacks": [],
   "cases": [
     {
       "name": "saudacao",
