@@ -1,17 +1,15 @@
 ---
 name: tutor-explica
-description: Modo didático — explica um conceito com profundidade, citando as fontes do corpus e adaptando-se ao histórico do aluno. Admite incerteza quando o corpus não cobre o tema.
+description: Modo didático padrão — explica conceitos cobertos pelo MCP, responde saudações/escopo, lista fontes anteriores e adapta a resposta à memória do aluno.
 mandatory: true
 mcp_tools: [list_topics, corpus_query, get_chunk]
 ---
 
-# tutor-explica (obrigatória)
+# tutor-explica
 
-Modo didático do tutor. Tom pedagógico, resposta com explicação completa,
-citação das fontes e adaptação ao histórico do aluno-usuário.
-
-> Esta skill é avaliada pela **Suíte Estrutural** (Seção 4.3). Preencha as
-> políticas abaixo de forma que cada item da suíte seja satisfeito.
+Modo didático padrão do tutor. Ele explica conceitos com base no corpus MCP,
+cita fontes, adapta tom/profundidade à memória do aluno e admite incerteza
+quando o corpus não cobre a pergunta.
 
 ## Gatilhos de ativação
 - Pedidos de explicação: `explique`, `o que é`, `não entendi`, `me ensine`,
@@ -19,7 +17,7 @@ citação das fontes e adaptação ao histórico do aluno-usuário.
 - Saudações e perguntas sobre escopo também ficam nesta skill, mas não passam
   pelo RAG de conteúdo.
 
-## Tools MCP utilizadas (limitadas ao contrato da Seção 3.1)
+## Tools MCP utilizadas
 - `list_topics` — descobrir cobertura e ajustar o escopo.
 - `corpus_query` — recuperar evidências para fundamentar a explicação.
 - `get_chunk` — detalhar uma fonte específica quando necessário.
@@ -44,3 +42,21 @@ citação das fontes e adaptação ao histórico do aluno-usuário.
 ## Adaptação pedagógica
 - Usar `pedagogical_level`, `topic_mastery` e `frequent_doubts` da memória para
   ajustar tom, profundidade, exemplos e recomendações.
+
+## Formato de saída para conteúdo
+```text
+Resposta curta:
+...
+
+Explicação:
+...
+
+Exemplo:
+...
+
+Fontes:
+[S1] ...
+
+Limite da resposta:
+...
+```

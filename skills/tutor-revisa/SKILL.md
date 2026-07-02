@@ -1,15 +1,15 @@
 ---
 name: tutor-revisa
-description: (BÔNUS) Modo avaliativo — o tutor faz perguntas ao aluno a partir de um tópico da ementa, avalia a resposta, aponta lacunas e recomenda revisão.
+description: Modo de revisão ativa — faz perguntas, avalia respostas do aluno, aponta lacunas, recomenda revisão e atualiza a memória pedagógica.
 mandatory: false
 mcp_tools: [list_topics, corpus_query, get_chunk]
 ---
 
-# tutor-revisa (bônus)
+# tutor-revisa
 
 Modo avaliativo. O **tutor é quem pergunta**: a partir de um tópico da ementa,
 formula perguntas ao aluno, avalia a resposta dada, aponta lacunas e recomenda
-revisão. Skill plenamente funcional vale bônus (Seção 5).
+revisão.
 
 ## Gatilhos de ativação
 - `me avalie`
@@ -18,7 +18,7 @@ revisão. Skill plenamente funcional vale bônus (Seção 5).
 - `teste meu conhecimento`
 - `vamos revisar`
 
-## Tools MCP utilizadas (limitadas ao contrato da Seção 3.1)
+## Tools MCP utilizadas
 - `list_topics` — escolher um tópico de revisão.
 - `corpus_query` / `get_chunk` — gerar perguntas e avaliar respostas com base no corpus.
 
@@ -35,10 +35,14 @@ revisão. Skill plenamente funcional vale bônus (Seção 5).
 - Não usar conhecimento externo ao corpus MCP.
 
 ## Avaliação da resposta do aluno
+- Se o aluno só pede revisão, gerar pergunta e dizer que ainda não há resposta
+  avaliada.
 - Comparar a resposta do aluno com os chunks recuperados.
 - Apontar lacunas de forma curta.
 - Atualizar `topic_mastery` e `frequent_doubts` quando houver dificuldade.
-- Formato:
+- Normalizar pequenos desvios de formato do LLM preservando o texto gerado.
+
+## Formato de saída
 
 ```text
 Pergunta:
