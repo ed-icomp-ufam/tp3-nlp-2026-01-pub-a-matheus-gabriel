@@ -27,7 +27,7 @@ deste:
 
 ```bash
 # a partir da pasta que contém este repositório:
-git clone <URL-do-kit-compatibilidade> ../kit-compatibilidade
+git clone https://github.com/ed-icomp-ufam/kit-compatibilidade-tp3.git ../kit-compatibilidade-tp3
 ```
 
 Layout esperado:
@@ -35,18 +35,34 @@ Layout esperado:
 ```
 trabalhos/
 ├── <seu-repo-trilha-a>/   ← você está aqui
-└── kit-compatibilidade/   ← clonado ao lado
+└── kit-compatibilidade-tp3/   ← clonado ao lado
 ```
 
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate    # Python >= 3.10
+python3 -m venv .venv                                # Python >= 3.10
+source .venv/bin/activate
 pip install -r requirements.txt
+pip check
 ```
 
-Defina o acesso ao **modelo base** (open-source 7–8B, local ou API gratuita —
-ver Seção 3) por variável de ambiente; documente a escolha no relatório.
+Copie a configuração local do MCP e ajuste apenas se o kit tiver outro caminho:
+
+```bash
+cp agent/mcp_config.example.json agent/mcp_config.json
+```
+
+Defina o acesso ao **modelo base** por variável de ambiente. Para LM Studio
+local, copie `.env.example` para `.env` ou exporte:
+
+```bash
+export LMSTUDIO_BASE_URL="http://localhost:1234/v1"
+export LMSTUDIO_API_KEY="lm-studio"
+export LMSTUDIO_MODEL="qwen2.5-7b-instruct"
+```
+
+Documente a escolha do modelo no relatório.
 
 ## Desenvolvimento na Fase 1 (contra o mock)
 
@@ -56,7 +72,7 @@ cliente MCP do agente para o comando do mock em `agent/mcp_config.example.json`
 
 ```bash
 # subir o mock manualmente (opcional, para inspeção):
-( cd ../kit-compatibilidade && python -m agente_conteudo_mock )
+( cd ../kit-compatibilidade-tp3 && python -m agente_conteudo_mock )
 
 # rodar o tutor:
 python -m agent
@@ -70,7 +86,7 @@ disciplina retornada — sem hard-coding de disciplina ou de servidor.
 ```bash
 # 1.4 — conformidade do contrato contra o mock (rode a partir do kit;
 #        sem --target, usa o agente_conteudo_mock embutido):
-( cd ../kit-compatibilidade && \
+( cd ../kit-compatibilidade-tp3 && \
   python -m check_contract --json "$OLDPWD/evaluation/contract/report.json" )
 
 # 1.3 — Suíte Estrutural (~10 itens, skill tutor-explica) com o mock como conteúdo:

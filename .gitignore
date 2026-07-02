@@ -21,7 +21,9 @@ __pycache__/
 *.key
 secrets.json
 **/api_key*
-agent/mcp_config.json   # config local com caminhos/segredos; versione apenas o .example
+
+# Config local com caminhos/segredos; versione apenas o .example.
+agent/mcp_config.json
 
 # === Memória do aluno gerada em runtime (estado de execução) ===
 data/memory/
