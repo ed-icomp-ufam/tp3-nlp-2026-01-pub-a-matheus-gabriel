@@ -6,15 +6,19 @@
   "run": {
     "command": "python -m agent",
     "env": {
+      "LLM_PROVIDER": "lmstudio",
       "LMSTUDIO_BASE_URL": "http://localhost:1234/v1",
       "LMSTUDIO_API_KEY": "lm-studio",
-      "LMSTUDIO_MODEL": "qwen2.5-7b-instruct-mlx"
+      "LMSTUDIO_MODEL": "qwen2.5-7b-instruct-mlx",
+      "NVIDIA_BASE_URL": "https://integrate.api.nvidia.com/v1",
+      "NVIDIA_API_KEY": "",
+      "NVIDIA_MODEL": "meta/llama-3.1-8b-instruct"
     }
   },
   "tutor": {
     "skills": ["tutor-explica", "tutor-simulado", "tutor-revisa"],
-    "base_model": "Qwen2.5-7B-Instruct",
-    "model_access": "local via LM Studio OpenAI-compatible endpoint",
+    "base_model": "Qwen2.5-7B-Instruct or meta/llama-3.1-8b-instruct",
+    "model_access": "OpenAI-compatible endpoint via LM Studio or NVIDIA API",
     "memory_format": "sqlite",
     "orchestration": "LangGraph",
     "content_access": {
