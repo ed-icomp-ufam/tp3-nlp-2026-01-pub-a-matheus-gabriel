@@ -12,7 +12,6 @@ from typing import Any
 DEFAULT_DB_PATH = Path("data/memory/tutor_memory.sqlite")
 SCHEMA_PATH = Path(__file__).with_name("memory_schema.sql")
 MASTERY_LEVELS = {"unknown", "low", "medium", "high"}
-PEDAGOGICAL_LEVELS = {"unknown", "beginner", "intermediate", "advanced"}
 
 
 def _json(data: Any) -> str:
@@ -38,34 +37,18 @@ class MemoryStore:
         with self._connect() as conn:
             conn.executescript(schema)
 
-    def get_or_create_student(self, user_id: str, pedagogical_level: str = "unknown") -> dict[str, Any]:
-        if pedagogical_level not in PEDAGOGICAL_LEVELS:
-            raise ValueError(f"pedagogical_level inválido: {pedagogical_level}")
+    def get_or_create_student(self, user_id: str) -> dict[str, Any]:
         with self._connect() as conn:
             conn.execute(
                 """
-                INSERT INTO students (user_id, pedagogical_level)
-                VALUES (?, ?)
+                INSERT INTO students (user_id)
+                VALUES (?)
                 ON CONFLICT(user_id) DO NOTHING
                 """,
-                (user_id, pedagogical_level),
+                (user_id,),
             )
             row = conn.execute("SELECT * FROM students WHERE user_id = ?", (user_id,)).fetchone()
         return dict(row)
-
-    def set_pedagogical_level(self, user_id: str, pedagogical_level: str) -> None:
-        if pedagogical_level not in PEDAGOGICAL_LEVELS:
-            raise ValueError(f"pedagogical_level inválido: {pedagogical_level}")
-        self.get_or_create_student(user_id)
-        with self._connect() as conn:
-            conn.execute(
-                """
-                UPDATE students
-                   SET pedagogical_level = ?, updated_at = CURRENT_TIMESTAMP
-                 WHERE user_id = ?
-                """,
-                (pedagogical_level, user_id),
-            )
 
     def start_session(
         self,
@@ -259,7 +242,7 @@ class MemoryStore:
         discipline: str | None = None,
         topics: list[str] | None = None,
     ) -> dict[str, Any]:
-        student = self.get_or_create_student(user_id)
+        self.get_or_create_student(user_id)
         discipline_key = discipline or ""
         topic_filter = topics or []
         with self._connect() as conn:
@@ -293,11 +276,10 @@ class MemoryStore:
             doubts = [row for row in doubts if row["topic"] in wanted or not wanted]
         return {
             "user_id": user_id,
-            "pedagogical_level": student["pedagogical_level"],
             "topic_mastery": mastery,
             "frequent_doubts": doubts,
             "recent_messages": self.get_recent_messages(user_id, limit=6),
-            "memory_used": bool(mastery or doubts or student["pedagogical_level"] != "unknown"),
+            "memory_used": bool(mastery or doubts),
         }
 
     def table_counts(self) -> dict[str, int]:

@@ -422,8 +422,6 @@ def _answer_has_required_shape(skill: str, answer: str) -> bool:
 
 def _memory_signals(context: dict[str, Any]) -> list[str]:
     signals = []
-    if context.get("pedagogical_level") and context.get("pedagogical_level") != "unknown":
-        signals.append("pedagogical_level")
     if context.get("topic_mastery"):
         signals.append("topic_mastery")
     if context.get("frequent_doubts"):
