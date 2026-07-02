@@ -1,0 +1,58 @@
+"""Tutor state shared by LangGraph nodes."""
+
+from __future__ import annotations
+
+from typing import Any, TypedDict
+
+
+class TutorState(TypedDict, total=False):
+    user_id: str
+    session_id: str | None
+    user_input: str
+    skill: str
+    memory: dict[str, Any]
+    topics: dict[str, Any]
+    discipline: str | None
+    active_server: str | None
+    queries: list[str]
+    chunks: list[dict[str, Any]]
+    selected_evidence: list[dict[str, Any]]
+    prompt: list[dict[str, str]]
+    answer: str
+    citations: list[dict[str, Any]]
+    corpus_hash: str | None
+    errors: list[str]
+    tool_calls: list[dict[str, Any]]
+    model: dict[str, Any]
+    temperature: int
+    started_at: str
+    latency_ms: int
+    memory_signals_used: list[str]
+    seed: int | None
+
+
+def make_initial_state(user_id: str, user_input: str, session_id: str | None = None) -> TutorState:
+    return {
+        "user_id": user_id,
+        "session_id": session_id,
+        "user_input": user_input,
+        "skill": "",
+        "memory": {},
+        "topics": {},
+        "discipline": None,
+        "active_server": None,
+        "queries": [],
+        "chunks": [],
+        "selected_evidence": [],
+        "prompt": [],
+        "answer": "",
+        "citations": [],
+        "corpus_hash": None,
+        "errors": [],
+        "tool_calls": [],
+        "model": {},
+        "temperature": 0,
+        "latency_ms": 0,
+        "memory_signals_used": [],
+        "seed": None,
+    }

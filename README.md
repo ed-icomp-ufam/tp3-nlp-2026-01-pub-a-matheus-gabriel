@@ -19,6 +19,14 @@ manifest.json manifesto do componente (Seção 3.1) — preencher
 CHECKLIST.md  mapa requisito → onde foi cumprido (guia da correção)
 ```
 
+## Escopo congelado
+
+A entrada oficial do tutor é `python -m agent`. O agente deve permanecer
+agnóstico de domínio: não há disciplina, tópico ou servidor fixo no código. O
+conteúdo acadêmico vem exclusivamente das tools MCP `list_topics`,
+`corpus_query` e `get_chunk`; não há web search, scraping, fetch externo ou
+indexação própria do corpus.
+
 ## Pré-requisitos: clonar o Kit de Compatibilidade ao lado
 
 O `check_contract`, o `agente_conteudo_mock` e o `tutor_mock` vivem no **Kit de
@@ -59,7 +67,7 @@ local, copie `.env.example` para `.env` ou exporte:
 ```bash
 export LMSTUDIO_BASE_URL="http://localhost:1234/v1"
 export LMSTUDIO_API_KEY="lm-studio"
-export LMSTUDIO_MODEL="qwen2.5-7b-instruct"
+export LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx"
 ```
 
 Documente a escolha do modelo no relatório.

@@ -26,7 +26,15 @@ secrets.json
 agent/mcp_config.json
 
 # === Memória do aluno gerada em runtime (estado de execução) ===
-data/memory/
+data/memory/*.sqlite
+data/memory/*.sqlite-*
+data/memory/*.db
+data/memory/*.db-*
+
+# === Temporários de execução ===
+*.tmp
+*.log
+evaluation/structural/tutor_runs.jsonl
 
 # === Sistema ===
 .DS_Store
