@@ -142,12 +142,43 @@ class MemoryStore:
                   FROM messages m
                   JOIN sessions s ON s.session_id = m.session_id
                  WHERE s.user_id = ?
-                 ORDER BY m.created_at DESC
+                 ORDER BY m.created_at DESC, m.rowid DESC
                  LIMIT ?
                 """,
                 (user_id, limit),
             ).fetchall()
         return [dict(row) for row in reversed(rows)]
+
+    def get_last_answer_sources(self, user_id: str) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            answer = conn.execute(
+                """
+                SELECT m.message_id
+                  FROM messages m
+                  JOIN sessions s ON s.session_id = m.session_id
+                 WHERE s.user_id = ?
+                   AND m.role = 'assistant'
+                   AND EXISTS (
+                       SELECT 1 FROM answer_sources a
+                        WHERE a.answer_message_id = m.message_id
+                   )
+                 ORDER BY m.created_at DESC
+                 LIMIT 1
+                """,
+                (user_id,),
+            ).fetchone()
+            if answer is None:
+                return []
+            rows = conn.execute(
+                """
+                SELECT source_id, chunk_id, source_url, corpus_hash, evaluator_score, topic
+                  FROM answer_sources
+                 WHERE answer_message_id = ?
+                 ORDER BY source_id
+                """,
+                (answer["message_id"],),
+            ).fetchall()
+        return [dict(row) for row in rows]
 
     def update_topic_mastery(
         self,

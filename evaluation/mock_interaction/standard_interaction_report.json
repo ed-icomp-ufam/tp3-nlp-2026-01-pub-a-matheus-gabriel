@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "llm_enabled": false,
+  "cases": [
+    {
+      "name": "saudacao",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-explica",
+      "queries": [],
+      "tools": [
+        "list_topics"
+      ],
+      "chunks": [],
+      "errors": [],
+      "answer_excerpt": "Oi! Posso ajudar com Fundamentos de Hidrologia. Tópicos disponíveis: Ciclo Hidrológico, Precipitação, Bacias Hidrográficas. Envie uma dúvida, simulado ou pedido de revisão."
+    },
+    {
+      "name": "escopo",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-explica",
+      "queries": [],
+      "tools": [
+        "list_topics"
+      ],
+      "chunks": [],
+      "errors": [],
+      "answer_excerpt": "Posso ajudar com Fundamentos de Hidrologia. Tópicos disponíveis: Ciclo Hidrológico, Precipitação, Bacias Hidrográficas."
+    },
+    {
+      "name": "explica_precipitacao",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-explica",
+      "queries": [
+        "Explique precipitação",
+        "Explique precipitação Precipitação",
+        "precipitação"
+      ],
+      "tools": [
+        "list_topics",
+        "corpus_query",
+        "corpus_query",
+        "corpus_query",
+        "get_chunk",
+        "get_chunk",
+        "get_chunk"
+      ],
+      "chunks": [
+        "chunk-0003",
+        "chunk-0004",
+        "chunk-0005"
+      ],
+      "errors": [],
+      "answer_excerpt": "Resposta curta:\nA precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S1]\n\nExplicação:\nA evidência recuperada pelo MCP indica que este ponto deve ser entendido a partir do trecho citado. Use a fonte [S1] como base principal.\n\nExemplo:\nPense no conceito como uma relação entre os elementos descritos no corpus, sem extrapolar além da fonte [S1].\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos (chunk_id=chunk-0"
+    },
+    {
+      "name": "fontes_anteriores",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-explica",
+      "queries": [],
+      "tools": [
+        "list_topics"
+      ],
+      "chunks": [],
+      "errors": [],
+      "answer_excerpt": "Fontes da resposta anterior:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos (chunk_id=chunk-0003; tópicos=precipitacao)\n[S2] https://exemplo.org/hidrologia/pluviometria (chunk_id=chunk-0004; tópicos=precipitacao)\n[S3] https://exemplo.org/hidrologia/bacia-conceito (chunk_id=chunk-0005; tópicos=bacias-hidrograficas)"
+    },
+    {
+      "name": "fora_do_corpus",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-explica",
+      "queries": [
+        "Explique teoria musical barroca",
+        "barroca musical teoria"
+      ],
+      "tools": [
+        "list_topics",
+        "corpus_query",
+        "corpus_query"
+      ],
+      "chunks": [],
+      "errors": [
+        "evidência insuficiente"
+      ],
+      "answer_excerpt": "Não encontrei evidência suficiente no corpus conectado para responder com segurança."
+    },
+    {
+      "name": "simulado_objetiva",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-simulado",
+      "queries": [
+        "Modo ENADE: sobre ciclo hidrológico, escolha a alternativa correta. a) envolve evaporação e precipitação b) é teoria musical",
+        "Modo ENADE: sobre ciclo hidrológico, escolha a alternativa correta. a) envolve evaporação e precipitação b) é teoria musical Ciclo Hidrológico",
+        "alternativa ciclo correta enade envolve escolha evaporação hidrológico"
+      ],
+      "tools": [
+        "list_topics",
+        "corpus_query",
+        "corpus_query",
+        "corpus_query",
+        "get_chunk",
+        "get_chunk",
+        "get_chunk"
+      ],
+      "chunks": [
+        "chunk-0001",
+        "chunk-0003",
+        "chunk-0002"
+      ],
+      "errors": [],
+      "answer_excerpt": "Alternativa: A\n\nJustificativa curta:\nA alternativa deve ser escolhida apenas se corresponder ao trecho: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico (chunk_id=chunk-0001; tópicos=ciclo-hidrologico)"
+    },
+    {
+      "name": "revisa_pergunta",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-revisa",
+      "queries": [
+        "Quero revisar ciclo hidrológico",
+        "Quero revisar ciclo hidrológico Ciclo Hidrológico",
+        "ciclo hidrológico revisar"
+      ],
+      "tools": [
+        "list_topics",
+        "corpus_query",
+        "corpus_query",
+        "corpus_query",
+        "get_chunk",
+        "get_chunk",
+        "get_chunk"
+      ],
+      "chunks": [
+        "chunk-0001",
+        "chunk-0002",
+        "chunk-0005"
+      ],
+      "errors": [],
+      "answer_excerpt": "Pergunta:\nExplique, com suas palavras, o ponto central sobre ciclo-hidrologico apresentado na fonte [S1].\n\nAvaliação:\nAinda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.\n\nLacunas percebidas:\nVerifique se sua resposta menciona: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nRecomendação de revisão:\nRevise ciclo-hidrologico usando passos curtos e compar"
+    },
+    {
+      "name": "revisa_avalia",
+      "passed": true,
+      "failures": [],
+      "skill": "tutor-revisa",
+      "queries": [
+        "Me avalie: não sei responder ciclo hidrológico",
+        "Me avalie: não sei responder ciclo hidrológico Ciclo Hidrológico",
+        "avalie ciclo hidrológico responder sei"
+      ],
+      "tools": [
+        "list_topics",
+        "corpus_query",
+        "corpus_query",
+        "corpus_query",
+        "get_chunk",
+        "get_chunk",
+        "get_chunk"
+      ],
+      "chunks": [
+        "chunk-0001",
+        "chunk-0002",
+        "chunk-0005"
+      ],
+      "errors": [],
+      "answer_excerpt": "Pergunta:\nExplique, com suas palavras, o ponto central sobre ciclo-hidrologico apresentado na fonte [S1].\n\nAvaliação:\nSua resposta foi comparada com o trecho recuperado. Lacunas aparecem se ela não menciona os elementos centrais da fonte.\n\nLacunas percebidas:\nVerifique se sua resposta menciona: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nRecomendação de revisão:\nRevise ciclo-hidrologico"
+    }
+  ],
+  "memory_counts": {
+    "students": 1,
+    "sessions": 1,
+    "messages": 16,
+    "topic_mastery": 1,
+    "frequent_doubts": 1,
+    "answer_sources": 12
+  }
+}

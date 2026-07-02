@@ -11,7 +11,7 @@ SEED = 202601
 STOPWORDS = {
     "a", "ao", "aos", "as", "com", "como", "da", "de", "do", "dos", "e", "em", "esse",
     "essa", "este", "esta", "explique", "me", "o", "os", "para", "por", "que", "um", "uma",
-    "voce", "você", "sobre", "quero", "modo", "responda",
+    "voce", "você", "sobre", "quero", "modo", "responda", "não", "nao", "entendi",
 }
 _WORD = re.compile(r"[\wÀ-ÿ]+", re.UNICODE)
 _CITATION = re.compile(r"\[S(\d+)\]")
@@ -24,6 +24,16 @@ def tokenize(text: str) -> set[str]:
 def _topic_records(topics_data: dict[str, Any]) -> list[dict[str, Any]]:
     topics = topics_data.get("topics", topics_data if isinstance(topics_data, list) else [])
     return topics if isinstance(topics, list) else []
+
+
+def _matching_topic_ids(user_input: str, topics_data: dict[str, Any]) -> set[str]:
+    q_tokens = tokenize(user_input)
+    matches = set()
+    for topic in _topic_records(topics_data):
+        topic_text = " ".join(str(topic.get(key, "")) for key in ("topic_id", "name"))
+        if q_tokens & tokenize(topic_text):
+            matches.add(str(topic.get("topic_id", "")).lower())
+    return matches
 
 
 def plan_queries(user_input: str, topics_data: dict[str, Any]) -> list[str]:
@@ -71,11 +81,7 @@ def rerank_evidence(
     limit: int = 3,
 ) -> list[dict[str, Any]]:
     q_tokens = tokenize(user_input)
-    topic_names = {
-        str(topic.get("topic_id", "")).lower() for topic in _topic_records(topics_data or {})
-    } | {
-        str(topic.get("name", "")).lower() for topic in _topic_records(topics_data or {})
-    }
+    matching_topic_ids = _matching_topic_ids(user_input, topics_data or {})
     ranked: list[tuple[float, str, dict[str, Any]]] = []
     for chunk in chunks:
         text_tokens = tokenize(str(chunk.get("text", "")))
@@ -83,7 +89,7 @@ def rerank_evidence(
         overlap_score = overlap / max(len(q_tokens), 1)
         evaluator_score = float(chunk.get("evaluator_score") or chunk.get("score") or 0)
         chunk_topics = {str(topic).lower() for topic in chunk.get("topics", [])}
-        topic_score = 0.15 if overlap > 0 and chunk_topics & topic_names else 0.0
+        topic_score = 0.45 if matching_topic_ids and chunk_topics & matching_topic_ids else 0.0
         final_score = overlap_score + (evaluator_score * 0.25) + topic_score
         enriched = dict(chunk)
         enriched["score_final"] = round(final_score, 6)

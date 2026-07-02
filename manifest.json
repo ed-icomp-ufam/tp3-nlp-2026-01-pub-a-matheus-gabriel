@@ -7,6 +7,7 @@
     "command": "python -m agent",
     "env": {
       "LLM_PROVIDER": "lmstudio",
+      "TUTOR_USE_LLM": "0",
       "LMSTUDIO_BASE_URL": "http://localhost:1234/v1",
       "LMSTUDIO_API_KEY": "lm-studio",
       "LMSTUDIO_MODEL": "qwen2.5-7b-instruct-mlx",

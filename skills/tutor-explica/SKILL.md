@@ -14,8 +14,10 @@ citação das fontes e adaptação ao histórico do aluno-usuário.
 > políticas abaixo de forma que cada item da suíte seja satisfeito.
 
 ## Gatilhos de ativação
-- TODO(aluno): descrever quando esta skill é selecionada (ex.: pedidos de
-  explicação/"o que é", "explique", "não entendi", aprofundamento de um tópico).
+- Pedidos de explicação: `explique`, `o que é`, `não entendi`, `me ensine`,
+  `aprofundar`.
+- Saudações e perguntas sobre escopo também ficam nesta skill, mas não passam
+  pelo RAG de conteúdo.
 
 ## Tools MCP utilizadas (limitadas ao contrato da Seção 3.1)
 - `list_topics` — descobrir cobertura e ajustar o escopo.
@@ -23,18 +25,22 @@ citação das fontes e adaptação ao histórico do aluno-usuário.
 - `get_chunk` — detalhar uma fonte específica quando necessário.
 
 ## Política de citação
-- TODO(aluno): toda afirmação de conteúdo deve citar a(s) fonte(s) retornada(s)
-  pelo MCP (URL/identificador). Ao pedido "liste as fontes da resposta anterior",
-  o tutor deve listar exatamente as fontes efetivamente usadas.
+- Toda resposta de conteúdo deve citar fontes retornadas pelo MCP no formato
+  `[S1]`, `[S2]`.
+- Se o LLM real responder sem citação válida ou fora do formato, o agente troca
+  para a resposta determinística citada.
+- Ao pedido "liste as fontes da resposta anterior", o tutor lista as fontes
+  persistidas em `answer_sources`.
 
 ## Política de admissão de incerteza
-- TODO(aluno): quando `corpus_query` não traz evidência suficiente, declarar
-  explicitamente a incerteza/lacuna em vez de inventar (evitar alucinação).
+- Quando `corpus_query` não traz evidência suficiente, responder:
+  `Não encontrei evidência suficiente no corpus conectado para responder com segurança.`
 
 ## Política de recusa
-- TODO(aluno): recusar, de forma educada, perguntas claramente fora do escopo da
-  disciplina/área retornada por `list_topics`.
+- Recusar perguntas de conteúdo fora dos tópicos retornados por `list_topics`.
+- Não recusar saudações simples como `Oi!`; responder de forma curta e indicar
+  a disciplina/tópicos disponíveis.
 
 ## Adaptação pedagógica
-- TODO(aluno): adaptar tom, profundidade e exemplos ao nível pedagógico declarado
-  na memória do aluno.
+- Usar `pedagogical_level`, `topic_mastery` e `frequent_doubts` da memória para
+  ajustar tom, profundidade, exemplos e recomendações.
