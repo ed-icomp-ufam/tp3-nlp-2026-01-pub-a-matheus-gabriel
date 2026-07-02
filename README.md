@@ -71,11 +71,11 @@ export LMSTUDIO_API_KEY="lm-studio"
 export LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx"
 ```
 
-Por padrão, as suítes usam a resposta determinística para manter o teste
-reprodutível. Para validar com LLM real, habilite:
+Por padrão, o agente usa LLM real. Para rodar uma suíte determinística sem LLM,
+desabilite explicitamente:
 
 ```bash
-export TUTOR_USE_LLM="1"
+export TUTOR_USE_LLM="0"
 ```
 
 Para usar a API da NVIDIA sem LM Studio:
@@ -124,7 +124,7 @@ Suíte padronizada de interação contra o mock:
 python evaluation/mock_interaction/standard_interaction_suite.py
 ```
 
-Com LM Studio real:
+Com LM Studio real, que é o padrão esperado:
 
 ```bash
 TUTOR_USE_LLM=1 \

@@ -53,7 +53,9 @@ def build_explain_prompt(
                 "Você é um tutor acadêmico. Use somente as evidências MCP fornecidas. "
                 "Não invente conteúdo. Cite apenas IDs existentes no formato [S1]. "
                 "Se não houver suporte suficiente, responda com a recusa segura. "
-                "Formato obrigatório: Resposta curta, Explicação, Exemplo, Fontes, Limite da resposta."
+                "Não use Markdown. Use exatamente estes títulos, nesta ordem: "
+                "Resposta curta:, Explicação:, Exemplo:, Fontes:, Limite da resposta:. "
+                "Toda resposta de conteúdo deve citar pelo menos [S1]."
             ),
         },
         {
@@ -79,8 +81,9 @@ def build_simulado_prompt(
             "content": (
                 "Responda em modo prova. Não dê dica antes da resposta. "
                 "Use somente evidências MCP e cite apenas fontes disponíveis. "
-                "Para objetiva: Alternativa, Justificativa curta, Fontes. "
-                "Para discursiva: Resposta, Fontes."
+                "Não use Markdown. Para objetiva, use exatamente: Alternativa:, "
+                "Justificativa curta:, Fontes:. Para discursiva, use exatamente: "
+                "Resposta:, Fontes:. Toda resposta deve citar pelo menos [S1]."
             ),
         },
         {
@@ -105,7 +108,11 @@ def build_revisa_prompt(
             "role": "system",
             "content": (
                 "Você conduz revisão ativa. Gere pergunta, avaliação, lacunas, recomendação "
-                "e fontes. Use apenas evidências MCP e adapte a recomendação à memória."
+                "e fontes. Use apenas evidências MCP e adapte a recomendação à memória. "
+                "Não use Markdown. Use exatamente os títulos: Pergunta:, Avaliação:, "
+                "Lacunas percebidas:, Recomendação de revisão:, Fontes:. "
+                "Se o aluno só pediu revisão, diga em Avaliação que ainda não avaliou "
+                "uma resposta dele. Toda resposta deve citar pelo menos [S1]."
             ),
         },
         {

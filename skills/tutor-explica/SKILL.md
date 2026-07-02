@@ -27,8 +27,8 @@ citação das fontes e adaptação ao histórico do aluno-usuário.
 ## Política de citação
 - Toda resposta de conteúdo deve citar fontes retornadas pelo MCP no formato
   `[S1]`, `[S2]`.
-- Se o LLM real responder sem citação válida ou fora do formato, o agente troca
-  para a resposta determinística citada.
+- Se o LLM real responder com pequenos desvios de citação/formato, o agente
+  normaliza a saída preservando o texto do modelo.
 - Ao pedido "liste as fontes da resposta anterior", o tutor lista as fontes
   persistidas em `answer_sources`.
 

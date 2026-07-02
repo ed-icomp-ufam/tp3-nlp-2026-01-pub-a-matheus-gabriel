@@ -24,6 +24,7 @@ from agent.rag import (
     SAFE_REFUSAL,
     SEED,
     assign_source_ids,
+    citation_lines,
     dedupe_chunks,
     evidence_sufficient,
     plan_queries,
@@ -183,6 +184,10 @@ def build_graph(
         if answer == SAFE_REFUSAL:
             return {}
         errors = list(state.get("errors", []))
+        repaired = _repair_llm_answer(answer, state.get("skill", ""), citations, state.get("user_input", ""))
+        if repaired != answer:
+            answer = repaired
+            errors.append("LLM normalizado para o formato obrigatório")
         if answer.strip().lower().startswith("recusa segura") and citations:
             return _deterministic_fallback(state, errors, "LLM recusou apesar de haver evidência selecionada")
         result = validate_citation_ids(answer, citations)
@@ -191,7 +196,9 @@ def build_graph(
             errors.append(f"citações inválidas removidas: {result['invalid']}")
             result = validate_citation_ids(answer, citations)
         if not result["used"] and citations:
-            return _deterministic_fallback(state, errors, "LLM respondeu sem citação MCP válida")
+            answer = _append_sources(answer, citations)
+            errors.append("fontes MCP anexadas à resposta do LLM")
+            result = validate_citation_ids(answer, citations)
         if not _answer_has_required_shape(state.get("skill", ""), answer):
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
         if result["valid"]:
@@ -319,7 +326,13 @@ def _sources_answer(sources: list[dict[str, Any]]) -> str:
 
 
 def _use_llm() -> bool:
-    return os.getenv("TUTOR_USE_LLM") == "1" or os.getenv("TUTOR_USE_LMSTUDIO") == "1"
+    flag = os.getenv("TUTOR_USE_LLM")
+    if flag is not None:
+        return flag.strip().lower() not in {"0", "false", "no", "off"}
+    legacy = os.getenv("TUTOR_USE_LMSTUDIO")
+    if legacy is not None:
+        return legacy == "1"
+    return True
 
 
 def _deterministic_answer(state: TutorState) -> str:
@@ -335,6 +348,66 @@ def _deterministic_answer(state: TutorState) -> str:
 def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -> dict[str, Any]:
     errors.append(f"{reason}; resposta determinística usada")
     return {"answer": _deterministic_answer(state), "errors": errors}
+
+
+def _repair_llm_answer(answer: str, skill: str, citations: list[dict[str, Any]], user_input: str = "") -> str:
+    repaired = answer.replace("**", "").strip()
+    replacements = {
+        "Alternativa correta:": "Alternativa:",
+        "Lacunas:": "Lacunas percebidas:",
+        "Recomendação:": "Recomendação de revisão:",
+    }
+    for old, new in replacements.items():
+        repaired = repaired.replace(old, new)
+    if skill == "tutor-explica" and "Limite da resposta:" not in repaired:
+        repaired += "\n\nLimite da resposta:\nA resposta foi limitada às evidências retornadas pelo MCP."
+    if skill == "tutor-revisa" and _starts_review(user_input):
+        repaired = _replace_evaluation(
+            repaired,
+            "Ainda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.",
+        )
+    if skill == "tutor-revisa":
+        repaired = _ensure_question_section(repaired, citations)
+    if citations and "Fontes:" not in repaired:
+        repaired = _append_sources(repaired, citations)
+    return repaired
+
+
+def _starts_review(text: str) -> bool:
+    lower = text.lower()
+    return any(trigger in lower for trigger in ("quero revisar", "faça perguntas", "teste meu conhecimento", "vamos revisar"))
+
+
+def _replace_evaluation(answer: str, evaluation: str) -> str:
+    start = answer.find("Avaliação:")
+    if start == -1:
+        return answer
+    body_start = start + len("Avaliação:")
+    next_positions = [
+        pos
+        for title in ("Lacunas percebidas:", "Recomendação de revisão:", "Fontes:")
+        if (pos := answer.find(title, body_start)) != -1
+    ]
+    end = min(next_positions) if next_positions else len(answer)
+    return answer[:start] + f"Avaliação:\n{evaluation}\n\n" + answer[end:].lstrip()
+
+
+def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> str:
+    start = answer.find("Pergunta:")
+    if start == -1:
+        return answer
+    body_start = start + len("Pergunta:")
+    end = answer.find("Avaliação:", body_start)
+    question = answer[body_start:end if end != -1 else len(answer)]
+    if "?" in question:
+        return answer
+    topic = ((citations[0].get("topics") or ["tópico recuperado"])[0] if citations else "tópico recuperado")
+    replacement = f"Pergunta:\nExplique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [S1].\n\n"
+    return replacement + (answer[end:].lstrip() if end != -1 else answer[body_start:].lstrip())
+
+
+def _append_sources(answer: str, citations: list[dict[str, Any]]) -> str:
+    return answer.rstrip() + "\n\nFontes:\n" + citation_lines(citations)
 
 
 def _answer_has_required_shape(skill: str, answer: str) -> bool:

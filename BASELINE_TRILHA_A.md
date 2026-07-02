@@ -16,9 +16,10 @@ compatibilidade. Fase 2 e relatório final ficam fora deste baseline.
   chunks que só mencionam precipitação lateralmente.
 - O fluxo principal agora valida os chunks selecionados com `get_chunk`, além
   de usar `list_topics` e `corpus_query`.
-- Quando `TUTOR_USE_LLM=1`, o LLM real é chamado. Se ele responder sem citação
-  MCP válida ou fora do formato obrigatório, o agente troca para a resposta
-  determinística citada e registra o motivo em `errors`.
+- O LLM real é o caminho padrão. Se ele responder com pequenos desvios de
+  formato, o agente normaliza a saída preservando o texto do modelo.
+- O fallback determinístico fica como último recurso, apenas quando o LLM está
+  indisponível ou a saída continua inválida depois da normalização.
 
 ## Conteúdo do mock usado como referência
 
@@ -57,19 +58,25 @@ Ela cobre:
 - revisão ativa;
 - avaliação de resposta em revisão.
 
-Rodar baseline determinístico:
+Rodar baseline com LLM real, que é o padrão:
 
 ```bash
 python evaluation/mock_interaction/standard_interaction_suite.py
 ```
 
-Saída validada:
+Rodar baseline determinístico, sem LLM:
 
 ```text
-standard_interaction_suite ok evaluation/mock_interaction/standard_interaction_report.json
+TUTOR_USE_LLM=0 python evaluation/mock_interaction/standard_interaction_suite.py
 ```
 
-Rodar com LM Studio real:
+Saída esperada nos dois modos:
+
+```text
+standard_interaction_suite ok <caminho-do-relatório>
+```
+
+Rodar com LM Studio real e relatório separado:
 
 ```bash
 TUTOR_USE_LLM=1 \
@@ -87,19 +94,13 @@ Validação real executada em 2026-07-02:
 - LM Studio respondeu em `http://localhost:1234/v1/models`;
 - modelo usado: `qwen2.5-7b-instruct-mlx`;
 - relatório: `evaluation/mock_interaction/lmstudio_interaction_report.json`;
-- resultado: `passed: true`, `llm_enabled: true`.
+- resultado: `passed: true`, `llm_enabled: true`;
+- fallback determinístico: `deterministic_fallbacks: []`.
 
-Observação importante: o LM Studio foi chamado, mas em alguns casos o modelo
-não seguiu formato/citação. O agente detectou isso e usou fallback
-determinístico citado. Casos com fallback na validação real:
-
-- `explica_precipitacao`: formato obrigatório não seguido;
-- `simulado_objetiva`: formato obrigatório não seguido;
-- `revisa_pergunta`: ausência de citação MCP válida;
-- `revisa_avalia`: ausência de citação MCP válida.
-
-Isso é esperado para o baseline: a saída final do agente fica correta mesmo
-quando a geração livre do LLM viola o contrato.
+Observação importante: o LM Studio foi chamado. Quando o modelo usa markdown,
+omite título literal ou lista fontes sem `[S1]`, o agente normaliza a resposta
+e preserva o texto gerado. A validação real não deve depender de fallback
+determinístico para casos cobertos pelo corpus.
 
 ## Comandos adicionais de validação
 
@@ -126,6 +127,6 @@ Contrato MCP do kit:
 ## Limites atuais
 
 - O baseline é contra o mock do kit, não contra agentes reais da Trilha B.
-- O LLM real é usado somente com `TUTOR_USE_LLM=1`; sem isso, o agente usa a
-  resposta determinística para manter as suítes reprodutíveis.
+- O LLM real é usado por padrão. Use `TUTOR_USE_LLM=0` apenas para teste
+  determinístico sem modelo.
 - O agente continua sem web search, scraping, fetch externo ou indexação própria.

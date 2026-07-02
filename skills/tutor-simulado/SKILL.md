@@ -32,8 +32,8 @@ explícita do aluno.
 ## Política de citação
 - A justificativa deve citar apenas fontes MCP recuperadas e selecionadas na
   resposta atual.
-- Se o LLM real omitir citação ou citar ID inexistente, o agente troca para a
-  resposta determinística citada.
+- Se o LLM real omitir citação ou usar formato levemente diferente, o agente
+  normaliza a saída preservando o texto do modelo.
 
 ## Política de admissão de incerteza
 - Se o corpus não cobre a questão, responder com a recusa segura em vez de
