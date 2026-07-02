@@ -26,8 +26,15 @@ def _evidence_block(evidence: list[dict[str, Any]]) -> str:
 def _memory_block(memory: dict[str, Any]) -> str:
     if not memory or not memory.get("memory_used"):
         return "Sem sinais pedagógicos persistidos para esta resposta."
-    lines = [f"Nível pedagógico padrão: {memory.get('pedagogical_level', 'unknown')}."]
-    low_topics = [row["topic"] for row in memory.get("topic_mastery", []) if row.get("mastery_level") == "low"]
+    lines = []
+    mastery_rows = memory.get("topic_mastery", [])
+    if mastery_rows:
+        lines.append(
+            "Maestria por tópico: "
+            + "; ".join(f"{row['topic']}: {row['mastery_level']}" for row in mastery_rows[:4])
+            + "."
+        )
+    low_topics = [row["topic"] for row in mastery_rows if row.get("mastery_level") == "low"]
     if low_topics:
         lines.append("Tópicos com baixa familiaridade: " + ", ".join(low_topics[:4]) + ".")
     doubts = memory.get("frequent_doubts", [])
@@ -37,7 +44,7 @@ def _memory_block(memory: dict[str, Any]) -> str:
             + "; ".join(f"{row['topic']}: {row['doubt_summary']}" for row in doubts[:3])
             + "."
         )
-    return "\n".join(lines)
+    return "\n".join(lines) if lines else "Sem sinais pedagógicos persistidos para esta resposta."
 
 
 def build_explain_prompt(
@@ -131,9 +138,8 @@ def deterministic_explain_answer(user_input: str, evidence: list[dict[str, Any]]
         return SAFE_REFUSAL
     first = evidence[0]
     sid = first["source_id"]
-    simple = memory.get("memory_used") and (
-        memory.get("pedagogical_level") == "beginner"
-        or any(row.get("mastery_level") == "low" for row in memory.get("topic_mastery", []))
+    simple = memory.get("memory_used") and any(
+        row.get("mastery_level") == "low" for row in memory.get("topic_mastery", [])
     )
     prefix = "Em passos curtos: " if simple else ""
     recommendation = ""

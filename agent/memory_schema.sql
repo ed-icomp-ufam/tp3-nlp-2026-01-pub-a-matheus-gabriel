@@ -2,8 +2,6 @@ PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS students (
     user_id TEXT PRIMARY KEY,
-    pedagogical_level TEXT NOT NULL DEFAULT 'unknown'
-        CHECK (pedagogical_level IN ('unknown', 'beginner', 'intermediate', 'advanced')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

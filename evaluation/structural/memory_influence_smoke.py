@@ -30,7 +30,6 @@ async def main() -> None:
         store = MemoryStore(db_path)
         without, plain_state = await answer_with(store, "sem-memoria")
 
-        store.set_pedagogical_level("com-memoria", "beginner")
         store.update_topic_mastery(
             "com-memoria",
             discipline="Fundamentos de Hidrologia",

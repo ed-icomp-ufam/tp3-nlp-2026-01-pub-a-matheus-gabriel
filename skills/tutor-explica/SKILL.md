@@ -40,8 +40,8 @@ quando o corpus não cobre a pergunta.
   a disciplina/tópicos disponíveis.
 
 ## Adaptação pedagógica
-- Usar `pedagogical_level`, `topic_mastery` e `frequent_doubts` da memória para
-  ajustar tom, profundidade, exemplos e recomendações.
+- Usar `topic_mastery` e `frequent_doubts` da memória para ajustar tom,
+  profundidade, exemplos e recomendações por tópico.
 
 ## Formato de saída para conteúdo
 ```text
