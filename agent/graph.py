@@ -82,6 +82,8 @@ def build_graph(
         }
 
     async def plan_query(state: TutorState) -> dict[str, Any]:
+        if _is_greeting(state.get("user_input", "")) or _asks_scope(state.get("user_input", "")) or _asks_sources(state.get("user_input", "")):
+            return {"queries": []}
         return {"queries": plan_queries(state.get("user_input", ""), state.get("topics", {}))}
 
     async def retrieve_evidence(state: TutorState) -> dict[str, Any]:
@@ -98,10 +100,23 @@ def build_graph(
         return {"chunks": dedupe_chunks(chunks), "corpus_hash": corpus_hash, "errors": errors}
 
     async def rerank_evidence(state: TutorState) -> dict[str, Any]:
+        errors = list(state.get("errors", []))
         selected = rerank_chunks(state.get("user_input", ""), state.get("chunks", []), state.get("topics", {}), limit=3)
         if not evidence_sufficient(selected):
             selected = []
-        return {"selected_evidence": selected}
+        verified = []
+        for chunk in selected:
+            try:
+                data = await mcp_client.get_chunk(str(chunk.get("chunk_id", "")))
+                full = dict(chunk)
+                full.update(data.get("chunk", data))
+                full["score_final"] = chunk.get("score_final")
+                full["lexical_overlap"] = chunk.get("lexical_overlap")
+                verified.append(full)
+            except (MCPContractError, Exception) as exc:
+                errors.append(f"get_chunk falhou para '{chunk.get('chunk_id')}': {exc}")
+                verified.append(chunk)
+        return {"selected_evidence": verified, "errors": errors}
 
     async def build_prompt(state: TutorState) -> dict[str, Any]:
         citations = assign_source_ids(state.get("selected_evidence", []))
@@ -117,6 +132,27 @@ def build_graph(
     async def generate_answer(state: TutorState) -> dict[str, Any]:
         errors = list(state.get("errors", []))
         model = get_llm_config()
+        if _is_greeting(state.get("user_input", "")):
+            return {
+                "answer": _greeting_answer(state),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
+        if _asks_scope(state.get("user_input", "")):
+            return {
+                "answer": _scope_answer(state),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
+        if _asks_sources(state.get("user_input", "")):
+            return {
+                "answer": _sources_answer(memory.get_last_answer_sources(state["user_id"])),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
         if not state.get("selected_evidence"):
             return {
                 "answer": SAFE_REFUSAL,
@@ -124,7 +160,7 @@ def build_graph(
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors + ["evidência insuficiente"],
             }
-        if os.getenv("TUTOR_USE_LMSTUDIO") == "1":
+        if _use_llm():
             try:
                 llm = build_chat_model()
                 result = await llm.ainvoke(state.get("prompt", []))
@@ -135,21 +171,34 @@ def build_graph(
                     "errors": errors,
                 }
             except Exception as exc:
-                errors.append(f"LM Studio indisponível; resposta determinística usada: {exc}")
+                errors.append(f"LLM indisponível; resposta determinística usada: {exc}")
         answer = _deterministic_answer(state)
         return {"answer": answer, "model": model, "temperature": DEFAULT_TEMPERATURE, "errors": errors}
 
     async def validate_citations(state: TutorState) -> dict[str, Any]:
         answer = state.get("answer", "")
         citations = state.get("citations", [])
+        if _is_greeting(state.get("user_input", "")) or _asks_scope(state.get("user_input", "")) or _asks_sources(state.get("user_input", "")):
+            return {}
         if answer == SAFE_REFUSAL:
             return {}
-        result = validate_citation_ids(answer, citations)
-        if result["valid"]:
-            return {}
         errors = list(state.get("errors", []))
-        errors.append(f"citações inválidas removidas: {result['invalid']}")
-        return {"answer": strip_invalid_citations(answer, citations), "errors": errors}
+        if answer.strip().lower().startswith("recusa segura") and citations:
+            return _deterministic_fallback(state, errors, "LLM recusou apesar de haver evidência selecionada")
+        result = validate_citation_ids(answer, citations)
+        if result["invalid"]:
+            answer = strip_invalid_citations(answer, citations)
+            errors.append(f"citações inválidas removidas: {result['invalid']}")
+            result = validate_citation_ids(answer, citations)
+        if not result["used"] and citations:
+            return _deterministic_fallback(state, errors, "LLM respondeu sem citação MCP válida")
+        if not _answer_has_required_shape(state.get("skill", ""), answer):
+            return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
+        if result["valid"]:
+            if answer == state.get("answer", "") and errors == state.get("errors", []):
+                return {}
+            return {"answer": answer, "errors": errors}
+        return _deterministic_fallback(state, errors, "LLM manteve citações inválidas após correção")
 
     async def update_memory(state: TutorState) -> dict[str, Any]:
         session_id = state.get("session_id") or memory.start_session(
@@ -217,6 +266,62 @@ def _looks_like_objective_question(text: str) -> bool:
     return all(marker in text for marker in ("a)", "b)")) or "alternativa" in text
 
 
+def _clean_text(text: str) -> str:
+    return " ".join(text.strip().lower().strip("!?.,;:").split())
+
+
+def _is_greeting(text: str) -> bool:
+    return _clean_text(text) in {"oi", "olá", "ola", "bom dia", "boa tarde", "boa noite", "hello", "hi"}
+
+
+def _asks_scope(text: str) -> bool:
+    clean = _clean_text(text)
+    return any(word in clean for word in ("tópicos", "topicos", "assuntos", "conteúdos", "conteudos")) and any(
+        word in clean for word in ("quais", "qual", "cobre", "conhece", "sabe", "posso")
+    )
+
+
+def _asks_sources(text: str) -> bool:
+    clean = _clean_text(text)
+    return "fontes" in clean and any(word in clean for word in ("anterior", "última", "ultima", "usadas"))
+
+
+def _topic_names(state: TutorState) -> list[str]:
+    topics = state.get("topics", {}).get("topics", [])
+    return [str(topic.get("name") or topic.get("topic_id")) for topic in topics if isinstance(topic, dict)]
+
+
+def _greeting_answer(state: TutorState) -> str:
+    discipline = state.get("discipline") or "a disciplina conectada"
+    topics = ", ".join(_topic_names(state)[:3])
+    suffix = f" Tópicos disponíveis: {topics}." if topics else ""
+    return f"Oi! Posso ajudar com {discipline}.{suffix} Envie uma dúvida, simulado ou pedido de revisão."
+
+
+def _scope_answer(state: TutorState) -> str:
+    discipline = state.get("discipline") or "a disciplina conectada"
+    topics = _topic_names(state)
+    if not topics:
+        return f"O servidor MCP conectado informa a disciplina {discipline}, mas não retornou tópicos listáveis."
+    return "Posso ajudar com " + discipline + ". Tópicos disponíveis: " + ", ".join(topics) + "."
+
+
+def _sources_answer(sources: list[dict[str, Any]]) -> str:
+    if not sources:
+        return "Ainda não há fontes de uma resposta anterior nesta sessão."
+    lines = ["Fontes da resposta anterior:"]
+    for source in sources:
+        lines.append(
+            f"[{source['source_id']}] {source.get('source_url') or 'fonte sem URL'} "
+            f"(chunk_id={source.get('chunk_id')}; tópicos={source.get('topic')})"
+        )
+    return "\n".join(lines)
+
+
+def _use_llm() -> bool:
+    return os.getenv("TUTOR_USE_LLM") == "1" or os.getenv("TUTOR_USE_LMSTUDIO") == "1"
+
+
 def _deterministic_answer(state: TutorState) -> str:
     skill = state.get("skill")
     evidence = state.get("selected_evidence", [])
@@ -225,6 +330,21 @@ def _deterministic_answer(state: TutorState) -> str:
     if skill == "tutor-revisa":
         return deterministic_revisa_answer(state.get("user_input", ""), evidence, state.get("memory", {}))
     return deterministic_explain_answer(state.get("user_input", ""), evidence, state.get("memory", {}))
+
+
+def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -> dict[str, Any]:
+    errors.append(f"{reason}; resposta determinística usada")
+    return {"answer": _deterministic_answer(state), "errors": errors}
+
+
+def _answer_has_required_shape(skill: str, answer: str) -> bool:
+    if skill == "tutor-simulado":
+        if answer.strip().startswith("Alternativa:"):
+            return "Justificativa curta:" in answer and "Fontes:" in answer
+        return answer.strip().startswith("Resposta:") and "Fontes:" in answer
+    if skill == "tutor-revisa":
+        return all(part in answer for part in ("Pergunta:", "Avaliação:", "Lacunas", "Recomendação", "Fontes:"))
+    return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:", "Limite da resposta:"))
 
 
 def _memory_signals(context: dict[str, Any]) -> list[str]:

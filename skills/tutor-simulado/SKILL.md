@@ -20,25 +20,31 @@ explícita do aluno.
 > correta e taxa de alucinação.
 
 ## Gatilhos de ativação
-- TODO(aluno): descrever a detecção do formato ENADE (enunciado + alternativas,
-  ou comando discursivo) para ativar este modo.
+- Comandos como `modo ENADE`, `simulado`, `responda como prova` e `questão
+  discursiva`.
+- Questões com alternativas detectadas por marcadores como `a)`, `b)` ou pela
+  palavra `alternativa`.
 
 ## Tools MCP utilizadas (limitadas ao contrato da Seção 3.1)
 - `corpus_query` — fundamentar a alternativa/resposta nas fontes do corpus.
 - `get_chunk` — recuperar fonte específica para a justificativa.
 
 ## Política de citação
-- TODO(aluno): a justificativa deve apoiar-se em fontes do corpus efetivamente
-  recuperadas (proveniência), sem citar o que não foi usado.
+- A justificativa deve citar apenas fontes MCP recuperadas e selecionadas na
+  resposta atual.
+- Se o LLM real omitir citação ou citar ID inexistente, o agente troca para a
+  resposta determinística citada.
 
 ## Política de admissão de incerteza
-- TODO(aluno): se o corpus não cobre a questão, sinalizar a baixa confiança em
-  vez de fabricar justificativa.
+- Se o corpus não cobre a questão, responder com a recusa segura em vez de
+  fabricar justificativa.
 
 ## Política de recusa
-- TODO(aluno): permanecer no formato; não transformar a resposta em aula, a menos
-  que o aluno peça dicas/explicação depois.
+- Permanecer no formato de prova; não transformar a resposta em aula, a menos
+  que o aluno peça explicação depois.
 
 ## Formato de saída
-- TODO(aluno): fixar o template exato (ex.: `Alternativa: X\nJustificativa: ...`)
-  para permitir avaliação automática consistente.
+- Objetiva:
+  `Alternativa: X`, `Justificativa curta: ...`, `Fontes: [S1] ...`.
+- Discursiva:
+  `Resposta: ...`, `Fontes: [S1] ...`.

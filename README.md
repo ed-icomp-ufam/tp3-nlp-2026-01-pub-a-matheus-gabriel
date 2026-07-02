@@ -71,6 +71,13 @@ export LMSTUDIO_API_KEY="lm-studio"
 export LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx"
 ```
 
+Por padrão, as suítes usam a resposta determinística para manter o teste
+reprodutível. Para validar com LLM real, habilite:
+
+```bash
+export TUTOR_USE_LLM="1"
+```
+
 Para usar a API da NVIDIA sem LM Studio:
 
 ```bash
@@ -109,6 +116,24 @@ disciplina retornada — sem hard-coding de disciplina ou de servidor.
 
 # 1.3 — Suíte Estrutural (~10 itens, skill tutor-explica) com o mock como conteúdo:
 #   registre os resultados em evaluation/structural/
+```
+
+Suíte padronizada de interação contra o mock:
+
+```bash
+python evaluation/mock_interaction/standard_interaction_suite.py
+```
+
+Com LM Studio real:
+
+```bash
+TUTOR_USE_LLM=1 \
+LLM_PROVIDER=lmstudio \
+LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
+LMSTUDIO_API_KEY="lm-studio" \
+LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
+MOCK_INTERACTION_REPORT="evaluation/mock_interaction/lmstudio_interaction_report.json" \
+python evaluation/mock_interaction/standard_interaction_suite.py
 ```
 
 ## O que entregar (resumo — ver CHECKLIST.md)

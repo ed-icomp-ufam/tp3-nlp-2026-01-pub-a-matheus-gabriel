@@ -8,6 +8,7 @@
       "skill": "tutor-explica",
       "tools": [
         "corpus_query",
+        "get_chunk",
         "list_topics"
       ],
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -21,6 +22,7 @@
       "skill": "tutor-explica",
       "tools": [
         "corpus_query",
+        "get_chunk",
         "list_topics"
       ],
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",

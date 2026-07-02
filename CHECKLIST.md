@@ -4,7 +4,7 @@ Para cada requisito, indique **onde** foi cumprido (arquivo, função ou seção
 relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 
 ## Componente e contrato
-- [ ] `manifest.json` preenchido (tipo `tutor`, modelo base, skills, formato de memória) — _onde:_
+- [x] `manifest.json` preenchido (tipo `tutor`, modelo base, skills, formato de memória) — _onde: manifest.json_
 - [x] `check_contract` executado contra o servidor de conteúdo e salvo em `evaluation/contract/` — _onde: evaluation/contract/report.json; comando documentado em evaluation/contract/README.md_
 - [x] Cliente MCP versionado (`agent/mcp_config(.example).json`); sem hard-coding de disciplina/servidor — _onde: agent/mcp_config.example.json versionado; agent/mcp_config.json ignorado no .gitignore_
 - [x] Acesso ao conteúdo **exclusivamente** via contrato MCP; sem coleta externa (verificável por logs) — _onde: evaluation/structural/structural_eval.jsonl registra apenas list_topics/corpus_query; avaliação em evaluation/structural/run_structural_eval.py_
@@ -17,8 +17,8 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] Admissão explícita de incerteza quando o corpus não suporta a resposta — _onde: agent/graph.py retorna recusa segura quando selected_evidence está vazio ou insuficiente_
 
 ## Skills
-- [ ] `skills/tutor-explica/SKILL.md` (gatilhos, citação, incerteza, recusa, tools) — _onde:_
-- [ ] `skills/tutor-simulado/SKILL.md` (formato ENADE, sem dicas antes) — _onde:_
+- [x] `skills/tutor-explica/SKILL.md` (gatilhos, citação, incerteza, recusa, tools) — _onde: skills/tutor-explica/SKILL.md_
+- [x] `skills/tutor-simulado/SKILL.md` (formato ENADE, sem dicas antes) — _onde: skills/tutor-simulado/SKILL.md_
 - [x] (bônus) `skills/tutor-revisa/SKILL.md` plenamente funcional — _onde: agent/graph.py implementa fluxo tutor-revisa; agent/memory.py atualiza topic_mastery/frequent_doubts; skills/tutor-revisa/SKILL.md documenta a skill; evidência em evaluation/content/revisa_smoke.py_
 
 ## Avaliação
@@ -34,7 +34,7 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] `corpus_hash` do parceiro registrado nas execuções — _onde: agent/graph.py salva no TutorState; agent/memory.py salva em sessions/answer_sources; agent/logging_utils.py registra em JSONL_
 
 ## Entregáveis gerais
-- [ ] `README.md` com setup, execução e reprodução — _onde:_
+- [x] `README.md` com setup, execução e reprodução — _onde: README.md; baseline detalhado em BASELINE_TRILHA_A.md_
 - [x] `requirements.txt` com versões fixadas — _onde: requirements.txt; validado com pip install -r requirements.txt e pip check_
 - [ ] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde:_
 
