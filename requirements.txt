@@ -1,13 +1,19 @@
-# Trilha A — Agente Tutor. FIXE as versões (==) refletindo seu ambiente real (Seção 6.5).
-# Núcleo (obrigatório):
-mcp>=1.27,<2
+# Trilha A — Agente Tutor.
+# Versoes fixadas a partir do ambiente local de desenvolvimento.
 
-# Cliente do modelo base — escolha UMA via de acesso e fixe a versão:
-# openai>=1.0          # para APIs compatíveis com OpenAI (ex.: endpoint NVIDIA)
-# huggingface-hub      # para inferência via HF
-# transformers, torch  # para execução local do modelo 7-8B
+# Contrato e transporte MCP.
+mcp==1.28.1
 
-# RAG no lado do cliente (opcional — justifique a escolha no relatório):
-# langchain
-# llama-index
-# sentence-transformers   # reranking de chunks
+# Orquestracao do tutor e integracao com tools MCP.
+langgraph==1.2.7
+langchain==1.3.11
+langchain-mcp-adapters==0.3.0
+
+# Cliente OpenAI-compatible para LM Studio local.
+langchain-openai==1.3.3
+openai==2.44.0
+
+# Modelagem/configuracao e validacao local.
+pydantic==2.13.4
+python-dotenv==1.2.2
+pytest==9.1.1
