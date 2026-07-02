@@ -1,42 +1,189 @@
-"""Cliente MCP de conteúdo do tutor (stub).
-
-Conecta-se a um ou mais servidores MCP de conteúdo (o mock na Fase 1; agentes
-reais na Fase 2) e expõe as três tools do contrato (Seção 3.1) ao restante do
-agente. NÃO pode invocar coleta externa — apenas o contrato read-only.
-
-TODO(aluno): implementar a conexão real via mcp.client.stdio e a descoberta
-dinâmica de tópicos. Mantenha a configuração de servidores em
-`agent/mcp_config.json` (versionada), não hard-coded.
-"""
+"""Safe MCP content client facade."""
 
 from __future__ import annotations
 
+import json
+import shutil
+import sys
+from pathlib import Path
 from typing import Any
+
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_mcp_adapters.tools import load_mcp_tools
+
+
+ALLOWED_TOOLS = frozenset({"list_topics", "corpus_query", "get_chunk"})
+
+
+class MCPContractError(RuntimeError):
+    """Raised when an MCP tool returns an error envelope or invalid payload."""
+
+    def __init__(self, message: str, *, tool: str, server: str, detail: Any | None = None) -> None:
+        super().__init__(message)
+        self.tool = tool
+        self.server = server
+        self.detail = detail
 
 
 class ContentMCPClient:
-    """Fachada sobre uma sessão MCP com um servidor de conteúdo."""
+    """Facade exposing only the content-contract MCP tools."""
 
-    def __init__(self, config_path: str = "agent/mcp_config.json") -> None:
-        # TODO(aluno): carregar a lista de servidores do config (comando stdio).
-        self.config_path = config_path
+    def __init__(self, config_path: str | Path = "agent/mcp_config.json") -> None:
+        self.config_path = Path(config_path)
+        self.config: dict[str, Any] = {}
+        self.active_server = ""
+        self._client: MultiServerMCPClient | None = None
+        self._tool_names: set[str] = set()
+        self.tool_calls: list[dict[str, Any]] = []
 
     async def connect(self) -> None:
-        """Abre a sessão MCP (stdio) com o servidor de conteúdo configurado."""
-        # TODO(aluno): usar mcp.client.stdio.stdio_client + ClientSession.initialize().
-        raise NotImplementedError
+        self.config = self._load_config()
+        self.active_server = self._active_server_name(self.config)
+        connections = {
+            server["name"]: self._server_connection(server)
+            for server in self.config.get("servers", [])
+        }
+        self._client = MultiServerMCPClient(connections)
+        async with self._client.session(self.active_server) as session:
+            tools = await load_mcp_tools(session)
+        self._tool_names = {tool.name for tool in tools}
+        missing = ALLOWED_TOOLS - self._tool_names
+        if missing:
+            raise MCPContractError(
+                f"Servidor MCP não expõe tools obrigatórias: {sorted(missing)}",
+                tool="connect",
+                server=self.active_server,
+                detail={"available_tools": sorted(self._tool_names)},
+            )
+
+    def clear_tool_calls(self) -> None:
+        self.tool_calls.clear()
 
     async def list_topics(self) -> dict[str, Any]:
-        """Descobre os tópicos cobertos e o estado por tópico (configuração dinâmica)."""
-        # TODO(aluno): chamar a tool list_topics e devolver o envelope decodificado.
-        raise NotImplementedError
+        return await self._call_allowed_tool("list_topics", {})
 
-    async def corpus_query(self, query: str, k: int = 5, filters: dict | None = None) -> dict[str, Any]:
-        """Recupera os k chunks mais relevantes, com proveniência completa."""
-        # TODO(aluno): chamar corpus_query; aplicar reranking no cliente se desejar (justificar no relatório).
-        raise NotImplementedError
+    async def corpus_query(
+        self,
+        query: str,
+        k: int = 5,
+        filters: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        return await self._call_allowed_tool("corpus_query", {"query": query, "k": k, "filters": filters})
 
     async def get_chunk(self, chunk_id: str) -> dict[str, Any]:
-        """Recupera um chunk específico por id."""
-        # TODO(aluno): chamar get_chunk.
-        raise NotImplementedError
+        return await self._call_allowed_tool("get_chunk", {"chunk_id": chunk_id})
+
+    def _load_config(self) -> dict[str, Any]:
+        path = self.config_path
+        if not path.exists() and path.name == "mcp_config.json":
+            fallback = path.with_name("mcp_config.example.json")
+            if fallback.exists():
+                path = fallback
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("contract_version") != "1.0":
+            raise ValueError("agent/mcp_config.json deve declarar contract_version 1.0")
+        if not data.get("servers"):
+            raise ValueError("agent/mcp_config.json não define servidores MCP")
+        return data
+
+    def _active_server_name(self, config: dict[str, Any]) -> str:
+        names = [server["name"] for server in config.get("servers", [])]
+        active = config.get("active_server") or names[0]
+        if active not in names:
+            raise ValueError(f"active_server '{active}' não está em servers")
+        return active
+
+    def _server_connection(self, server: dict[str, Any]) -> dict[str, Any]:
+        if server.get("transport") != "stdio":
+            raise ValueError("A Trilha A espera transporte MCP stdio")
+        command = server["command"]
+        if command == "python" and shutil.which(command) is None:
+            command = sys.executable
+        cwd = server.get("cwd")
+        if cwd:
+            repo_root = self.config_path.resolve().parent.parent
+            cwd = str((repo_root / cwd).resolve()) if not Path(cwd).is_absolute() else cwd
+        return {
+            "transport": "stdio",
+            "command": command,
+            "args": server.get("args", []),
+            "cwd": cwd,
+        }
+
+    async def _call_allowed_tool(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
+        if name not in ALLOWED_TOOLS:
+            raise MCPContractError(
+                f"Tool MCP bloqueada pela allowlist: {name}",
+                tool=name,
+                server=self.active_server,
+            )
+        if self._client is None:
+            await self.connect()
+        assert self._client is not None
+        async with self._client.session(self.active_server) as session:
+            tools = {tool.name: tool for tool in await load_mcp_tools(session)}
+            if name not in tools:
+                raise MCPContractError(
+                    f"Tool MCP não disponível no servidor ativo: {name}",
+                    tool=name,
+                    server=self.active_server,
+                    detail={"available_tools": sorted(tools)},
+                )
+            result = await tools[name].ainvoke(args)
+        record = {
+            "tool": name,
+            "server": self.active_server,
+            "args": self._safe_args(args),
+        }
+        try:
+            data = self._decode_envelope(result, tool=name)
+            record["ok"] = True
+            return data
+        except MCPContractError as exc:
+            record["ok"] = False
+            record["error"] = exc.detail
+            raise
+        finally:
+            self.tool_calls.append(record)
+
+    def _decode_envelope(self, result: Any, *, tool: str) -> dict[str, Any]:
+        payload = result
+        if isinstance(result, list):
+            text_parts = [item.get("text", "") for item in result if isinstance(item, dict) and item.get("type") == "text"]
+            payload = "\n".join(text_parts).strip()
+        if isinstance(payload, str):
+            try:
+                payload = json.loads(payload)
+            except json.JSONDecodeError as exc:
+                raise MCPContractError(
+                    "Resposta MCP não é JSON válido",
+                    tool=tool,
+                    server=self.active_server,
+                    detail={"raw": payload[:500]},
+                ) from exc
+        if not isinstance(payload, dict) or "ok" not in payload:
+            raise MCPContractError(
+                "Resposta MCP não segue envelope {ok,data/error}",
+                tool=tool,
+                server=self.active_server,
+                detail=payload,
+            )
+        if payload["ok"] is True:
+            data = payload.get("data")
+            if not isinstance(data, dict):
+                raise MCPContractError(
+                    "Envelope MCP de sucesso não contém data como objeto",
+                    tool=tool,
+                    server=self.active_server,
+                    detail=payload,
+                )
+            return data
+        error = payload.get("error", {})
+        message = error.get("message", "Erro MCP sem mensagem") if isinstance(error, dict) else str(error)
+        raise MCPContractError(message, tool=tool, server=self.active_server, detail=error)
+
+    def _safe_args(self, args: dict[str, Any]) -> dict[str, Any]:
+        safe = dict(args)
+        if "query" in safe and isinstance(safe["query"], str):
+            safe["query"] = safe["query"][:240]
+        return safe

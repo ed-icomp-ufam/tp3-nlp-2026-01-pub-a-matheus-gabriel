@@ -1,51 +1,275 @@
-"""Memória do aluno-usuário (stub).
-
-Estado interno persistente por aluno-usuário (JSON ou SQLite): histórico de
-interações, dúvidas frequentes, tópicos com baixa compreensão aparente e nível
-pedagógico adotado. A memória DEVE influenciar a geração em interações futuras.
-Documente o formato escolhido no relatório.
-
-TODO(aluno): escolher e implementar a persistência (JSON simples ou SQLite).
-"""
+"""SQLite-backed student memory for the tutor."""
 
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+import sqlite3
+import uuid
 from pathlib import Path
+from typing import Any
 
 
-@dataclass
-class StudentMemory:
-    user_id: str
-    pedagogical_level: str = "indefinido"          # ex.: iniciante/intermediário/avançado
-    interactions: list[dict] = field(default_factory=list)
-    frequent_doubts: list[str] = field(default_factory=list)
-    low_comprehension_topics: list[str] = field(default_factory=list)
+DEFAULT_DB_PATH = Path("data/memory/tutor_memory.sqlite")
+SCHEMA_PATH = Path(__file__).with_name("memory_schema.sql")
+MASTERY_LEVELS = {"unknown", "low", "medium", "high"}
+PEDAGOGICAL_LEVELS = {"unknown", "beginner", "intermediate", "advanced"}
 
-    # TODO(aluno): adicionar campos que o seu tutor realmente usa na geração.
+
+def _json(data: Any) -> str:
+    return json.dumps(data if data is not None else {}, ensure_ascii=False, sort_keys=True)
 
 
 class MemoryStore:
-    """Persistência simples por aluno-usuário. Troque por SQLite se preferir."""
+    """Persistence layer for sessions, messages, mastery and answer sources."""
 
-    def __init__(self, base_dir: str = "data/memory") -> None:
-        self.base = Path(base_dir)
-        self.base.mkdir(parents=True, exist_ok=True)
+    def __init__(self, db_path: str | Path = DEFAULT_DB_PATH) -> None:
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._initialize()
 
-    def _path(self, user_id: str) -> Path:
-        return self.base / f"{user_id}.json"
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        return conn
 
-    def load(self, user_id: str) -> StudentMemory:
-        path = self._path(user_id)
-        if path.exists():
-            return StudentMemory(**json.loads(path.read_text(encoding="utf-8")))
-        return StudentMemory(user_id=user_id)
+    def _initialize(self) -> None:
+        schema = SCHEMA_PATH.read_text(encoding="utf-8")
+        with self._connect() as conn:
+            conn.executescript(schema)
 
-    def save(self, memory: StudentMemory) -> None:
-        self._path(memory.user_id).write_text(
-            json.dumps(asdict(memory), ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+    def get_or_create_student(self, user_id: str, pedagogical_level: str = "unknown") -> dict[str, Any]:
+        if pedagogical_level not in PEDAGOGICAL_LEVELS:
+            raise ValueError(f"pedagogical_level inválido: {pedagogical_level}")
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO students (user_id, pedagogical_level)
+                VALUES (?, ?)
+                ON CONFLICT(user_id) DO NOTHING
+                """,
+                (user_id, pedagogical_level),
+            )
+            row = conn.execute("SELECT * FROM students WHERE user_id = ?", (user_id,)).fetchone()
+        return dict(row)
 
-    # TODO(aluno): métodos para atualizar a memória após cada interação e para
-    # injetar o estado relevante no prompt da próxima resposta.
+    def set_pedagogical_level(self, user_id: str, pedagogical_level: str) -> None:
+        if pedagogical_level not in PEDAGOGICAL_LEVELS:
+            raise ValueError(f"pedagogical_level inválido: {pedagogical_level}")
+        self.get_or_create_student(user_id)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE students
+                   SET pedagogical_level = ?, updated_at = CURRENT_TIMESTAMP
+                 WHERE user_id = ?
+                """,
+                (pedagogical_level, user_id),
+            )
+
+    def start_session(
+        self,
+        user_id: str,
+        *,
+        active_server: str | None = None,
+        discipline: str | None = None,
+        corpus_hash: str | None = None,
+    ) -> str:
+        self.get_or_create_student(user_id)
+        session_id = str(uuid.uuid4())
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO sessions (session_id, user_id, active_server, discipline, corpus_hash)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (session_id, user_id, active_server, discipline, corpus_hash),
+            )
+        return session_id
+
+    def update_session_context(
+        self,
+        session_id: str,
+        *,
+        active_server: str | None = None,
+        discipline: str | None = None,
+        corpus_hash: str | None = None,
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE sessions
+                   SET active_server = COALESCE(?, active_server),
+                       discipline = COALESCE(?, discipline),
+                       corpus_hash = COALESCE(?, corpus_hash)
+                 WHERE session_id = ?
+                """,
+                (active_server, discipline, corpus_hash, session_id),
+            )
+
+    def end_session(self, session_id: str) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE sessions SET ended_at = CURRENT_TIMESTAMP WHERE session_id = ?",
+                (session_id,),
+            )
+
+    def save_message(
+        self,
+        session_id: str,
+        *,
+        role: str,
+        content: str,
+        skill: str | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> str:
+        message_id = str(uuid.uuid4())
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO messages (message_id, session_id, role, skill, content, metadata_json)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (message_id, session_id, role, skill, content, _json(metadata)),
+            )
+        return message_id
+
+    def get_recent_messages(self, user_id: str, limit: int = 8) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT m.*
+                  FROM messages m
+                  JOIN sessions s ON s.session_id = m.session_id
+                 WHERE s.user_id = ?
+                 ORDER BY m.created_at DESC
+                 LIMIT ?
+                """,
+                (user_id, limit),
+            ).fetchall()
+        return [dict(row) for row in reversed(rows)]
+
+    def update_topic_mastery(
+        self,
+        user_id: str,
+        *,
+        discipline: str | None,
+        topic: str,
+        mastery_level: str,
+        evidence: str | None = None,
+    ) -> None:
+        if mastery_level not in MASTERY_LEVELS:
+            raise ValueError(f"mastery_level inválido: {mastery_level}")
+        self.get_or_create_student(user_id)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO topic_mastery (user_id, discipline, topic, mastery_level, evidence)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(user_id, discipline, topic) DO UPDATE SET
+                    mastery_level = excluded.mastery_level,
+                    evidence = excluded.evidence,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (user_id, discipline or "", topic, mastery_level, evidence),
+            )
+
+    def register_frequent_doubt(
+        self,
+        user_id: str,
+        *,
+        discipline: str | None,
+        topic: str,
+        doubt_summary: str,
+    ) -> None:
+        self.get_or_create_student(user_id)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO frequent_doubts (user_id, discipline, topic, doubt_summary, count)
+                VALUES (?, ?, ?, ?, 1)
+                ON CONFLICT(user_id, discipline, topic, doubt_summary) DO UPDATE SET
+                    count = count + 1,
+                    last_seen_at = CURRENT_TIMESTAMP
+                """,
+                (user_id, discipline or "", topic, doubt_summary),
+            )
+
+    def save_answer_sources(self, answer_message_id: str, citations: list[dict[str, Any]]) -> None:
+        with self._connect() as conn:
+            for citation in citations:
+                topics = citation.get("topics") or []
+                topic = ", ".join(topics) if isinstance(topics, list) else str(topics)
+                conn.execute(
+                    """
+                    INSERT INTO answer_sources (
+                        answer_source_id, answer_message_id, source_id, chunk_id, source_url,
+                        corpus_hash, evaluator_score, topic, metadata_json
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        str(uuid.uuid4()),
+                        answer_message_id,
+                        citation.get("source_id"),
+                        citation.get("chunk_id"),
+                        citation.get("source_url"),
+                        citation.get("corpus_hash"),
+                        citation.get("evaluator_score"),
+                        topic,
+                        _json(citation),
+                    ),
+                )
+
+    def get_prompt_context(
+        self,
+        user_id: str,
+        *,
+        discipline: str | None = None,
+        topics: list[str] | None = None,
+    ) -> dict[str, Any]:
+        student = self.get_or_create_student(user_id)
+        discipline_key = discipline or ""
+        topic_filter = topics or []
+        with self._connect() as conn:
+            mastery_rows = conn.execute(
+                """
+                SELECT topic, mastery_level, evidence, updated_at
+                  FROM topic_mastery
+                 WHERE user_id = ?
+                   AND (? = '' OR discipline = ?)
+                 ORDER BY updated_at DESC
+                 LIMIT 12
+                """,
+                (user_id, discipline_key, discipline_key),
+            ).fetchall()
+            doubt_rows = conn.execute(
+                """
+                SELECT topic, doubt_summary, count, last_seen_at
+                  FROM frequent_doubts
+                 WHERE user_id = ?
+                   AND (? = '' OR discipline = ?)
+                 ORDER BY count DESC, last_seen_at DESC
+                 LIMIT 8
+                """,
+                (user_id, discipline_key, discipline_key),
+            ).fetchall()
+        mastery = [dict(row) for row in mastery_rows]
+        doubts = [dict(row) for row in doubt_rows]
+        if topic_filter:
+            wanted = set(topic_filter)
+            mastery = [row for row in mastery if row["topic"] in wanted or not wanted]
+            doubts = [row for row in doubts if row["topic"] in wanted or not wanted]
+        return {
+            "user_id": user_id,
+            "pedagogical_level": student["pedagogical_level"],
+            "topic_mastery": mastery,
+            "frequent_doubts": doubts,
+            "recent_messages": self.get_recent_messages(user_id, limit=6),
+            "memory_used": bool(mastery or doubts or student["pedagogical_level"] != "unknown"),
+        }
+
+    def table_counts(self) -> dict[str, int]:
+        tables = ["students", "sessions", "messages", "topic_mastery", "frequent_doubts", "answer_sources"]
+        with self._connect() as conn:
+            return {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] for table in tables}

@@ -1,0 +1,15 @@
+{
+  "_comentario": "Copie para agent/mcp_config.json e ajuste. Esta config é o ponto de acoplamento versionado: o agente NÃO deve ter servidor/disciplina hard-coded no código.",
+  "contract_version": "1.0",
+  "active_server": "conteudo-fase1-mock",
+  "servers": [
+    {
+      "name": "conteudo-fase1-mock",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "agente_conteudo_mock"],
+      "cwd": "../kit-compatibilidade-tp3"
+    }
+  ],
+  "_fase2": "Na Fase 2, substitua/adicione os comandos de execução dos DOIS agentes de conteúdo sorteados (ver o manifest.json de cada parceiro)."
+}

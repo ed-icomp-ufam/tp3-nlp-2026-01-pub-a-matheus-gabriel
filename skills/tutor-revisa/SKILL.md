@@ -12,21 +12,47 @@ formula perguntas ao aluno, avalia a resposta dada, aponta lacunas e recomenda
 revisão. Skill plenamente funcional vale bônus (Seção 5).
 
 ## Gatilhos de ativação
-- TODO(aluno): ex.: "me avalie", "quero revisar X", início de sessão de revisão.
+- `me avalie`
+- `quero revisar`
+- `faça perguntas`
+- `teste meu conhecimento`
+- `vamos revisar`
 
 ## Tools MCP utilizadas (limitadas ao contrato da Seção 3.1)
 - `list_topics` — escolher um tópico de revisão.
 - `corpus_query` / `get_chunk` — gerar perguntas e avaliar respostas com base no corpus.
 
 ## Política de citação
-- TODO(aluno): ao apontar lacunas, referenciar as fontes que sustentam a correção.
+- Ao apontar lacunas, citar apenas fontes recuperadas pelo MCP no formato `[S1]`.
+- Não citar fonte que não esteja na resposta atual.
 
 ## Política de admissão de incerteza
-- TODO(aluno): declarar quando não há base no corpus para avaliar uma resposta.
+- Se o corpus não retornar evidência útil, responder:
+  `Não encontrei evidência suficiente no corpus conectado para responder com segurança.`
 
 ## Política de recusa
-- TODO(aluno): manter-se no tópico/escopo da ementa retornada por `list_topics`.
+- Manter a revisão dentro dos tópicos descobertos via `list_topics`.
+- Não usar conhecimento externo ao corpus MCP.
 
 ## Avaliação da resposta do aluno
-- TODO(aluno): definir como pontuar/diagnosticar a resposta e atualizar a memória
-  (tópicos com baixa compreensão).
+- Comparar a resposta do aluno com os chunks recuperados.
+- Apontar lacunas de forma curta.
+- Atualizar `topic_mastery` e `frequent_doubts` quando houver dificuldade.
+- Formato:
+
+```text
+Pergunta:
+...
+
+Avaliação:
+...
+
+Lacunas percebidas:
+...
+
+Recomendação de revisão:
+...
+
+Fontes:
+[S1] ...
+```
