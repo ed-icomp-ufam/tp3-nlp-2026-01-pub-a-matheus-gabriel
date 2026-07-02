@@ -34,7 +34,7 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] `corpus_hash` do parceiro registrado nas execuções — _onde: agent/graph.py salva no TutorState; agent/memory.py salva em sessions/answer_sources; agent/logging_utils.py registra em JSONL_
 
 ## Entregáveis gerais
-- [x] `README.md` com setup, execução e reprodução — _onde: README.md; baseline detalhado em BASELINE_TRILHA_A.md_
+- [x] `README.md` com setup, execução e reprodução — _onde: README.md_
 - [x] `requirements.txt` com versões fixadas — _onde: requirements.txt; validado com pip install -r requirements.txt e pip check_
 - [ ] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde:_
 
