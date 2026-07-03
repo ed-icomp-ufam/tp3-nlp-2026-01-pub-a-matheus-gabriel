@@ -85,11 +85,25 @@ async def main() -> None:
         pending_review_action="answer",
         topic_context={"topic_name": "Ciclo Hidrológico"},
     )
+    hint = deterministic_revisa_answer(
+        "me dá uma dica",
+        EVIDENCE,
+        {},
+        session_context=SESSION_CONTEXT,
+        pending_review_action="hint",
+        topic_context={"topic_name": "Ciclo Hidrológico"},
+    )
     assert "O que ajustar:" in partial and "infiltração" in partial
     assert "Resposta esperada:" in partial and "energia solar" in partial and "gravidade" in partial
     assert EVIDENCE[0]["text"] not in partial
     assert "O que ajustar:" not in complete
     assert "Ainda não apareceu uma ideia correta" in weak
+    assert hint.startswith("Dica:")
+    assert "Pense nos termos centrais" not in hint
+    assert SESSION_CONTEXT["pending_review"]["question"] not in hint
+    assert "movimento contínuo da água" in hint
+    assert "evaporação" in hint or "condensação" in hint
+    assert "Fontes:" not in hint and "[S1]" not in hint
     print("revisa_smoke ok", counts)
 
 

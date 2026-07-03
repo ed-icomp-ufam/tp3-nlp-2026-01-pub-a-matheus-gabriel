@@ -46,6 +46,9 @@ revisão.
   revisão pendente.
 - Se a próxima mensagem pedir dica, responder com uma dica curta e manter a
   revisão pendente.
+- A dica deve usar os critérios esperados como pistas parciais: apontar a ideia
+  central ou no máximo dois elementos de apoio, sem repetir a pergunta, sem
+  listar todos os pontos e sem entregar a resposta esperada.
 - Se a próxima mensagem responder à pergunta pendente, avaliar e marcar a
   revisão como concluída.
 - Se a próxima mensagem pedir nova revisão, substituir a pendência pela nova
@@ -92,5 +95,5 @@ Material para revisar:
 
 ```text
 Dica:
-...
+Comece pela ideia de ... Depois conecte isso a ... e ..., sem tentar listar tudo de uma vez.
 ```
