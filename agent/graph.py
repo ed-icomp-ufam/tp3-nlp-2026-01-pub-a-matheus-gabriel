@@ -581,7 +581,7 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
         if state.get("pending_review_action") == "hint":
             return answer.strip().startswith("Dica:") and not any(
                 part in answer for part in ("Pergunta:", "Avaliação:", "Fontes:", "Material para revisar:", "[S")
-            )
+            ) and not _generic_review_hint(state, answer)
         if _review_question_mode(state):
             forbidden = (
                 "Como responder:",
@@ -653,6 +653,23 @@ def _extract_question(answer: str) -> str:
     end = min(next_sections) if next_sections else len(answer)
     question = answer[body_start : end if end != -1 else len(answer)].strip()
     return question or "Responda, com suas palavras, à pergunta de revisão proposta."
+
+
+def _generic_review_hint(state: TutorState, answer: str) -> bool:
+    lowered = answer.lower()
+    if "pense nos termos centrais da pergunta" in lowered:
+        return True
+    pending = state.get("pending_review") or state.get("session_context", {}).get("pending_review") or {}
+    question = str(pending.get("question") or "")
+    if not question:
+        return False
+    normalized_answer = normalize_text(answer)
+    normalized_question = normalize_text(question)
+    if normalized_question and normalized_question in normalized_answer:
+        return True
+    question_terms = set(re.findall(r"[a-z0-9]{4,}", normalized_question))
+    answer_terms = set(re.findall(r"[a-z0-9]{4,}", normalized_answer))
+    return len(question_terms) >= 4 and len(question_terms & answer_terms) >= max(4, len(question_terms) - 1)
 
 
 def _review_guidance_leaks_answer(answer: str, citations: list[dict[str, Any]]) -> bool:

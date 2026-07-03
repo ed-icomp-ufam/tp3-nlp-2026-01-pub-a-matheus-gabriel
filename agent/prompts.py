@@ -158,6 +158,9 @@ def build_revisa_prompt(
         system = (
             "Você dá uma dica curta para uma pergunta de revisão pendente. "
             "Fale diretamente com o aluno. Não responda à pergunta completa. "
+            "Use os critérios esperados para escolher uma pista parcial concreta: "
+            "aponte a ideia central ou no máximo dois elementos de apoio, sem listar tudo. "
+            "Não repita a pergunta e não diga 'pense nos termos centrais da pergunta'. "
             "Não cite fontes. Não mencione MCP, chunk, corpus ou ferramentas internas. "
             "Não use Markdown. Use exatamente o título: Dica:."
         )
@@ -262,8 +265,14 @@ def deterministic_revisa_answer(
 ) -> str:
     pending = (session_context or {}).get("pending_review") or {}
     if pending_review_action == "hint":
-        question = pending.get("question") or "a pergunta de revisão"
-        return f"Dica:\nPense nos termos centrais da pergunta: {question}"
+        expected = pending.get("expected_points") or _fallback_expected_points(evidence)
+        topic = (
+            (topic_context or {}).get("topic_name")
+            or (topic_context or {}).get("topic_id")
+            or pending.get("topic")
+            or ((evidence[0].get("topics") or ["tópico recuperado"])[0] if evidence else "tópico recuperado")
+        )
+        return _review_hint(expected, str(topic), evidence)
     if not evidence:
         return SAFE_REFUSAL
     topic = (
@@ -329,6 +338,71 @@ def _fallback_expected_points(evidence: list[dict[str, Any]]) -> list[str]:
     if len(sentences) > 1:
         points.append(sentences[1].strip(" ."))
     return points[:8]
+
+
+def _review_hint(expected: list[str], topic: str, evidence: list[dict[str, Any]]) -> str:
+    points = [_clean_point(point) for point in expected if _clean_point(point)]
+    if not points:
+        points = [_clean_point(point) for point in _fallback_expected_points(evidence) if _clean_point(point)]
+    central = _hint_central(points, topic)
+    support = _hint_support(points, central)
+    if central and support:
+        return (
+            "Dica:\n"
+            f"Comece pela ideia de {central}. "
+            f"Depois conecte isso a {_human_join(support[:2])}, sem tentar listar tudo de uma vez."
+        )
+    if central:
+        return (
+            "Dica:\n"
+            f"Comece pela ideia de {central} e relacione essa ideia ao tópico da pergunta em uma frase curta."
+        )
+    return (
+        "Dica:\n"
+        "Comece pela ideia central do conceito e acrescente um processo ou elemento que participe dele."
+    )
+
+
+def _hint_central(points: list[str], topic: str) -> str:
+    for point in points:
+        label = _definition_tail(point) if _has_definition_verb(point) else _point_label(point)
+        if label and label != "a definição geral":
+            return label
+    topic_label = str(topic).replace("-", " ").strip()
+    return topic_label or ""
+
+
+def _hint_support(points: list[str], central: str) -> list[str]:
+    support: list[str] = []
+    central_terms = _content_terms(central)
+    for point in points:
+        label = _point_label(point)
+        if not label or label == "a definição geral":
+            continue
+        if central_terms and _content_terms(label) <= central_terms:
+            continue
+        if _has_definition_verb(label):
+            continue
+        if label not in support:
+            support.append(label)
+    return support[:3]
+
+
+def _definition_tail(point: str) -> str:
+    lowered = f" {point.lower()} "
+    for marker in (" é ", " ocorre ", " combina ", " mede ", " representa "):
+        if marker in lowered:
+            tail = point.lower().split(marker.strip(), 1)[1].strip(" .")
+            tail = re.sub(r"^(uma|um|a|o|as|os)\s+", "", tail)
+            return _short_hint_label(tail)
+    return ""
+
+
+def _short_hint_label(text: str) -> str:
+    words = text.split()
+    if len(words) > 12:
+        return " ".join(words[:12])
+    return text
 
 
 def _expected_answer(expected: list[str], topic: str, evidence: list[dict[str, Any]]) -> str:
