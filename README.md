@@ -78,6 +78,14 @@ desabilite explicitamente:
 export TUTOR_USE_LLM="0"
 ```
 
+O classificador de intenção usa o mesmo endpoint OpenAI-compatible quando
+disponível. Por padrão ele segue `TUTOR_USE_LLM`; para desligar apenas essa
+chamada extra e manter o LLM da resposta final:
+
+```bash
+export TUTOR_USE_INTENT_LLM="0"
+```
+
 Para usar a API da NVIDIA sem LM Studio:
 
 ```bash
@@ -134,6 +142,18 @@ LMSTUDIO_API_KEY="lm-studio" \
 LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
 MOCK_INTERACTION_REPORT="evaluation/mock_interaction/lmstudio_interaction_report.json" \
 python evaluation/mock_interaction/standard_interaction_suite.py
+```
+
+Suíte manual baseada nas entradas registradas em `Testes.md`, salvando relatório
+separado:
+
+```bash
+TUTOR_USE_LLM=1 \
+LLM_PROVIDER=lmstudio \
+LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
+LMSTUDIO_API_KEY="lm-studio" \
+LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
+python evaluation/mock_interaction/testes_md_interaction_suite.py
 ```
 
 ## O que entregar (resumo — ver CHECKLIST.md)

@@ -10,7 +10,16 @@ class TutorState(TypedDict, total=False):
     session_id: str | None
     user_input: str
     skill: str
+    intent: str
+    intent_source: str
     memory: dict[str, Any]
+    session_context: dict[str, Any]
+    topic_context: dict[str, Any]
+    topic_hint: str
+    pending_review: dict[str, Any] | None
+    pending_review_action: str
+    normalized_input: str
+    input_corrections: list[str]
     topics: dict[str, Any]
     discipline: str | None
     active_server: str | None
@@ -37,7 +46,16 @@ def make_initial_state(user_id: str, user_input: str, session_id: str | None = N
         "session_id": session_id,
         "user_input": user_input,
         "skill": "",
+        "intent": "",
+        "intent_source": "",
         "memory": {},
+        "session_context": {},
+        "topic_context": {},
+        "topic_hint": "",
+        "pending_review": None,
+        "pending_review_action": "none",
+        "normalized_input": "",
+        "input_corrections": [],
         "topics": {},
         "discipline": None,
         "active_server": None,
