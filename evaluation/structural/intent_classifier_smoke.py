@@ -23,10 +23,14 @@ def main() -> None:
     os.environ["TUTOR_USE_INTENT_LLM"] = "0"
     pending = {"pending_review": {"topic": "ciclo-hidrologico", "question": "Explique o ciclo."}}
     assert deterministic_intent("Modo ENADE: a) evapora b) teoria musical", TOPICS, {})["skill"] == "tutor-simulado"
+    assert deterministic_intent("Modo ENADE: a) evapora b) teoria musical", TOPICS, pending)["pending_review_action"] == "new_request"
     assert deterministic_intent("gostaria de revisar preciptação", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("me relembra o que é hidrológico?", TOPICS, pending)["pending_review_action"] == "clarification"
+    assert deterministic_intent("me dá uma dica", TOPICS, pending)["pending_review_action"] == "hint"
+    assert deterministic_intent("não sei explicar", TOPICS, pending)["skill"] == "tutor-explica"
     assert deterministic_intent("é o movimento da água", TOPICS, pending)["pending_review_action"] == "answer"
-    assert deterministic_intent("me avalie: não sei responder", TOPICS, pending)["pending_review_action"] == "answer"
+    assert deterministic_intent("me avalie: não sei responder", TOPICS, pending)["skill"] == "tutor-explica"
+    assert deterministic_intent("me avalie: não sei responder", TOPICS, {})["skill"] == "tutor-explica"
     assert deterministic_intent("cancela revisão", TOPICS, pending)["pending_review_action"] == "cancel"
     assert deterministic_intent("O que é precipitação?", TOPICS, pending)["pending_review_action"] == "new_request"
     print("intent_classifier_smoke ok")

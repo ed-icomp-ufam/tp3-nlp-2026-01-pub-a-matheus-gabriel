@@ -11,12 +11,13 @@ from agent.rag import normalize_text, resolve_topic_context, tokenize
 
 
 SKILLS = {"tutor-explica", "tutor-simulado", "tutor-revisa"}
-INTENTS = {"explain", "simulado", "start_review", "review_answer", "review_clarification", "cancel_review"}
-PENDING_ACTIONS = {"answer", "clarification", "new_request", "cancel", "none"}
+INTENTS = {"explain", "simulado", "start_review", "review_answer", "review_clarification", "review_hint", "cancel_review"}
+PENDING_ACTIONS = {"answer", "clarification", "hint", "new_request", "cancel", "none"}
 
 
 async def classify_intent(user_input: str, topics: dict[str, Any], session_context: dict[str, Any]) -> dict[str, Any]:
     fallback = deterministic_intent(user_input, topics, session_context)
+    normalized = normalize_text(user_input)
     if not _use_intent_llm():
         return fallback
     try:
@@ -25,6 +26,13 @@ async def classify_intent(user_input: str, topics: dict[str, Any], session_conte
         content = result.content if hasattr(result, "content") else str(result)
         parsed = _parse_json(content)
         sanitized = _sanitize(parsed, fallback, "llm")
+        explicit_pending_override = session_context.get("pending_review") and (
+            fallback["skill"] == "tutor-simulado"
+            or fallback["pending_review_action"] in {"cancel", "hint"}
+        )
+        if _looks_like_no_answer(normalized) or explicit_pending_override:
+            fallback["intent_source"] = "deterministic"
+            return fallback
         if not session_context.get("pending_review"):
             sanitized["pending_review_action"] = "none"
         else:
@@ -60,6 +68,10 @@ def deterministic_intent(user_input: str, topics: dict[str, Any], session_contex
             return _result("tutor-explica", "cancel_review", "cancel", topics, user_input, "deterministic")
         if _looks_like_simulado(text):
             return _result("tutor-simulado", "simulado", "new_request", topics, user_input, "deterministic")
+        if _looks_like_hint_request(text):
+            return _result("tutor-revisa", "review_hint", "hint", topics, user_input, "deterministic")
+        if _looks_like_no_answer(text):
+            return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, "deterministic")
         if _looks_like_review_answer_request(text):
             return _result("tutor-revisa", "review_answer", "answer", topics, user_input, "deterministic")
         if _looks_like_review_request(text) and not _looks_like_clarification(text):
@@ -74,6 +86,8 @@ def deterministic_intent(user_input: str, topics: dict[str, Any], session_contex
 
     if _looks_like_simulado(text):
         skill, intent = "tutor-simulado", "simulado"
+    elif _looks_like_no_answer(text):
+        skill, intent = "tutor-explica", "explain"
     elif _looks_like_review_answer_request(text):
         skill, intent = "tutor-revisa", "review_answer"
     elif _looks_like_review_request(text):
@@ -130,9 +144,11 @@ def _intent_prompt(user_input: str, topics: dict[str, Any], session_context: dic
                 "Responda somente JSON válido, sem Markdown. Campos obrigatórios: "
                 "skill, intent, topic_hint, normalized_query, confidence, pending_review_action. "
                 "skill deve ser tutor-explica, tutor-simulado ou tutor-revisa. "
-                "pending_review_action deve ser answer, clarification, new_request, cancel ou none. "
+                "pending_review_action deve ser answer, clarification, hint, new_request, cancel ou none. "
                 "Se houver revisão pendente, não assuma que a próxima mensagem é resposta: "
-                "perguntas de ajuda são clarification, mudança de assunto é new_request."
+                "perguntas de ajuda são clarification, pedido de dica é hint, mudança de assunto é new_request. "
+                "Questões de simulado, ENADE ou alternativas a)/b) são simulado com pending_review_action=new_request. "
+                "Se o aluno disser que não sabe responder, classifique como ajuda/explicação, não avaliação."
             ),
         },
         {
@@ -162,7 +178,7 @@ def _sanitize(data: dict[str, Any], fallback: dict[str, Any], source: str) -> di
         merged["skill"] = fallback["skill"]
     if merged.get("intent") not in INTENTS:
         merged["intent"] = fallback["intent"]
-    if merged["intent"] in {"start_review", "review_answer"}:
+    if merged["intent"] in {"start_review", "review_answer", "review_hint"}:
         merged["skill"] = "tutor-revisa"
     elif merged["intent"] == "review_clarification":
         merged["skill"] = "tutor-explica"
@@ -188,6 +204,8 @@ def _align_pending_action(result: dict[str, Any]) -> None:
         result["pending_review_action"] = "new_request"
     elif intent == "review_clarification":
         result["pending_review_action"] = "clarification"
+    elif intent == "review_hint":
+        result["pending_review_action"] = "hint"
     elif intent == "cancel_review":
         result["pending_review_action"] = "cancel"
 
@@ -208,6 +226,14 @@ def _looks_like_review_request(text: str) -> bool:
 
 def _looks_like_review_answer_request(text: str) -> bool:
     return any(marker in text for marker in ("me avalie", "avalie minha", "corrija", "corrige"))
+
+
+def _looks_like_hint_request(text: str) -> bool:
+    return any(marker in text for marker in ("dica", "pista", "me ajuda sem responder", "sem responder"))
+
+
+def _looks_like_no_answer(text: str) -> bool:
+    return any(marker in text for marker in ("nao sei", "não sei", "nao consigo", "não consigo", "nao lembro", "não lembro"))
 
 
 def _looks_like_clarification(text: str) -> bool:

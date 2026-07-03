@@ -29,6 +29,7 @@ from agent.rag import (
     dedupe_chunks,
     evidence_sufficient,
     first_sentence,
+    normalize_text,
     plan_queries,
     rerank_evidence as rerank_chunks,
     resolve_topic_context,
@@ -115,7 +116,7 @@ def build_graph(
         pending = state.get("pending_review") or {}
         topic_hint = (
             pending.get("topic")
-            if state.get("pending_review_action") in {"answer", "clarification"}
+            if state.get("pending_review_action") in {"answer", "clarification", "hint"}
             else state.get("topic_hint")
         )
         topic_context = resolve_topic_context(
@@ -240,12 +241,26 @@ def build_graph(
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
             }
+        if state.get("pending_review_action") == "hint":
+            return {
+                "answer": _deterministic_answer(state),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
         if not state.get("selected_evidence"):
             return {
                 "answer": SAFE_REFUSAL,
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors + ["evidência insuficiente"],
+            }
+        if state.get("skill") == "tutor-simulado" and _looks_like_objective_question(state.get("user_input", "")):
+            return {
+                "answer": _deterministic_answer(state),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
             }
         if _use_llm():
             try:
@@ -279,6 +294,15 @@ def build_graph(
         if repaired != answer:
             answer = repaired
             errors.append("LLM normalizado para o formato obrigatório")
+        if _review_question_mode(state) or state.get("pending_review_action") == "hint":
+            result = validate_citation_ids(answer, citations)
+            if result["used"]:
+                return _deterministic_fallback(state, errors, "resposta de revisão inicial/dica citou fontes")
+            if not _answer_has_required_shape(state, answer):
+                return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
+            if answer == state.get("answer", "") and errors == state.get("errors", []):
+                return {}
+            return {"answer": answer, "errors": errors}
         if answer.strip().lower().startswith("recusa segura") and citations:
             return _deterministic_fallback(state, errors, "LLM recusou apesar de haver evidência selecionada")
         result = validate_citation_ids(answer, citations)
@@ -288,7 +312,7 @@ def build_graph(
             result = validate_citation_ids(answer, citations)
         if not result["used"] and citations:
             answer = _append_sources(answer, citations)
-            errors.append("fontes MCP anexadas à resposta do LLM")
+            errors.append("fontes anexadas à resposta do LLM")
             result = validate_citation_ids(answer, citations)
         if not _answer_has_required_shape(state, answer):
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
@@ -332,6 +356,7 @@ def build_graph(
                 topic=_review_topic(state),
                 question=_extract_question(state.get("answer", "")),
                 evidence=state.get("citations", []),
+                expected_points=_expected_points(state),
             )
         _update_learning_memory(memory, state)
         return {"session_id": session_id}
@@ -416,7 +441,7 @@ def _scope_answer(state: TutorState) -> str:
     discipline = state.get("discipline") or "a disciplina conectada"
     topics = _topic_names(state)
     if not topics:
-        return f"O servidor MCP conectado informa a disciplina {discipline}, mas não retornou tópicos listáveis."
+        return f"A base de estudo conectada informa a disciplina {discipline}, mas não retornou tópicos listáveis."
     return "Posso ajudar com " + discipline + ". Tópicos disponíveis: " + ", ".join(topics) + "."
 
 
@@ -425,10 +450,7 @@ def _sources_answer(sources: list[dict[str, Any]]) -> str:
         return "Ainda não há fontes de uma resposta anterior nesta sessão."
     lines = ["Fontes da resposta anterior:"]
     for source in sources:
-        lines.append(
-            f"[{source['source_id']}] {source.get('source_url') or 'fonte sem URL'} "
-            f"(chunk_id={source.get('chunk_id')}; tópicos={source.get('topic')})"
-        )
+        lines.append(f"[{source['source_id']}] {source.get('source_url') or 'fonte sem URL'}")
     return "\n".join(lines)
 
 
@@ -496,7 +518,11 @@ def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str,
         repaired = repaired.replace(old, new)
     if skill == "tutor-revisa" and not _review_question_mode(state):
         repaired = _ensure_question_section(repaired, citations)
-    if citations and "Fontes:" not in repaired:
+    if skill == "tutor-revisa" and not _review_question_mode(state) and state.get("pending_review_action") != "hint":
+        repaired = _replace_or_append_material(repaired, citations)
+    elif citations and "Fontes:" in repaired:
+        repaired = _replace_sources_section(repaired, citations)
+    elif citations and "Fontes:" not in repaired and not _review_question_mode(state) and state.get("pending_review_action") != "hint":
         repaired = _append_sources(repaired, citations)
     return repaired
 
@@ -511,7 +537,7 @@ def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> st
     if question:
         return answer
     topic = ((citations[0].get("topics") or ["tópico recuperado"])[0] if citations else "tópico recuperado")
-    replacement = f"Pergunta:\nExplique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [S1].\n\n"
+    replacement = f"Pergunta:\nExplique, com suas palavras, o ponto central sobre {topic}.\n\n"
     return replacement + (answer[end:].lstrip() if end != -1 else answer[body_start:].lstrip())
 
 
@@ -519,8 +545,27 @@ def _append_sources(answer: str, citations: list[dict[str, Any]]) -> str:
     return answer.rstrip() + "\n\nFontes:\n" + citation_lines(citations)
 
 
+def _replace_sources_section(answer: str, citations: list[dict[str, Any]]) -> str:
+    start = answer.find("Fontes:")
+    if start == -1:
+        return _append_sources(answer, citations)
+    return answer[:start].rstrip() + "\n\nFontes:\n" + citation_lines(citations)
+
+
+def _replace_or_append_material(answer: str, citations: list[dict[str, Any]]) -> str:
+    material = "Material para revisar:\n" + citation_lines([item for item in citations if item.get("source_url")])
+    if material.endswith(":\n"):
+        return answer
+    starts = [pos for title in ("Material para revisar:", "Fontes:") if (pos := answer.find(title)) != -1]
+    if not starts:
+        return answer.rstrip() + "\n\n" + material
+    return answer[: min(starts)].rstrip() + "\n\n" + material
+
+
 def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
     skill = state.get("skill", "")
+    if _has_internal_terms(answer):
+        return False
     if skill == "tutor-simulado":
         if answer.strip().startswith("Alternativa:"):
             return "Justificativa curta:" in answer and "Fontes:" in answer
@@ -532,21 +577,28 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
         )
         if has_meta_instruction:
             return False
+        if state.get("pending_review_action") == "hint":
+            return answer.strip().startswith("Dica:") and not any(
+                part in answer for part in ("Pergunta:", "Avaliação:", "Fontes:", "Material para revisar:", "[S")
+            )
         if _review_question_mode(state):
-            has_shape = all(part in answer for part in ("Pergunta:", "Como responder:", "Fontes:"))
-            has_single_sections = (
-                answer.count("Pergunta:") == 1 and answer.count("Como responder:") == 1 and answer.count("Fontes:") == 1
+            forbidden = (
+                "Como responder:",
+                "Fontes:",
+                "Material para revisar:",
+                "Avaliação:",
+                "Lacunas percebidas:",
+                "Recomendação de revisão:",
+                "[S",
             )
-            has_premature_evaluation = any(
-                part in answer for part in ("Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:")
-            )
-            return (
-                has_shape
-                and has_single_sections
-                and not has_premature_evaluation
-                and not _review_guidance_leaks_answer(answer, state.get("citations", []))
-            )
-        return all(part in answer for part in ("Pergunta:", "Avaliação:", "Lacunas", "Recomendação", "Fontes:"))
+            return answer.strip().startswith("Pergunta:") and answer.count("Pergunta:") == 1 and not any(part in answer for part in forbidden)
+        required = ("Avaliação:", "Pontos corretos:", "Recomendação de revisão:", "Material para revisar:")
+        forbidden = ("Lacunas percebidas:", "MCP", "chunk", "corpus")
+        return (
+            all(part in answer for part in required)
+            and not any(part in answer for part in forbidden)
+            and not _review_false_missing_claim(state, answer)
+        )
     return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:"))
 
 
@@ -619,8 +671,46 @@ def _content_terms(text: str) -> set[str]:
         "que",
         "um",
         "uma",
+        "envolvendo",
     }
     return {word.lower().strip(".,;:()[]") for word in text.split() if len(word.strip(".,;:()[]")) > 3} - stop
+
+
+def _review_false_missing_claim(state: TutorState, answer: str) -> bool:
+    if state.get("pending_review_action") != "answer":
+        return False
+    normalized_answer = normalize_text(answer)
+    normalized_input = normalize_text(state.get("user_input", ""))
+    expected = state.get("pending_review", {}).get("expected_points") or _expected_points(state)
+    if _review_answer_covers_expected(normalized_input, expected) and any(
+        marker in normalized_answer for marker in ("o que faltou", "nao mencionou", "nao incluiu", "faltou")
+    ):
+        return True
+    terms = _content_terms(normalize_text(" ".join(expected)))
+    for marker in ("nao mencionou", "nao incluiu", "faltou"):
+        start = normalized_answer.find(marker)
+        while start != -1:
+            window = normalized_answer[start : start + 140]
+            if any(term in normalized_input and term in window for term in terms):
+                return True
+            start = normalized_answer.find(marker, start + len(marker))
+    return False
+
+
+def _review_answer_covers_expected(normalized_input: str, expected: list[str]) -> bool:
+    if not expected:
+        return False
+    answer_terms = _content_terms(normalized_input)
+    for point in expected:
+        terms = _content_terms(normalize_text(point))
+        if terms and len(answer_terms & terms) < max(1, min(2, len(terms))):
+            return False
+    return True
+
+
+def _has_internal_terms(answer: str) -> bool:
+    lowered = answer.lower()
+    return any(term in lowered for term in ("mcp", "chunk", "corpus", "get_chunk", "corpus_query"))
 
 
 def _review_topic(state: TutorState) -> str:
@@ -634,6 +724,15 @@ def _review_topic(state: TutorState) -> str:
     return "escopo-indefinido"
 
 
+def _expected_points(state: TutorState) -> list[str]:
+    citations = state.get("citations", [])
+    if not citations:
+        return []
+    sentence = first_sentence(str(citations[0].get("text", "")), 260)
+    parts = [part.strip(" .") for part in sentence.split(",") if part.strip(" .")]
+    return parts[:8] or [sentence]
+
+
 def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:
     discipline = state.get("discipline")
     topics = []
@@ -644,7 +743,10 @@ def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:
     if state.get("skill") == "tutor-revisa":
         if _review_question_mode(state):
             return
-        level = "low" if any(word in text for word in ("não sei", "errado", "dúvida", "nao sei")) else "medium"
+        level = "low" if any(
+            word in text
+            for word in ("não sei", "nao sei", "errado", "errada", "dúvida", "duvida", "só chuva", "so chuva", "apenas chuva")
+        ) else "medium"
         memory.update_topic_mastery(
             state["user_id"],
             discipline=discipline,

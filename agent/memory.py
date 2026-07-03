@@ -183,9 +183,15 @@ class MemoryStore:
             return None
         data = dict(row)
         try:
-            data["evidence"] = json.loads(data.pop("evidence_json") or "[]")
+            payload = json.loads(data.pop("evidence_json") or "[]")
         except json.JSONDecodeError:
-            data["evidence"] = []
+            payload = []
+        if isinstance(payload, dict):
+            data["evidence"] = payload.get("evidence", [])
+            data["expected_points"] = payload.get("expected_points", [])
+        else:
+            data["evidence"] = payload
+            data["expected_points"] = []
         return data
 
     def save_pending_review(
@@ -196,8 +202,10 @@ class MemoryStore:
         topic: str,
         question: str,
         evidence: list[dict[str, Any]],
+        expected_points: list[str] | None = None,
     ) -> None:
         self.get_or_create_student(user_id)
+        payload = {"evidence": evidence, "expected_points": expected_points or []}
         with self._connect() as conn:
             conn.execute(
                 """
@@ -210,7 +218,7 @@ class MemoryStore:
                     status = 'pending',
                     updated_at = CURRENT_TIMESTAMP
                 """,
-                (session_id, user_id, topic, question, _json(evidence)),
+                (session_id, user_id, topic, question, _json(payload)),
             )
 
     def complete_review(self, session_id: str | None) -> None:

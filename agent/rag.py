@@ -8,7 +8,7 @@ from difflib import SequenceMatcher
 from typing import Any
 
 
-SAFE_REFUSAL = "Não encontrei evidência suficiente no corpus conectado para responder com segurança."
+SAFE_REFUSAL = "Não encontrei evidência suficiente na base de estudo conectada para responder com segurança."
 SEED = 202601
 STOPWORDS = {
     "a", "ao", "aos", "as", "com", "como", "da", "de", "do", "dos", "e", "em", "esse",
@@ -243,11 +243,7 @@ def strip_invalid_citations(answer: str, citations: list[dict[str, Any]]) -> str
 def citation_lines(citations: list[dict[str, Any]]) -> str:
     lines = []
     for citation in citations:
-        topics = ", ".join(citation.get("topics") or [])
-        lines.append(
-            f"[{citation['source_id']}] {citation.get('source_url', 'fonte sem URL')} "
-            f"(chunk_id={citation.get('chunk_id')}; tópicos={topics})"
-        )
+        lines.append(f"[{citation['source_id']}] {citation.get('source_url', 'fonte sem URL')}")
     return "\n".join(lines)
 
 

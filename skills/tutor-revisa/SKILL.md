@@ -1,6 +1,6 @@
 ---
 name: tutor-revisa
-description: Modo de revisão ativa — faz perguntas, avalia respostas do aluno, aponta lacunas, recomenda revisão e atualiza a memória pedagógica.
+description: Modo de revisão ativa — faz perguntas, avalia respostas do aluno, recomenda revisão e atualiza a memória pedagógica.
 mandatory: false
 mcp_tools: [list_topics, corpus_query, get_chunk]
 ---
@@ -20,37 +20,39 @@ revisão.
 - Continuação automática quando existe `review_state` pendente e a nova
   mensagem é classificada como resposta do aluno.
 
-## Tools MCP utilizadas
+## Ferramentas internas utilizadas
 - `list_topics` — escolher um tópico de revisão.
-- `corpus_query` / `get_chunk` — gerar perguntas e avaliar respostas com base no corpus.
+- `corpus_query` / `get_chunk` — gerar perguntas e avaliar respostas com base nas fontes.
 
 ## Política de citação
-- Ao apontar lacunas, citar apenas fontes recuperadas pelo MCP no formato `[S1]`.
+- A pergunta inicial e as dicas não citam fontes.
+- Na avaliação, citar apenas fontes recuperadas no formato `[S1]`.
 - Não citar fonte que não esteja na resposta atual.
 
 ## Política de admissão de incerteza
 - Se o corpus não retornar evidência útil, responder:
-  `Não encontrei evidência suficiente no corpus conectado para responder com segurança.`
+  `Não encontrei evidência suficiente na base de estudo conectada para responder com segurança.`
 
 ## Política de recusa
-- Manter a revisão dentro dos tópicos descobertos via `list_topics`.
-- Não usar conhecimento externo ao corpus MCP.
+- Manter a revisão dentro dos tópicos descobertos pela base.
+- Não usar conhecimento externo às fontes recuperadas.
 
 ## Avaliação da resposta do aluno
-- Se o aluno só pede revisão, gerar apenas uma pergunta de revisão, orientação
-  breve de como responder e fontes. Não avaliar, não listar lacunas e não
-  entregar a resposta pronta.
+- Se o aluno só pede revisão, gerar apenas uma pergunta de revisão. Não orientar
+  como responder, não citar fontes, não avaliar e não entregar a resposta pronta.
 - Ao gerar pergunta de revisão, persistir `review_state` com tópico, pergunta e
   evidências usadas.
 - Se a próxima mensagem pedir esclarecimento, usar `tutor-explica` e manter a
+  revisão pendente.
+- Se a próxima mensagem pedir dica, responder com uma dica curta e manter a
   revisão pendente.
 - Se a próxima mensagem responder à pergunta pendente, avaliar e marcar a
   revisão como concluída.
 - Se a próxima mensagem pedir nova revisão, substituir a pendência pela nova
   pergunta de revisão.
 - Se a próxima mensagem cancelar a revisão, marcar a pendência como cancelada.
-- Comparar a resposta do aluno com os chunks recuperados.
-- Apontar lacunas de forma curta.
+- Comparar a resposta do aluno com os critérios esperados da pergunta pendente.
+- Apontar apenas pontos centrais ausentes.
 - Atualizar `topic_mastery` e `frequent_doubts` apenas quando houver resposta
   avaliada, nunca no turno que só cria a pergunta.
 - Normalizar pequenos desvios de formato do LLM preservando o texto gerado.
@@ -62,29 +64,27 @@ revisão.
 ```text
 Pergunta:
 ...
-
-Como responder:
-...
-
-Fontes:
-[S1] ...
 ```
 
 ### Avaliação de resposta
 
 ```text
-Pergunta:
-...
-
 Avaliação:
 ...
 
-Lacunas percebidas:
+Pontos corretos:
 ...
 
 Recomendação de revisão:
 ...
 
-Fontes:
+Material para revisar:
 [S1] ...
+```
+
+### Dica
+
+```text
+Dica:
+...
 ```

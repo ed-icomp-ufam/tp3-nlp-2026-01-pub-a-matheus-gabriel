@@ -24,13 +24,13 @@ async def main() -> None:
         await loop.setup()
         question = await loop.handle("Quero revisar ciclo hidrológico")
         question_state = loop.last_state or {}
-        feedback = await loop.handle("Me avalie: não sei responder ciclo hidrológico")
+        feedback = await loop.handle("Resposta errada: é só chuva")
         feedback_state = loop.last_state or {}
         counts = store.table_counts()
     assert question_state.get("skill") == "tutor-revisa"
-    assert "Pergunta:" in question and "[S1]" in question
+    assert "Pergunta:" in question and "[S1]" not in question
     assert feedback_state.get("skill") == "tutor-revisa"
-    assert "Avaliação:" in feedback and "Lacunas percebidas:" in feedback
+    assert "Avaliação:" in feedback and "Recomendação de revisão:" in feedback
     assert counts["topic_mastery"] >= 1
     assert counts["frequent_doubts"] >= 1
     print("revisa_smoke ok", counts)
