@@ -73,7 +73,8 @@ CASES = [
         "name": "revisa_pergunta",
         "input": "Quero revisar ciclo hidrológico",
         "skill": "tutor-revisa",
-        "must": ["Pergunta:", "Avaliação:", "Fontes:", "[S1]"],
+        "must": ["Pergunta:", "Como responder:", "Fontes:", "[S1]"],
+        "must_not": ["Avaliação:", "Lacunas percebidas:"],
         "first_chunk": "chunk-0001",
     },
     {

@@ -146,28 +146,41 @@ def build_revisa_prompt(
     memory: dict[str, Any],
     session_context: dict[str, Any] | None = None,
     pending_review_action: str = "none",
+    intent: str = "",
+    topic_context: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
-    mode = (
-        "Há uma pergunta de revisão pendente. Avalie a resposta atual do aluno contra essa pergunta e as evidências. "
-        if pending_review_action == "answer"
-        else "Se o aluno só pediu revisão, gere uma pergunta de revisão e diga que ainda não avaliou uma resposta dele. "
-    )
+    topic = (topic_context or {}).get("topic_name") or (topic_context or {}).get("topic_id") or "tópico recuperado"
+    if _review_question_mode(intent, pending_review_action):
+        system = (
+            "Você inicia uma revisão ativa para o aluno. Fale diretamente com ele. "
+            "Gere uma pergunta de revisão clara, curta e respondível usando somente as evidências MCP. "
+            "Não avalie a resposta do aluno, não liste lacunas e não diga que a resposta está incompleta, "
+            "porque ele ainda não respondeu. Não escreva instruções sobre o aluno, como 'peça ao aluno'. "
+            "Na seção Como responder:, não responda à pergunta; dê apenas orientação geral de formato. "
+            "Não use Markdown. Use exatamente os títulos: Pergunta:, Como responder:, Fontes:. "
+            "Toda resposta deve citar pelo menos [S1] e citar apenas fontes disponíveis."
+        )
+    else:
+        system = (
+            "Você avalia uma resposta de revisão do aluno. Fale diretamente com ele. "
+            "Use 'sua resposta' ou 'você'; nunca fale do aluno em terceira pessoa. "
+            "Compare a resposta atual com a pergunta pendente quando ela existir e com as evidências MCP. "
+            "Aponte acertos antes das lacunas. Se a resposta estiver correta, diga que as lacunas centrais "
+            "são pequenas ou ausentes. Se estiver incompleta, seja específico e breve. "
+            "Não use Markdown. Use exatamente os títulos: Pergunta:, Avaliação:, "
+            "Lacunas percebidas:, Recomendação de revisão:, Fontes:. "
+            "Toda resposta deve citar pelo menos [S1] e citar apenas fontes disponíveis."
+        )
     return [
         {
             "role": "system",
-            "content": (
-                "Você conduz revisão ativa. Gere pergunta, avaliação, lacunas, recomendação "
-                "e fontes. Use apenas evidências MCP e adapte a recomendação à memória. "
-                "Não use Markdown. Use exatamente os títulos: Pergunta:, Avaliação:, "
-                "Lacunas percebidas:, Recomendação de revisão:, Fontes:. "
-                + mode
-                + "Toda resposta deve citar pelo menos [S1]."
-            ),
+            "content": system,
         },
         {
             "role": "user",
             "content": (
                 f"Pedido/resposta do aluno:\n{user_input}\n\n"
+                f"Tópico resolvido:\n{topic}\n\n"
                 f"Contexto da sessão:\n{_session_block(session_context)}\n\n"
                 f"Memória pedagógica:\n{_memory_block(memory)}\n\n"
                 f"Evidências MCP:\n{_evidence_block(evidence)}"
@@ -231,23 +244,30 @@ def deterministic_revisa_answer(
     *,
     session_context: dict[str, Any] | None = None,
     pending_review_action: str = "none",
+    intent: str = "",
+    topic_context: dict[str, Any] | None = None,
 ) -> str:
     if not evidence:
         return SAFE_REFUSAL
     source_id = evidence[0]["source_id"]
-    topic = (evidence[0].get("topics") or ["tópico recuperado"])[0]
+    topic = (
+        (topic_context or {}).get("topic_name")
+        or (topic_context or {}).get("topic_id")
+        or (evidence[0].get("topics") or ["tópico recuperado"])[0]
+    )
     pending = (session_context or {}).get("pending_review") or {}
-    asked_for_question = any(trigger in user_input.lower() for trigger in ["quero revisar", "faça perguntas", "teste meu conhecimento", "vamos revisar"])
+    if _review_question_mode(intent, pending_review_action):
+        return (
+            f"Pergunta:\nExplique, com suas palavras, o conceito de {topic} e mencione os elementos centrais apresentados na fonte [{source_id}].\n\n"
+            "Como responder:\nResponda em 2 ou 3 frases. Tente definir o conceito primeiro e depois cite os processos, partes ou relações principais.\n\n"
+            f"Fontes:\n{citation_lines(evidence[:2])}"
+        )
     if pending_review_action == "answer":
         question = pending.get("question") or f"Explique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [{source_id}]."
         evaluation = "Sua resposta foi comparada com a pergunta de revisão pendente e com o trecho recuperado."
     else:
         question = f"Explique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [{source_id}]."
-        evaluation = (
-            "Ainda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas."
-            if asked_for_question
-            else "Sua resposta foi comparada com o trecho recuperado. Lacunas aparecem se ela não menciona os elementos centrais da fonte."
-        )
+        evaluation = "Sua resposta foi comparada com o trecho recuperado. Lacunas aparecem se ela não menciona os elementos centrais da fonte."
     return (
         f"Pergunta:\n{question}\n\n"
         f"Avaliação:\n{evaluation}\n\n"
@@ -255,3 +275,7 @@ def deterministic_revisa_answer(
         f"Recomendação de revisão:\nRevise {topic} usando passos curtos e compare sua resposta com a fonte citada.\n\n"
         f"Fontes:\n{citation_lines(evidence[:1])}"
     )
+
+
+def _review_question_mode(intent: str, pending_review_action: str) -> bool:
+    return intent == "start_review" and pending_review_action in {"none", "new_request"}

@@ -156,6 +156,18 @@ LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
 python evaluation/mock_interaction/testes_md_interaction_suite.py
 ```
 
+Suíte dedicada ao fluxo multi-turn da `tutor-revisa`:
+
+```bash
+TUTOR_USE_LLM=1 \
+TUTOR_USE_INTENT_LLM=1 \
+LLM_PROVIDER=lmstudio \
+LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
+LMSTUDIO_API_KEY="lm-studio" \
+LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
+python evaluation/mock_interaction/revisa_flow_suite.py
+```
+
 ## O que entregar (resumo — ver CHECKLIST.md)
 
 - `agent/` com loop conversacional, cliente MCP e memória do aluno persistente.

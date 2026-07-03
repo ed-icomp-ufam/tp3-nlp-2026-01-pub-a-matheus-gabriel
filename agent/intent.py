@@ -27,17 +27,19 @@ async def classify_intent(user_input: str, topics: dict[str, Any], session_conte
         sanitized = _sanitize(parsed, fallback, "llm")
         if not session_context.get("pending_review"):
             sanitized["pending_review_action"] = "none"
-        elif fallback["pending_review_action"] == "new_request" and sanitized["pending_review_action"] == "clarification":
-            sanitized.update(
-                {
-                    "skill": fallback["skill"],
-                    "intent": fallback["intent"],
-                    "topic_hint": fallback["topic_hint"],
-                    "normalized_query": fallback["normalized_query"],
-                    "pending_review_action": "new_request",
-                    "intent_source": "deterministic",
-                }
-            )
+        else:
+            _align_pending_action(sanitized)
+            if fallback["pending_review_action"] == "new_request" and sanitized["pending_review_action"] == "clarification":
+                sanitized.update(
+                    {
+                        "skill": fallback["skill"],
+                        "intent": fallback["intent"],
+                        "topic_hint": fallback["topic_hint"],
+                        "normalized_query": fallback["normalized_query"],
+                        "pending_review_action": "new_request",
+                        "intent_source": "deterministic",
+                    }
+                )
         return sanitized
     except Exception:
         fallback["intent_source"] = "deterministic"
@@ -58,6 +60,8 @@ def deterministic_intent(user_input: str, topics: dict[str, Any], session_contex
             return _result("tutor-explica", "cancel_review", "cancel", topics, user_input, "deterministic")
         if _looks_like_simulado(text):
             return _result("tutor-simulado", "simulado", "new_request", topics, user_input, "deterministic")
+        if _looks_like_review_answer_request(text):
+            return _result("tutor-revisa", "review_answer", "answer", topics, user_input, "deterministic")
         if _looks_like_review_request(text) and not _looks_like_clarification(text):
             return _result("tutor-revisa", "start_review", "new_request", topics, user_input, "deterministic")
         if hint and pending_topic and normalize_text(hint) != normalize_text(pending_topic):
@@ -158,6 +162,12 @@ def _sanitize(data: dict[str, Any], fallback: dict[str, Any], source: str) -> di
         merged["skill"] = fallback["skill"]
     if merged.get("intent") not in INTENTS:
         merged["intent"] = fallback["intent"]
+    if merged["intent"] in {"start_review", "review_answer"}:
+        merged["skill"] = "tutor-revisa"
+    elif merged["intent"] == "review_clarification":
+        merged["skill"] = "tutor-explica"
+    elif merged["intent"] == "simulado":
+        merged["skill"] = "tutor-simulado"
     if merged.get("pending_review_action") not in PENDING_ACTIONS:
         merged["pending_review_action"] = fallback["pending_review_action"]
     if fallback.get("topic_hint") and merged.get("topic_hint") != fallback.get("topic_hint"):
@@ -168,6 +178,18 @@ def _sanitize(data: dict[str, Any], fallback: dict[str, Any], source: str) -> di
         merged["confidence"] = fallback["confidence"]
     merged["intent_source"] = source
     return merged
+
+
+def _align_pending_action(result: dict[str, Any]) -> None:
+    intent = result.get("intent")
+    if intent == "review_answer":
+        result["pending_review_action"] = "answer"
+    elif intent == "start_review":
+        result["pending_review_action"] = "new_request"
+    elif intent == "review_clarification":
+        result["pending_review_action"] = "clarification"
+    elif intent == "cancel_review":
+        result["pending_review_action"] = "cancel"
 
 
 def _looks_like_simulado(text: str) -> bool:

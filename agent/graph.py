@@ -28,6 +28,7 @@ from agent.rag import (
     citation_lines,
     dedupe_chunks,
     evidence_sufficient,
+    first_sentence,
     plan_queries,
     rerank_evidence as rerank_chunks,
     resolve_topic_context,
@@ -158,6 +159,7 @@ def build_graph(
             if part
         )
         selected = rerank_chunks(rank_text, state.get("chunks", []), state.get("topics", {}), limit=3)
+        selected = _filter_by_topic(selected, state.get("topic_context", {}))
         if not evidence_sufficient(selected):
             selected = []
         verified = []
@@ -175,7 +177,10 @@ def build_graph(
         return {"selected_evidence": verified, "errors": errors}
 
     async def build_prompt(state: TutorState) -> dict[str, Any]:
-        citations = assign_source_ids(state.get("selected_evidence", []))
+        selected = state.get("selected_evidence", [])
+        if state.get("skill") == "tutor-revisa":
+            selected = selected[:2]
+        citations = assign_source_ids(selected)
         memory_context = state.get("memory", {})
         if state.get("skill") == "tutor-simulado":
             prompt = build_simulado_prompt(
@@ -191,6 +196,8 @@ def build_graph(
                 memory=memory_context,
                 session_context=state.get("session_context", {}),
                 pending_review_action=state.get("pending_review_action", "none"),
+                intent=state.get("intent", ""),
+                topic_context=state.get("topic_context", {}),
             )
         else:
             prompt = build_explain_prompt(
@@ -268,7 +275,7 @@ def build_graph(
         if answer == SAFE_REFUSAL:
             return {}
         errors = list(state.get("errors", []))
-        repaired = _repair_llm_answer(answer, state.get("skill", ""), citations, state.get("user_input", ""))
+        repaired = _repair_llm_answer(answer, state, citations)
         if repaired != answer:
             answer = repaired
             errors.append("LLM normalizado para o formato obrigatório")
@@ -283,7 +290,7 @@ def build_graph(
             answer = _append_sources(answer, citations)
             errors.append("fontes MCP anexadas à resposta do LLM")
             result = validate_citation_ids(answer, citations)
-        if not _answer_has_required_shape(state.get("skill", ""), answer):
+        if not _answer_has_required_shape(state, answer):
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
         if result["valid"]:
             if answer == state.get("answer", "") and errors == state.get("errors", []):
@@ -460,6 +467,8 @@ def _deterministic_answer(state: TutorState) -> str:
             state.get("memory", {}),
             session_context=state.get("session_context", {}),
             pending_review_action=state.get("pending_review_action", "none"),
+            intent=state.get("intent", ""),
+            topic_context=state.get("topic_context", {}),
         )
     return deterministic_explain_answer(
         state.get("user_input", ""),
@@ -474,44 +483,22 @@ def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -
     return {"answer": _deterministic_answer(state), "errors": errors}
 
 
-def _repair_llm_answer(answer: str, skill: str, citations: list[dict[str, Any]], user_input: str = "") -> str:
+def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str, Any]]) -> str:
+    skill = state.get("skill", "")
     repaired = answer.replace("**", "").strip()
     replacements = {
         "Alternativa correta:": "Alternativa:",
         "Lacunas:": "Lacunas percebidas:",
         "Recomendação:": "Recomendação de revisão:",
+        "Orientação:": "Como responder:",
     }
     for old, new in replacements.items():
         repaired = repaired.replace(old, new)
-    if skill == "tutor-revisa" and _starts_review(user_input):
-        repaired = _replace_evaluation(
-            repaired,
-            "Ainda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.",
-        )
-    if skill == "tutor-revisa":
+    if skill == "tutor-revisa" and not _review_question_mode(state):
         repaired = _ensure_question_section(repaired, citations)
     if citations and "Fontes:" not in repaired:
         repaired = _append_sources(repaired, citations)
     return repaired
-
-
-def _starts_review(text: str) -> bool:
-    lower = text.lower()
-    return any(trigger in lower for trigger in ("quero revisar", "faça perguntas", "teste meu conhecimento", "vamos revisar"))
-
-
-def _replace_evaluation(answer: str, evaluation: str) -> str:
-    start = answer.find("Avaliação:")
-    if start == -1:
-        return answer
-    body_start = start + len("Avaliação:")
-    next_positions = [
-        pos
-        for title in ("Lacunas percebidas:", "Recomendação de revisão:", "Fontes:")
-        if (pos := answer.find(title, body_start)) != -1
-    ]
-    end = min(next_positions) if next_positions else len(answer)
-    return answer[:start] + f"Avaliação:\n{evaluation}\n\n" + answer[end:].lstrip()
 
 
 def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> str:
@@ -520,8 +507,8 @@ def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> st
         return answer
     body_start = start + len("Pergunta:")
     end = answer.find("Avaliação:", body_start)
-    question = answer[body_start:end if end != -1 else len(answer)]
-    if "?" in question:
+    question = answer[body_start:end if end != -1 else len(answer)].strip()
+    if question:
         return answer
     topic = ((citations[0].get("topics") or ["tópico recuperado"])[0] if citations else "tópico recuperado")
     replacement = f"Pergunta:\nExplique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [S1].\n\n"
@@ -532,12 +519,33 @@ def _append_sources(answer: str, citations: list[dict[str, Any]]) -> str:
     return answer.rstrip() + "\n\nFontes:\n" + citation_lines(citations)
 
 
-def _answer_has_required_shape(skill: str, answer: str) -> bool:
+def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
+    skill = state.get("skill", "")
     if skill == "tutor-simulado":
         if answer.strip().startswith("Alternativa:"):
             return "Justificativa curta:" in answer and "Fontes:" in answer
         return answer.strip().startswith("Resposta:") and "Fontes:" in answer
     if skill == "tutor-revisa":
+        has_meta_instruction = any(
+            phrase.lower() in answer.lower()
+            for phrase in ("peça ao aluno", "o aluno deve", "a resposta do aluno")
+        )
+        if has_meta_instruction:
+            return False
+        if _review_question_mode(state):
+            has_shape = all(part in answer for part in ("Pergunta:", "Como responder:", "Fontes:"))
+            has_single_sections = (
+                answer.count("Pergunta:") == 1 and answer.count("Como responder:") == 1 and answer.count("Fontes:") == 1
+            )
+            has_premature_evaluation = any(
+                part in answer for part in ("Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:")
+            )
+            return (
+                has_shape
+                and has_single_sections
+                and not has_premature_evaluation
+                and not _review_guidance_leaks_answer(answer, state.get("citations", []))
+            )
         return all(part in answer for part in ("Pergunta:", "Avaliação:", "Lacunas", "Recomendação", "Fontes:"))
     return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:"))
 
@@ -560,9 +568,59 @@ def _extract_question(answer: str) -> str:
     if start == -1:
         return "Responda, com suas palavras, à pergunta de revisão proposta."
     body_start = start + len("Pergunta:")
-    end = answer.find("Avaliação:", body_start)
+    next_sections = [
+        pos
+        for title in ("Como responder:", "Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:", "Fontes:")
+        if (pos := answer.find(title, body_start)) != -1
+    ]
+    end = min(next_sections) if next_sections else len(answer)
     question = answer[body_start : end if end != -1 else len(answer)].strip()
     return question or "Responda, com suas palavras, à pergunta de revisão proposta."
+
+
+def _review_guidance_leaks_answer(answer: str, citations: list[dict[str, Any]]) -> bool:
+    guidance = _section_between(answer, "Como responder:", ("Fontes:",))
+    if len(guidance.split()) < 18 or not citations:
+        return False
+    evidence_text = first_sentence(str(citations[0].get("text", "")), 260)
+    guidance_terms = _content_terms(guidance)
+    evidence_terms = _content_terms(evidence_text)
+    return len(guidance_terms & evidence_terms) >= 5
+
+
+def _section_between(answer: str, title: str, next_titles: tuple[str, ...]) -> str:
+    start = answer.find(title)
+    if start == -1:
+        return ""
+    body_start = start + len(title)
+    next_positions = [pos for next_title in next_titles if (pos := answer.find(next_title, body_start)) != -1]
+    end = min(next_positions) if next_positions else len(answer)
+    return answer[body_start:end].strip()
+
+
+def _content_terms(text: str) -> set[str]:
+    stop = {
+        "a",
+        "as",
+        "com",
+        "como",
+        "da",
+        "de",
+        "do",
+        "dos",
+        "e",
+        "em",
+        "na",
+        "no",
+        "o",
+        "os",
+        "para",
+        "por",
+        "que",
+        "um",
+        "uma",
+    }
+    return {word.lower().strip(".,;:()[]") for word in text.split() if len(word.strip(".,;:()[]")) > 3} - stop
 
 
 def _review_topic(state: TutorState) -> str:
@@ -584,6 +642,8 @@ def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:
     topic = topics[0] if topics else "escopo-indefinido"
     text = state.get("user_input", "").lower()
     if state.get("skill") == "tutor-revisa":
+        if _review_question_mode(state):
+            return
         level = "low" if any(word in text for word in ("não sei", "errado", "dúvida", "nao sei")) else "medium"
         memory.update_topic_mastery(
             state["user_id"],
@@ -613,3 +673,15 @@ def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:
             topic=topic,
             doubt_summary="pedido de explicação adicional",
         )
+
+
+def _filter_by_topic(chunks: list[dict[str, Any]], topic_context: dict[str, Any]) -> list[dict[str, Any]]:
+    topic_id = str(topic_context.get("topic_id") or "")
+    if not topic_id:
+        return chunks
+    matching = [chunk for chunk in chunks if topic_id in {str(topic) for topic in chunk.get("topics", [])}]
+    return matching or chunks
+
+
+def _review_question_mode(state: TutorState) -> bool:
+    return state.get("intent") == "start_review" and state.get("pending_review_action") in {"none", "new_request"}

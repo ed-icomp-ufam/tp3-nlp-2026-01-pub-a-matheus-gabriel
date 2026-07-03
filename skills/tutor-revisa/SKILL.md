@@ -37,20 +37,40 @@ revisão.
 - Não usar conhecimento externo ao corpus MCP.
 
 ## Avaliação da resposta do aluno
-- Se o aluno só pede revisão, gerar pergunta e dizer que ainda não há resposta
-  avaliada.
+- Se o aluno só pede revisão, gerar apenas uma pergunta de revisão, orientação
+  breve de como responder e fontes. Não avaliar, não listar lacunas e não
+  entregar a resposta pronta.
 - Ao gerar pergunta de revisão, persistir `review_state` com tópico, pergunta e
   evidências usadas.
 - Se a próxima mensagem pedir esclarecimento, usar `tutor-explica` e manter a
   revisão pendente.
 - Se a próxima mensagem responder à pergunta pendente, avaliar e marcar a
   revisão como concluída.
+- Se a próxima mensagem pedir nova revisão, substituir a pendência pela nova
+  pergunta de revisão.
+- Se a próxima mensagem cancelar a revisão, marcar a pendência como cancelada.
 - Comparar a resposta do aluno com os chunks recuperados.
 - Apontar lacunas de forma curta.
-- Atualizar `topic_mastery` e `frequent_doubts` quando houver dificuldade.
+- Atualizar `topic_mastery` e `frequent_doubts` apenas quando houver resposta
+  avaliada, nunca no turno que só cria a pergunta.
 - Normalizar pequenos desvios de formato do LLM preservando o texto gerado.
 
 ## Formato de saída
+
+### Início de revisão
+
+```text
+Pergunta:
+...
+
+Como responder:
+...
+
+Fontes:
+[S1] ...
+```
+
+### Avaliação de resposta
 
 ```text
 Pergunta:
