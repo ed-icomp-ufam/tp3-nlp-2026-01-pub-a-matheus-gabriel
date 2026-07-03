@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from typing import Any
 
 from agent.rag import SAFE_REFUSAL, citation_lines, first_sentence
@@ -88,6 +90,7 @@ def build_explain_prompt(
             "content": (
                 "Você é um tutor acadêmico. Use somente as evidências MCP fornecidas. "
                 "Não invente conteúdo. Cite apenas IDs existentes no formato [S1]. "
+                "Nunca mencione MCP, chunk, corpus ou ferramentas internas ao aluno. "
                 "Se não houver suporte suficiente, responda com a recusa segura. "
                 "Não use Markdown. Use exatamente estes títulos, nesta ordem: "
                 "Resposta curta:, Explicação:, Exemplo:, Fontes:. "
@@ -150,26 +153,33 @@ def build_revisa_prompt(
     topic_context: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     topic = (topic_context or {}).get("topic_name") or (topic_context or {}).get("topic_id") or "tópico recuperado"
-    if _review_question_mode(intent, pending_review_action):
+    pending = (session_context or {}).get("pending_review") or {}
+    if pending_review_action == "hint":
+        system = (
+            "Você dá uma dica curta para uma pergunta de revisão pendente. "
+            "Fale diretamente com o aluno. Não responda à pergunta completa. "
+            "Não cite fontes. Não mencione MCP, chunk, corpus ou ferramentas internas. "
+            "Não use Markdown. Use exatamente o título: Dica:."
+        )
+    elif _review_question_mode(intent, pending_review_action):
         system = (
             "Você inicia uma revisão ativa para o aluno. Fale diretamente com ele. "
             "Gere uma pergunta de revisão clara, curta e respondível usando somente as evidências MCP. "
-            "Não avalie a resposta do aluno, não liste lacunas e não diga que a resposta está incompleta, "
-            "porque ele ainda não respondeu. Não escreva instruções sobre o aluno, como 'peça ao aluno'. "
-            "Na seção Como responder:, não responda à pergunta; dê apenas orientação geral de formato. "
-            "Não use Markdown. Use exatamente os títulos: Pergunta:, Como responder:, Fontes:. "
-            "Toda resposta deve citar pelo menos [S1] e citar apenas fontes disponíveis."
+            "Não dê dica, não diga como responder, não cite fontes, não avalie e não liste lacunas. "
+            "Não mencione MCP, chunk, corpus ou ferramentas internas. "
+            "Não use Markdown. Use exatamente o título: Pergunta:."
         )
     else:
         system = (
             "Você avalia uma resposta de revisão do aluno. Fale diretamente com ele. "
             "Use 'sua resposta' ou 'você'; nunca fale do aluno em terceira pessoa. "
-            "Compare a resposta atual com a pergunta pendente quando ela existir e com as evidências MCP. "
-            "Aponte acertos antes das lacunas. Se a resposta estiver correta, diga que as lacunas centrais "
-            "são pequenas ou ausentes. Se estiver incompleta, seja específico e breve. "
-            "Não use Markdown. Use exatamente os títulos: Pergunta:, Avaliação:, "
-            "Lacunas percebidas:, Recomendação de revisão:, Fontes:. "
-            "Toda resposta deve citar pelo menos [S1] e citar apenas fontes disponíveis."
+            "Compare a resposta atual com a pergunta pendente e com os critérios esperados. "
+            "Não cobre conceitos que não estejam nos critérios esperados. "
+            "Se o aluno disser que não sabe, não use este modo; isso deve ser explicação. "
+            "Não mencione MCP, chunk, corpus ou ferramentas internas. "
+            "Não use Markdown. Use os títulos: Avaliação:, Pontos corretos:, O que faltou:, "
+            "Recomendação de revisão:, Material para revisar:. "
+            "Use O que faltou: somente se houver algo central faltando."
         )
     return [
         {
@@ -181,6 +191,7 @@ def build_revisa_prompt(
             "content": (
                 f"Pedido/resposta do aluno:\n{user_input}\n\n"
                 f"Tópico resolvido:\n{topic}\n\n"
+                f"Critérios esperados:\n{_expected_points_block(pending)}\n\n"
                 f"Contexto da sessão:\n{_session_block(session_context)}\n\n"
                 f"Memória pedagógica:\n{_memory_block(memory)}\n\n"
                 f"Evidências MCP:\n{_evidence_block(evidence)}"
@@ -211,10 +222,10 @@ def deterministic_explain_answer(
     reminder = "\n\nQuando quiser, responda à pergunta de revisão anterior." if pending_review_action == "clarification" else ""
     return (
         f"Resposta curta:\n{prefix}{first_sentence(first.get('text', ''))} [{sid}]\n\n"
-        f"Explicação:\nA evidência recuperada pelo MCP indica que este ponto deve ser entendido a partir do trecho citado. "
+        f"Explicação:\nA fonte consultada indica que este ponto deve ser entendido a partir do trecho citado. "
         f"{'Vou manter a explicação mais direta e gradual por causa do histórico do aluno. ' if simple else ''}"
         f"Use a fonte [{sid}] como base principal.\n\n"
-        f"Exemplo:\nPense no conceito como uma relação entre os elementos descritos no corpus, sem extrapolar além da fonte [{sid}].\n\n"
+        f"Exemplo:\nPense no conceito como uma relação entre os elementos descritos na fonte [{sid}].\n\n"
         f"Fontes:\n{citation_lines(evidence)}{recommendation}{reminder}"
     )
 
@@ -247,35 +258,79 @@ def deterministic_revisa_answer(
     intent: str = "",
     topic_context: dict[str, Any] | None = None,
 ) -> str:
+    pending = (session_context or {}).get("pending_review") or {}
+    if pending_review_action == "hint":
+        question = pending.get("question") or "a pergunta de revisão"
+        return f"Dica:\nPense nos termos centrais da pergunta: {question}"
     if not evidence:
         return SAFE_REFUSAL
-    source_id = evidence[0]["source_id"]
     topic = (
         (topic_context or {}).get("topic_name")
         or (topic_context or {}).get("topic_id")
         or (evidence[0].get("topics") or ["tópico recuperado"])[0]
     )
-    pending = (session_context or {}).get("pending_review") or {}
     if _review_question_mode(intent, pending_review_action):
         return (
-            f"Pergunta:\nExplique, com suas palavras, o conceito de {topic} e mencione os elementos centrais apresentados na fonte [{source_id}].\n\n"
-            "Como responder:\nResponda em 2 ou 3 frases. Tente definir o conceito primeiro e depois cite os processos, partes ou relações principais.\n\n"
-            f"Fontes:\n{citation_lines(evidence[:2])}"
+            f"Pergunta:\nExplique, com suas palavras, o conceito de {topic}."
         )
     if pending_review_action == "answer":
-        question = pending.get("question") or f"Explique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [{source_id}]."
-        evaluation = "Sua resposta foi comparada com a pergunta de revisão pendente e com o trecho recuperado."
+        evaluation = "Sua resposta foi comparada com a pergunta de revisão pendente e com os pontos esperados."
     else:
-        question = f"Explique, com suas palavras, o ponto central sobre {topic} apresentado na fonte [{source_id}]."
-        evaluation = "Sua resposta foi comparada com o trecho recuperado. Lacunas aparecem se ela não menciona os elementos centrais da fonte."
+        evaluation = "Sua resposta foi comparada com os pontos esperados do tópico."
+    expected = pending.get("expected_points") or _fallback_expected_points(evidence)
+    covered, missing = _split_review_points(user_input, expected)
+    correct_text = (
+        "Você cobriu: " + "; ".join(covered[:5]) + "."
+        if covered
+        else "Sua resposta ainda não cobriu os pontos centrais da pergunta."
+    )
+    missing_section = ""
+    if missing:
+        missing_section = "\n\nO que faltou:\nRevise: " + "; ".join(missing[:5]) + "."
+    recommendation = (
+        f"Revise {topic} focando nesses pontos e tente responder novamente com suas palavras."
+        if missing
+        else f"Mantenha esse resumo e avance para uma pergunta mais difícil sobre {topic} quando quiser."
+    )
     return (
-        f"Pergunta:\n{question}\n\n"
         f"Avaliação:\n{evaluation}\n\n"
-        f"Lacunas percebidas:\nVerifique se sua resposta menciona: {first_sentence(evidence[0].get('text', ''), 180)} [{source_id}]\n\n"
-        f"Recomendação de revisão:\nRevise {topic} usando passos curtos e compare sua resposta com a fonte citada.\n\n"
-        f"Fontes:\n{citation_lines(evidence[:1])}"
+        f"Pontos corretos:\n{correct_text}{missing_section}\n\n"
+        f"Recomendação de revisão:\n{recommendation}\n\n"
+        f"Material para revisar:\n{citation_lines(evidence[:1])}"
     )
 
 
 def _review_question_mode(intent: str, pending_review_action: str) -> bool:
     return intent == "start_review" and pending_review_action in {"none", "new_request"}
+
+
+def _expected_points_block(pending: dict[str, Any]) -> str:
+    points = pending.get("expected_points") or []
+    return "; ".join(str(point) for point in points[:8]) if points else "Sem critérios salvos; use a evidência principal."
+
+
+def _fallback_expected_points(evidence: list[dict[str, Any]]) -> list[str]:
+    if not evidence:
+        return []
+    sentence = first_sentence(str(evidence[0].get("text", "")), 260)
+    return [part.strip(" .") for part in sentence.split(",") if part.strip(" .")]
+
+
+def _split_review_points(user_input: str, expected: list[str]) -> tuple[list[str], list[str]]:
+    answer_terms = _content_terms(user_input)
+    covered: list[str] = []
+    missing: list[str] = []
+    for point in expected:
+        terms = _content_terms(point)
+        if terms and len(answer_terms & terms) >= max(1, min(2, len(terms))):
+            covered.append(point)
+        else:
+            missing.append(point)
+    return covered, missing
+
+
+def _content_terms(text: str) -> set[str]:
+    normalized = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    words = set(re.findall(r"[a-z0-9]{4,}", normalized))
+    stop = {"resposta", "errada", "explique", "conceito", "sobre", "como", "com", "suas", "palavras", "envolvendo"}
+    return words - stop

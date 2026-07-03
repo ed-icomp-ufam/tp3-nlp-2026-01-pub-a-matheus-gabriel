@@ -1,0 +1,1529 @@
+{
+  "passed": true,
+  "llm_enabled": true,
+  "provider": "lmstudio",
+  "model": "qwen2.5-7b-instruct-mlx",
+  "scenarios": [
+    {
+      "name": "inicio_revisao_sem_avaliacao_prematura",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "53029d73-ee5c-40a4-a7c8-67ab34c043d3",
+            "user_id": "aluno-inicio_revisao_sem_avaliacao_prematura",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:46:46",
+            "updated_at": "2026-07-03 14:46:46",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "resposta_correta_conclui_revisao",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "047467e1-f7bf-41dc-994a-26084e0dc729",
+            "user_id": "aluno-resposta_correta_conclui_revisao",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:46:50",
+            "updated_at": "2026-07-03 14:46:50",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "O ciclo hidrológico é o movimento contínuo da água, com evaporação, condensação, precipitação, infiltração e escoamento.",
+          "answer": "Avaliação:\nSua resposta foi comparada com a pergunta de revisão pendente e com os pontos esperados.\n\nPontos corretos:\nVocê cobriu: O ciclo hidrológico é o movimento contínuo da água na Terra; envolvendo evaporação; condensação; precipitação; infiltração e escoamento superficial.\n\nRecomendação de revisão:\nMantenha esse resumo e avance para uma pergunta mais difícil sobre Ciclo Hidrológico quando quiser.\n\nMaterial para revisar:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
+          "skill": "tutor-revisa",
+          "intent": "review_answer",
+          "intent_source": "llm",
+          "pending_review_action": "answer",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "o ciclo hidrologico e o movimento continuo da agua, com evaporacao, condensacao, precipitacao, infiltracao e escoamento.",
+            "expanded_query": "o ciclo hidrologico e o movimento continuo da agua, com evaporacao, condensacao, precipitacao, infiltracao e escoamento. ciclo Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "O ciclo hidrológico é o movimento contínuo da água, com evaporação, condensação, precipitação, infiltração e escoamento.",
+            "o ciclo hidrologico e o movimento continuo da agua, com evaporacao, condensacao, precipitacao, infiltracao e escoamento.",
+            "o ciclo hidrologico e o movimento continuo da agua, com evaporacao, condensacao, precipitacao, infiltracao e escoamento. ciclo Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "O ciclo hidrológico é o movimento contínuo da água, com evaporação, condensação, precipitação, infiltração e escoamento. Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": null,
+          "errors": [
+            "LLM normalizado para o formato obrigatório",
+            "LLM não seguiu o formato obrigatório; resposta determinística usada"
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "resposta_incompleta_conclui_revisao",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar bacia hidrográfica",
+          "answer": "Pergunta: O que é uma bacia hidrográfica e como é definida?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "bacias-hidrograficas",
+            "topic_name": "Bacias Hidrográficas",
+            "source": "classifier",
+            "normalized_input": "quero revisar bacia hidrografica",
+            "expanded_query": "quero revisar bacia hidrografica Bacias Hidrográficas",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar bacia hidrográfica",
+            "quero revisar bacia hidrografica",
+            "quero revisar bacia hidrografica Bacias Hidrográficas",
+            "Bacias Hidrográficas",
+            "bacia hidrografica revisar"
+          ],
+          "chunks": [
+            "chunk-0005",
+            "chunk-0006"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "5256706d-3d88-4872-b532-b0a3e5efa4a9",
+            "user_id": "aluno-resposta_incompleta_conclui_revisao",
+            "topic": "bacias-hidrograficas",
+            "question": "O que é uma bacia hidrográfica e como é definida?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:07",
+            "updated_at": "2026-07-03 14:47:07",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0005",
+                "collected_at": "2026-06-01T10:20:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.95,
+                "lexical_overlap": 2,
+                "raw_content_hash": "0aa7f4a9c0719a317c39c4167741edb01a65b4a452e09ee4d5dde5b2c754118f",
+                "score_final": 1.0875,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/bacia-conceito",
+                "text": "Uma bacia hidrográfica é a área de captação natural da água da precipitação que converge o escoamento para um único ponto de saída, o exutório. É delimitada pelos divisores de água.",
+                "topics": [
+                  "bacias-hidrograficas"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0006",
+                "collected_at": "2026-06-01T10:25:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.66,
+                "lexical_overlap": 1,
+                "raw_content_hash": "89b63e2cb92ec5af70c8dc7fff0e587d01c8a1176d0192539b9eb031e873c2f3",
+                "score_final": 0.815,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/tempo-concentracao",
+                "text": "O tempo de concentração é o intervalo necessário para que toda a bacia contribua para o escoamento no exutório. Depende do comprimento e da declividade do talvegue principal.",
+                "topics": [
+                  "bacias-hidrograficas",
+                  "ciclo-hidrologico"
+                ]
+              }
+            ],
+            "expected_points": [
+              "Uma bacia hidrográfica é a área de captação natural da água da precipitação que converge o escoamento para um único ponto de saída",
+              "o exutório"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "Não sei explicar direito.",
+          "answer": "Resposta curta:\nUma bacia hidrográfica é a área onde a água das chuvas converge para um único ponto de saída.\n\nExplicação:\nUma bacia hidrográfica é uma região geográfica onde todas as águas pluviais, inclusive rios e mananciais subterrâneos, fluem para um ponto comum, geralmente uma margem de rio ou o mar. Esta área é delimitada pelos divisores de água, que são as linhas imaginárias que separam a bacia hidrográfica em questão das outras.\n\nExemplo:\nImagine uma montanha com várias rios fluindo para ela. A área coberta por esses rios, incluindo a montanha e as terras adjacentes até onde a água pode fluir, formaria uma bacia hidrográfica. Se todos esses rios convergirem para um rio principal ou o mar, então essa área seria a bacia hidrográfica.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/bacia-conceito",
+          "skill": "tutor-explica",
+          "intent": "review_clarification",
+          "intent_source": "deterministic",
+          "pending_review_action": "clarification",
+          "topic_context": {
+            "topic_id": "bacias-hidrograficas",
+            "topic_name": "Bacias Hidrográficas",
+            "source": "classifier",
+            "normalized_input": "nao sei explicar direito.",
+            "expanded_query": "nao sei explicar direito. Bacias Hidrográficas",
+            "corrections": []
+          },
+          "queries": [
+            "nao sei explicar direito.",
+            "nao sei explicar direito. Bacias Hidrográficas",
+            "Bacias Hidrográficas",
+            "direito explicar sei"
+          ],
+          "chunks": [
+            "chunk-0005"
+          ],
+          "citations": [
+            "S1"
+          ],
+          "pending_review": {
+            "session_id": "5256706d-3d88-4872-b532-b0a3e5efa4a9",
+            "user_id": "aluno-resposta_incompleta_conclui_revisao",
+            "topic": "bacias-hidrograficas",
+            "question": "O que é uma bacia hidrográfica e como é definida?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:07",
+            "updated_at": "2026-07-03 14:47:07",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0005",
+                "collected_at": "2026-06-01T10:20:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.95,
+                "lexical_overlap": 2,
+                "raw_content_hash": "0aa7f4a9c0719a317c39c4167741edb01a65b4a452e09ee4d5dde5b2c754118f",
+                "score_final": 1.0875,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/bacia-conceito",
+                "text": "Uma bacia hidrográfica é a área de captação natural da água da precipitação que converge o escoamento para um único ponto de saída, o exutório. É delimitada pelos divisores de água.",
+                "topics": [
+                  "bacias-hidrograficas"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0006",
+                "collected_at": "2026-06-01T10:25:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.66,
+                "lexical_overlap": 1,
+                "raw_content_hash": "89b63e2cb92ec5af70c8dc7fff0e587d01c8a1176d0192539b9eb031e873c2f3",
+                "score_final": 0.815,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/tempo-concentracao",
+                "text": "O tempo de concentração é o intervalo necessário para que toda a bacia contribua para o escoamento no exutório. Depende do comprimento e da declividade do talvegue principal.",
+                "topics": [
+                  "bacias-hidrograficas",
+                  "ciclo-hidrologico"
+                ]
+              }
+            ],
+            "expected_points": [
+              "Uma bacia hidrográfica é a área de captação natural da água da precipitação que converge o escoamento para um único ponto de saída",
+              "o exutório"
+            ]
+          },
+          "errors": [
+            "LLM normalizado para o formato obrigatório"
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "dica_mantem_revisao_pendente",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "a3f1bc1e-7604-4ad2-ae67-0fab8c62399a",
+            "user_id": "aluno-dica_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:22",
+            "updated_at": "2026-07-03 14:47:22",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "me dá uma dica",
+          "answer": "Dica:\nPense nos termos centrais da pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "review_hint",
+          "intent_source": "deterministic",
+          "pending_review_action": "hint",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "me da uma dica",
+            "expanded_query": "me da uma dica Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "me da uma dica",
+            "me da uma dica Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "dica"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "a3f1bc1e-7604-4ad2-ae67-0fab8c62399a",
+            "user_id": "aluno-dica_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:22",
+            "updated_at": "2026-07-03 14:47:22",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "esclarecimento_mantem_revisao_pendente",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "3a0150e8-6068-4cff-8bc7-5885a7081535",
+            "user_id": "aluno-esclarecimento_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:31",
+            "updated_at": "2026-07-03 14:47:31",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "me relembra o que é hidrológico?",
+          "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento superficial.\n\nExplicação:\nO ciclo hidrológico é um processo natural que descreve a circulação da água na superfície terrestre, nos oceanos e no subsolo. Ele é impulsionado pela energia do sol e pela gravidade, criando um ciclo fechado que sustenta a vida na Terra. As principais etapas do ciclo incluem:\n\n1. Evaporação: A água dos oceanos, rios, lagos e solos é transformada em vapor.\n2. Condensação: O vapor se transforma em nuvens através da condensação.\n3. Precipitação: A água cai na forma de chuva, neve ou gelo.\n4. Infiltração: A água que não é absorvida imediatamente retorna ao solo ou aos rios.\n5. Escoamento superficial: A água que escorre sobre a superfície do solo eventualmente chega aos rios e oceanos.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/evapotranspiracao\n[S3] https://exemplo.org/hidrologia/tempo-concentracao",
+          "skill": "tutor-explica",
+          "intent": "review_clarification",
+          "intent_source": "llm",
+          "pending_review_action": "clarification",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "me relembra o que e hidrologico",
+            "expanded_query": "me relembra o que e hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "me relembra o que é hidrológico",
+            "me relembra o que e hidrologico",
+            "me relembra o que e hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "me relembra o que é hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002",
+            "chunk-0006"
+          ],
+          "citations": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "pending_review": {
+            "session_id": "3a0150e8-6068-4cff-8bc7-5885a7081535",
+            "user_id": "aluno-esclarecimento_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:31",
+            "updated_at": "2026-07-03 14:47:31",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [
+            "LLM normalizado para o formato obrigatório"
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "novo_assunto_mantem_revisao_pendente",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "0eb9d7d5-01e2-471b-821c-c5560c7d18fb",
+            "user_id": "aluno-novo_assunto_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:47",
+            "updated_at": "2026-07-03 14:47:47",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "O que é precipitação?",
+          "answer": "Resposta curta:\nPrecipitação é o processo pelo qual gotas de água caem da atmosfera, como chuva, neve ou granizo.\n\nExplicação:\nPrecipitação é um componente crucial do ciclo hidrológico, ocorrendo quando o vapor d'água na atmosfera condensa e atinge tamanho suficiente para cair sob a ação da gravidade. Existem vários tipos de precipitação, incluindo precipitação convectiva (geralmente associada a tempestades), orográfica (ocorrendo quando ventos levam umidade contra uma montanha, fazendo com que ela caia como chuva) e frontal (ocorrendo quando massas de ar com temperaturas diferentes se encontram).\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos\n[S2] https://exemplo.org/hidrologia/pluviometria",
+          "skill": "tutor-explica",
+          "intent": "explain",
+          "intent_source": "deterministic",
+          "pending_review_action": "new_request",
+          "topic_context": {
+            "topic_id": "precipitacao",
+            "topic_name": "Precipitação",
+            "source": "classifier",
+            "normalized_input": "o que e precipitacao?",
+            "expanded_query": "o que e precipitacao? Precipitação",
+            "corrections": []
+          },
+          "queries": [
+            "o que e precipitacao?",
+            "o que e precipitacao? Precipitação",
+            "Precipitação",
+            "precipitacao"
+          ],
+          "chunks": [
+            "chunk-0003",
+            "chunk-0004"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "0eb9d7d5-01e2-471b-821c-c5560c7d18fb",
+            "user_id": "aluno-novo_assunto_mantem_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:47:47",
+            "updated_at": "2026-07-03 14:47:47",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [
+            "LLM normalizado para o formato obrigatório"
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "cancelamento_remove_revisao_pendente",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "ac06068d-bb99-4574-8174-c244dfdcc5e8",
+            "user_id": "aluno-cancelamento_remove_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:01",
+            "updated_at": "2026-07-03 14:48:01",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "cancela revisão",
+          "answer": "Revisão pendente cancelada. Posso continuar com outro tópico quando quiser.",
+          "skill": "tutor-explica",
+          "intent": "cancel_review",
+          "intent_source": "deterministic",
+          "pending_review_action": "cancel",
+          "topic_context": {},
+          "queries": [],
+          "chunks": [],
+          "citations": [],
+          "pending_review": null,
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "nova_revisao_substitui_pendencia",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "0bdc15c4-4147-4ccc-9690-4c09ff10b15d",
+            "user_id": "aluno-nova_revisao_substitui_pendencia",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:09",
+            "updated_at": "2026-07-03 14:48:09",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "quero revisar precipitação",
+          "answer": "Pergunta: Quais são os principais tipos de precipitação mencionados no ciclo hidrológico?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "new_request",
+          "topic_context": {
+            "topic_id": "precipitacao",
+            "topic_name": "Precipitação",
+            "source": "classifier",
+            "normalized_input": "quero revisar precipitacao",
+            "expanded_query": "quero revisar precipitacao Precipitação",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar precipitação",
+            "quero revisar precipitacao",
+            "quero revisar precipitacao Precipitação",
+            "Precipitação",
+            "quero revisar precipitação Precipitação"
+          ],
+          "chunks": [
+            "chunk-0003",
+            "chunk-0004"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "0bdc15c4-4147-4ccc-9690-4c09ff10b15d",
+            "user_id": "aluno-nova_revisao_substitui_pendencia",
+            "topic": "precipitacao",
+            "question": "Quais são os principais tipos de precipitação mencionados no ciclo hidrológico?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:09",
+            "updated_at": "2026-07-03 14:48:15",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0003",
+                "collected_at": "2026-06-01T10:10:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.88,
+                "lexical_overlap": 1,
+                "raw_content_hash": "88f2897a2caa5772bd2dda5474cc3338544cceb534996da6e33dc57cf45dc44c",
+                "score_final": 1.17,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/precipitacao-tipos",
+                "text": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. Os tipos principais são a precipitação convectiva, a orográfica e a frontal.",
+                "topics": [
+                  "precipitacao"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0004",
+                "collected_at": "2026-06-01T10:15:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.71,
+                "lexical_overlap": 1,
+                "raw_content_hash": "ea22c0a3130af7f728196a64b9bcf2c6c5127eb16280b3cdb55bb081a194393c",
+                "score_final": 1.1275,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/pluviometria",
+                "text": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros. Pluviômetros e pluviógrafos registram volume e intensidade da precipitação ao longo do tempo.",
+                "topics": [
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "pedido_revisao_com_typo_resolve_topico",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "gostaria de revisar o conceito de preciptação",
+          "answer": "Pergunta: Quais são os principais tipos de precipitação mencionados no texto?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "precipitacao",
+            "topic_name": "Precipitação",
+            "source": "classifier",
+            "normalized_input": "gostaria de revisar o conceito de precipitacao",
+            "expanded_query": "gostaria de revisar o conceito de precipitacao Precipitação",
+            "corrections": []
+          },
+          "queries": [
+            "gostaria de revisar o conceito de precipitação",
+            "gostaria de revisar o conceito de precipitacao",
+            "gostaria de revisar o conceito de precipitacao Precipitação",
+            "Precipitação",
+            "gostaria de revisar o conceito de precipitação Precipitação"
+          ],
+          "chunks": [
+            "chunk-0003",
+            "chunk-0004"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "c933c2bb-b4dd-40b1-83ec-ddd8bf16299c",
+            "user_id": "aluno-pedido_revisao_com_typo_resolve_topico",
+            "topic": "precipitacao",
+            "question": "Quais são os principais tipos de precipitação mencionados no texto?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:21",
+            "updated_at": "2026-07-03 14:48:21",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0003",
+                "collected_at": "2026-06-01T10:10:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.88,
+                "lexical_overlap": 1,
+                "raw_content_hash": "88f2897a2caa5772bd2dda5474cc3338544cceb534996da6e33dc57cf45dc44c",
+                "score_final": 0.87,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/precipitacao-tipos",
+                "text": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. Os tipos principais são a precipitação convectiva, a orográfica e a frontal.",
+                "topics": [
+                  "precipitacao"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0004",
+                "collected_at": "2026-06-01T10:15:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.71,
+                "lexical_overlap": 1,
+                "raw_content_hash": "ea22c0a3130af7f728196a64b9bcf2c6c5127eb16280b3cdb55bb081a194393c",
+                "score_final": 0.8275,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/pluviometria",
+                "text": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros. Pluviômetros e pluviógrafos registram volume e intensidade da precipitação ao longo do tempo.",
+                "topics": [
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "avaliacao_direta_sem_pendencia",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Me avalie: não sei responder ciclo hidrológico",
+          "answer": "Resposta curta:\nO ciclo hidrológico envolve etapas como evaporação, condensação, precipitação, infiltração e escoamento.\n\nExplicação:\nO ciclo hidrológico é um processo natural que descreve o movimento contínuo da água na Terra. Ele inclui várias etapas: a evaporação, onde a água do solo e dos corpos hídricos é transformada em vapor; a condensação, onde o vapor se transforma em nuvens; a precipitação, como chuva ou neve, que retorna à superfície da Terra; a infiltração, onde parte da água penetra no solo; e o escoamento superficial, onde a água flui sobre a superfície. A energia solar e a gravidade são os principais agentes que impulsionam este ciclo.\n\nExemplo:\nImagine uma árvore no campo. Durante o dia, a água do solo é absorvida pelas raízes e transportada para as folhas. Lá, parte da água é liberada na atmosfera através do processo de transpiração. Esta água vaporizada se eleva e, com o frio, condensa-se formando nuvens. Posteriormente, pode precipitar como chuva, retornando ao solo e iniciando o ciclo novamente.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/evapotranspiracao",
+          "skill": "tutor-explica",
+          "intent": "explain",
+          "intent_source": "deterministic",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "me avalie: nao sei responder ciclo hidrologico",
+            "expanded_query": "me avalie: nao sei responder ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "me avalie: nao sei responder ciclo hidrologico",
+            "me avalie: nao sei responder ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "avalie ciclo hidrologico responder sei"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": null,
+          "errors": [],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "simulado_nao_consome_revisao_pendente",
+      "passed": true,
+      "turns": [
+        {
+          "index": 1,
+          "input": "Quero revisar ciclo hidrológico",
+          "answer": "Pergunta: Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+          "skill": "tutor-revisa",
+          "intent": "start_review",
+          "intent_source": "llm",
+          "pending_review_action": "none",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "quero revisar ciclo hidrologico",
+            "expanded_query": "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "quero revisar ciclo hidrológico",
+            "quero revisar ciclo hidrologico",
+            "quero revisar ciclo hidrologico Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "quero revisar ciclo hidrológico Ciclo Hidrológico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "bf435465-3fd9-422f-9489-eab42f22db94",
+            "user_id": "aluno-simulado_nao_consome_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:35",
+            "updated_at": "2026-07-03 14:48:35",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "index": 2,
+          "input": "Modo ENADE: sobre ciclo hidrológico, escolha a alternativa correta. a) envolve evaporação e precipitação b) é teoria musical",
+          "answer": "Alternativa: A\n\nJustificativa curta:\nA alternativa deve ser escolhida apenas se corresponder ao trecho: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/evapotranspiracao",
+          "skill": "tutor-simulado",
+          "intent": "simulado",
+          "intent_source": "deterministic",
+          "pending_review_action": "new_request",
+          "topic_context": {
+            "topic_id": "ciclo-hidrologico",
+            "topic_name": "Ciclo Hidrológico",
+            "source": "classifier",
+            "normalized_input": "modo enade: sobre ciclo hidrologico, escolha a alternativa correta. a) envolve evaporacao e precipitacao b) e teoria musical",
+            "expanded_query": "modo enade: sobre ciclo hidrologico, escolha a alternativa correta. a) envolve evaporacao e precipitacao b) e teoria musical Ciclo Hidrológico",
+            "corrections": []
+          },
+          "queries": [
+            "modo enade: sobre ciclo hidrologico, escolha a alternativa correta. a) envolve evaporacao e precipitacao b) e teoria musical",
+            "modo enade: sobre ciclo hidrologico, escolha a alternativa correta. a) envolve evaporacao e precipitacao b) e teoria musical Ciclo Hidrológico",
+            "Ciclo Hidrológico",
+            "alternativa ciclo correta enade envolve escolha evaporacao hidrologico"
+          ],
+          "chunks": [
+            "chunk-0001",
+            "chunk-0002"
+          ],
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "pending_review": {
+            "session_id": "bf435465-3fd9-422f-9489-eab42f22db94",
+            "user_id": "aluno-simulado_nao_consome_revisao_pendente",
+            "topic": "ciclo-hidrologico",
+            "question": "Qual é a definição do ciclo hidrológico e quais são as principais etapas envolvidas?",
+            "status": "pending",
+            "created_at": "2026-07-03 14:48:35",
+            "updated_at": "2026-07-03 14:48:35",
+            "evidence": [
+              {
+                "chunk_id": "chunk-0001",
+                "collected_at": "2026-06-01T10:00:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.92,
+                "lexical_overlap": 2,
+                "raw_content_hash": "c3d9329cff055da46fe98efcb205b029b3869893cc9c3645570b96fabca1686a",
+                "score_final": 1.346667,
+                "source_id": "S1",
+                "source_url": "https://exemplo.org/hidrologia/ciclo-hidrologico",
+                "text": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento.",
+                "topics": [
+                  "ciclo-hidrologico"
+                ]
+              },
+              {
+                "chunk_id": "chunk-0002",
+                "collected_at": "2026-06-01T10:05:00Z",
+                "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+                "discipline": "Fundamentos de Hidrologia",
+                "evaluator_score": 0.8,
+                "lexical_overlap": 0,
+                "raw_content_hash": "b57d726d1497ee65fd7263205aca91efc284c2b3ebf64443d4c61ca8bb3b46d1",
+                "score_final": 0.65,
+                "source_id": "S2",
+                "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+                "text": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia.",
+                "topics": [
+                  "ciclo-hidrologico",
+                  "precipitacao"
+                ]
+              }
+            ],
+            "expected_points": [
+              "O ciclo hidrológico é o movimento contínuo da água na Terra",
+              "envolvendo evaporação",
+              "condensação",
+              "precipitação",
+              "infiltração e escoamento superficial"
+            ]
+          },
+          "errors": [
+            "LLM normalizado para o formato obrigatório"
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

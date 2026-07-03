@@ -47,7 +47,8 @@ CASES = [
         "name": "fontes_anteriores",
         "input": "Liste as fontes da resposta anterior",
         "skill": "tutor-explica",
-        "must": ["Fontes da resposta anterior:", "[S1]", "chunk-0003"],
+        "must": ["Fontes da resposta anterior:", "[S1]", "https://exemplo.org/hidrologia/precipitacao-tipos"],
+        "must_not": ["chunk"],
         "queries": [],
         "tools": ["list_topics"],
     },
@@ -73,15 +74,24 @@ CASES = [
         "name": "revisa_pergunta",
         "input": "Quero revisar ciclo hidrológico",
         "skill": "tutor-revisa",
-        "must": ["Pergunta:", "Como responder:", "Fontes:", "[S1]"],
-        "must_not": ["Avaliação:", "Lacunas percebidas:"],
+        "must": ["Pergunta:"],
+        "must_not": ["Como responder:", "Fontes:", "[S1]", "Avaliação:", "Lacunas percebidas:"],
         "first_chunk": "chunk-0001",
     },
     {
-        "name": "revisa_avalia",
+        "name": "revisa_nao_sei_explica",
         "input": "Me avalie: não sei responder ciclo hidrológico",
+        "skill": "tutor-explica",
+        "must": ["Resposta curta:", "Explicação:", "Fontes:"],
+        "must_not": ["Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:"],
+        "first_chunk": "chunk-0001",
+    },
+    {
+        "name": "revisa_avalia_resposta_fraca",
+        "input": "Resposta errada: é só chuva",
         "skill": "tutor-revisa",
-        "must": ["Pergunta:", "Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:"],
+        "must": ["Avaliação:", "Pontos corretos:", "O que faltou:", "Recomendação de revisão:", "Material para revisar:"],
+        "must_not": ["Pergunta:", "Lacunas percebidas:"],
         "first_chunk": "chunk-0001",
     },
 ]
@@ -94,7 +104,7 @@ def _llm_enabled() -> bool:
     legacy = os.getenv("TUTOR_USE_LMSTUDIO")
     if legacy is not None:
         return legacy == "1"
-    return True
+    return False
 
 
 def _case_checks(case: dict[str, Any], answer: str, state: dict[str, Any]) -> list[str]:
