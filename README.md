@@ -119,8 +119,9 @@ disciplina retornada — sem hard-coding de disciplina ou de servidor.
 ```bash
 # 1.4 — conformidade do contrato contra o mock (rode a partir do kit;
 #        sem --target, usa o agente_conteudo_mock embutido):
+( mkdir -p evaluation/generated )
 ( cd ../kit-compatibilidade-tp3 && \
-  python -m check_contract --json "$OLDPWD/evaluation/contract/report.json" )
+  python -m check_contract --json "$OLDPWD/evaluation/generated/contract_report.json" )
 
 # 1.3 — Suíte Estrutural (~10 itens, skill tutor-explica) com o mock como conteúdo:
 #   registre os resultados em evaluation/structural/

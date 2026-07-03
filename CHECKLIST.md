@@ -5,9 +5,9 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 
 ## Componente e contrato
 - [x] `manifest.json` preenchido (tipo `tutor`, modelo base, skills, formato de memória) — _onde: manifest.json_
-- [x] `check_contract` executado contra o servidor de conteúdo e salvo em `evaluation/contract/` — _onde: evaluation/contract/report.json; comando documentado em evaluation/contract/README.md_
+- [x] `check_contract` executado contra o servidor de conteúdo — _onde: relatório curado em docs/reports/mcp_contract_report.md; JSON bruto gerado localmente e ignorado pelo Git_
 - [x] Cliente MCP versionado (`agent/mcp_config(.example).json`); sem hard-coding de disciplina/servidor — _onde: agent/mcp_config.example.json versionado; agent/mcp_config.json ignorado no .gitignore_
-- [x] Acesso ao conteúdo **exclusivamente** via contrato MCP; sem coleta externa (verificável por logs) — _onde: evaluation/structural/structural_eval.jsonl registra apenas list_topics/corpus_query; avaliação em evaluation/structural/run_structural_eval.py_
+- [x] Acesso ao conteúdo **exclusivamente** via contrato MCP; sem coleta externa (verificável por logs) — _onde: evaluation/structural/run_structural_eval.py registra logs JSONL locais com list_topics/corpus_query_
 
 ## Agente (loop, memória, configuração dinâmica)
 - [x] Loop conversacional funcional (`agent/`) — _onde: agent/__main__.py chama TutorLoop.run; agent/loop.py::TutorLoop.handle invoca LangGraph em agent/graph.py_
@@ -22,7 +22,7 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] (bônus) `skills/tutor-revisa/SKILL.md` plenamente funcional — _onde: agent/graph.py implementa fluxo tutor-revisa; agent/memory.py atualiza topic_mastery/frequent_doubts; skills/tutor-revisa/SKILL.md documenta a skill; evidência em evaluation/content/revisa_smoke.py_
 
 ## Avaliação
-- [x] **Fase 1** — Suíte Estrutural (skill `tutor-explica`) contra o mock → `evaluation/structural/` — _onde: evaluation/structural/run_structural_eval.py, structural_eval.jsonl, report.json e mcp_config_used.json_
+- [x] **Fase 1** — Suíte Estrutural (skill `tutor-explica`) contra o mock → `evaluation/structural/` — _onde: evaluation/structural/run_structural_eval.py e mcp_config_used.json; JSON/JSONL brutos gerados localmente e ignorados pelo Git_
 - [ ] **Fase 2** — Suíte de Conteúdo ENADE (skill `tutor-simulado`) com os 2 agentes sorteados — _onde:_
 - [ ] **Fase 2** — Suíte Estrutural (skill `tutor-explica`) em cada conexão — _onde:_
 - [ ] Relatório de interoperabilidade em `evaluation/interop/` (logs, tabelas, análise) — _onde:_

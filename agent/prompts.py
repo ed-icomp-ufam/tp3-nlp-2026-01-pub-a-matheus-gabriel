@@ -173,13 +173,15 @@ def build_revisa_prompt(
         system = (
             "Você avalia uma resposta de revisão do aluno. Fale diretamente com ele. "
             "Use 'sua resposta' ou 'você'; nunca fale do aluno em terceira pessoa. "
-            "Compare a resposta atual com a pergunta pendente e com os critérios esperados. "
+            "Diga o resultado pedagógico da avaliação; nunca descreva o processo de comparação. "
             "Não cobre conceitos que não estejam nos critérios esperados. "
             "Se o aluno disser que não sabe, não use este modo; isso deve ser explicação. "
             "Não mencione MCP, chunk, corpus ou ferramentas internas. "
-            "Não use Markdown. Use os títulos: Avaliação:, Pontos corretos:, O que faltou:, "
-            "Recomendação de revisão:, Material para revisar:. "
-            "Use O que faltou: somente se houver algo central faltando."
+            "Não use frases como 'sua resposta foi comparada' ou 'pontos esperados'. "
+            "Não use Markdown. Use os títulos: Avaliação:, O que você acertou:, O que ajustar:, "
+            "Resposta esperada:, Próximo passo:, Material para revisar:. "
+            "Use O que ajustar: somente se houver algo central faltando. "
+            "A Resposta esperada deve ser uma resposta-modelo de 2 frases, com definição e mecanismo/processos centrais."
         )
     return [
         {
@@ -273,29 +275,37 @@ def deterministic_revisa_answer(
         return (
             f"Pergunta:\nExplique, com suas palavras, o conceito de {topic}."
         )
-    if pending_review_action == "answer":
-        evaluation = "Sua resposta foi comparada com a pergunta de revisão pendente e com os pontos esperados."
-    else:
-        evaluation = "Sua resposta foi comparada com os pontos esperados do tópico."
     expected = pending.get("expected_points") or _fallback_expected_points(evidence)
     covered, missing = _split_review_points(user_input, expected)
+    expected_answer = _expected_answer(expected, topic, evidence)
+    missing_focus = _missing_focus(missing)
+    if missing and covered:
+        evaluation = (
+            f"Sua resposta está parcialmente correta: você trouxe {_covered_summary(covered[:2])}, "
+            f"mas ainda precisa incluir {missing_focus}."
+        )
+    elif missing:
+        evaluation = f"Sua resposta ainda precisa chegar ao ponto central sobre {topic}."
+    else:
+        evaluation = f"Sua resposta está correta e cobre o essencial sobre {topic}."
     correct_text = (
-        "Você cobriu: " + "; ".join(covered[:5]) + "."
+        "Você incluiu " + _covered_summary(covered) + "."
         if covered
-        else "Sua resposta ainda não cobriu os pontos centrais da pergunta."
+        else "Ainda não apareceu uma ideia correta suficiente para avaliar domínio do conceito."
     )
-    missing_section = ""
+    adjustment = ""
     if missing:
-        missing_section = "\n\nO que faltou:\nRevise: " + "; ".join(missing[:5]) + "."
-    recommendation = (
-        f"Revise {topic} focando nesses pontos e tente responder novamente com suas palavras."
+        adjustment = "\n\nO que ajustar:\n" + _missing_guidance(missing[:3])
+    next_step = (
+        "Tente responder novamente trazendo " + missing_focus + " em uma resposta mais completa."
         if missing
-        else f"Mantenha esse resumo e avance para uma pergunta mais difícil sobre {topic} quando quiser."
+        else f"Você pode avançar para uma pergunta mais difícil sobre {topic}."
     )
     return (
         f"Avaliação:\n{evaluation}\n\n"
-        f"Pontos corretos:\n{correct_text}{missing_section}\n\n"
-        f"Recomendação de revisão:\n{recommendation}\n\n"
+        f"O que você acertou:\n{correct_text}{adjustment}\n\n"
+        f"Resposta esperada:\n{expected_answer}\n\n"
+        f"Próximo passo:\n{next_step}\n\n"
         f"Material para revisar:\n{citation_lines(evidence[:1])}"
     )
 
@@ -312,8 +322,126 @@ def _expected_points_block(pending: dict[str, Any]) -> str:
 def _fallback_expected_points(evidence: list[dict[str, Any]]) -> list[str]:
     if not evidence:
         return []
-    sentence = first_sentence(str(evidence[0].get("text", "")), 260)
-    return [part.strip(" .") for part in sentence.split(",") if part.strip(" .")]
+    sentences = _sentences(str(evidence[0].get("text", "")))[:2]
+    points: list[str] = []
+    if sentences:
+        points.extend(part.strip(" .") for part in sentences[0].split(",") if part.strip(" ."))
+    if len(sentences) > 1:
+        points.append(sentences[1].strip(" ."))
+    return points[:8]
+
+
+def _expected_answer(expected: list[str], topic: str, evidence: list[dict[str, Any]]) -> str:
+    cleaned = [_clean_point(point) for point in expected if _clean_point(point)]
+    if not cleaned:
+        return f"Uma resposta completa deve explicar o ponto central sobre {topic}."
+    context = _context_sentence(evidence, cleaned)
+    definition = next((point for point in cleaned if _has_definition_verb(point)), "")
+    fragments = [point for point in cleaned if point != definition and point != context]
+    if definition:
+        first = _capitalize(definition)
+    else:
+        first = f"{topic} é um processo relacionado a {cleaned[0]}"
+        fragments = cleaned[1:]
+    if fragments:
+        first = first.rstrip(".") + ", envolvendo " + _human_join(fragments[:5]) + "."
+    elif not first.endswith("."):
+        first += "."
+    if context:
+        return first + " " + _capitalize(context).rstrip(".") + "."
+    return first
+
+
+def _context_sentence(evidence: list[dict[str, Any]], cleaned_points: list[str]) -> str:
+    if not evidence:
+        return ""
+    sentences = _sentences(str(evidence[0].get("text", "")))
+    if len(sentences) < 2:
+        return ""
+    candidate = _clean_point(sentences[1])
+    if not candidate or candidate in cleaned_points[:1]:
+        return ""
+    return candidate
+
+
+def _missing_guidance(missing: list[str]) -> str:
+    focus = _missing_focus(missing)
+    if focus == "o ponto central":
+        return "Inclua o ponto central da pergunta."
+    if focus.startswith("a definição"):
+        if "," in focus:
+            first, rest = focus.split(",", 1)
+            return "Explique " + first + " e inclua" + rest + "."
+        return "Explique " + focus + "."
+    return "Inclua também " + focus + "."
+
+
+def _missing_focus(missing: list[str]) -> str:
+    cleaned = [_point_label(point) for point in missing if _point_label(point)]
+    if not cleaned:
+        return "o ponto central"
+    has_definition = any(_has_definition_verb(point) for point in cleaned)
+    fragments = [point for point in cleaned if not _has_definition_verb(point)]
+    if has_definition and len(cleaned) > 2:
+        return "a definição do conceito e os processos principais"
+    if has_definition and fragments:
+        return "a definição do conceito e " + _human_join(fragments[:2])
+    if has_definition:
+        return "a definição do conceito"
+    return _human_join(cleaned[:3])
+
+
+def _clean_point(point: str) -> str:
+    cleaned = " ".join(str(point).strip(" .").split())
+    for prefix in ("envolvendo ", "incluindo "):
+        if cleaned.lower().startswith(prefix):
+            cleaned = cleaned[len(prefix) :]
+    return cleaned[:1].lower() + cleaned[1:] if cleaned else ""
+
+
+def _capitalize(text: str) -> str:
+    return text[:1].upper() + text[1:] if text else text
+
+
+def _covered_summary(covered: list[str]) -> str:
+    cleaned = [_point_label(point) for point in covered if _point_label(point)]
+    if len(cleaned) <= 6:
+        return _human_join(cleaned)
+    return _human_join(cleaned[:6]) + " e outros pontos centrais"
+
+
+def _point_label(point: str) -> str:
+    cleaned = _clean_point(point)
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower()
+    if _has_definition_verb(cleaned) and len(cleaned.split()) > 6:
+        return "a definição geral"
+    if " são os principais agentes" in lowered:
+        return cleaned.split(" são os principais agentes", 1)[0]
+    if len(cleaned) > 90:
+        return " ".join(cleaned.split()[:10])
+    return cleaned
+
+
+def _has_definition_verb(text: str) -> bool:
+    lowered = f" {text.lower()} "
+    return any(verb in lowered for verb in (" é ", " ocorre ", " combina ", " mede ", " representa "))
+
+
+def _sentences(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+
+
+def _human_join(items: Any) -> str:
+    values = [str(item) for item in items if str(item)]
+    if not values:
+        return "o ponto central"
+    if len(values) == 1:
+        return values[0]
+    if len(values) > 2 and " e " in values[-1]:
+        return ", ".join(values[:-1]) + ", " + values[-1]
+    return ", ".join(values[:-1]) + " e " + values[-1]
 
 
 def _split_review_points(user_input: str, expected: list[str]) -> tuple[list[str], list[str]]:

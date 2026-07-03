@@ -90,8 +90,8 @@ CASES = [
         "name": "revisa_avalia_resposta_fraca",
         "input": "Resposta errada: é só chuva",
         "skill": "tutor-revisa",
-        "must": ["Avaliação:", "Pontos corretos:", "O que faltou:", "Recomendação de revisão:", "Material para revisar:"],
-        "must_not": ["Pergunta:", "Lacunas percebidas:"],
+        "must": ["Avaliação:", "O que você acertou:", "O que ajustar:", "Resposta esperada:", "Próximo passo:", "Material para revisar:"],
+        "must_not": ["Pergunta:", "Lacunas percebidas:", "Pontos corretos:", "Recomendação de revisão:", "Sua resposta foi comparada", "pontos esperados"],
         "first_chunk": "chunk-0001",
     },
 ]

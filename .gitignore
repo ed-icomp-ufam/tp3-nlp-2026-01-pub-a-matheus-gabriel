@@ -34,7 +34,13 @@ data/memory/*.db-*
 # === Temporários de execução ===
 *.tmp
 *.log
-evaluation/structural/tutor_runs.jsonl
+
+# === Saídas geradas por avaliação ===
+evaluation/**/*.jsonl
+evaluation/**/*_report.json
+evaluation/**/*_report.jsonl
+evaluation/**/*_report.md
+evaluation/**/report.json
 
 # === Sistema ===
 .DS_Store
