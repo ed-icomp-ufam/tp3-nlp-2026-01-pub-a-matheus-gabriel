@@ -26,6 +26,7 @@ def main() -> None:
     assert deterministic_intent("gostaria de revisar preciptação", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("me relembra o que é hidrológico?", TOPICS, pending)["pending_review_action"] == "clarification"
     assert deterministic_intent("é o movimento da água", TOPICS, pending)["pending_review_action"] == "answer"
+    assert deterministic_intent("me avalie: não sei responder", TOPICS, pending)["pending_review_action"] == "answer"
     assert deterministic_intent("cancela revisão", TOPICS, pending)["pending_review_action"] == "cancel"
     assert deterministic_intent("O que é precipitação?", TOPICS, pending)["pending_review_action"] == "new_request"
     print("intent_classifier_smoke ok")
