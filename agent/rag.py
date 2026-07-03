@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import unicodedata
+from difflib import SequenceMatcher
 from typing import Any
 
 
@@ -17,8 +19,23 @@ _WORD = re.compile(r"[\wÀ-ÿ]+", re.UNICODE)
 _CITATION = re.compile(r"\[S(\d+)\]")
 
 
+def normalize_text(text: str) -> str:
+    asciiish = unicodedata.normalize("NFKD", text)
+    no_accents = "".join(ch for ch in asciiish if not unicodedata.combining(ch))
+    return " ".join(no_accents.lower().split())
+
+
+def expand_general_concepts(text: str) -> str:
+    normalized = normalize_text(text)
+    extras = []
+    if any(marker in normalized for marker in ("rodando", "circular", "circula", "volta", "continuo")):
+        extras.append("ciclo")
+    return " ".join([normalized, *extras]).strip()
+
+
 def tokenize(text: str) -> set[str]:
-    return {word.lower() for word in _WORD.findall(text) if word.lower() not in STOPWORDS and len(word) > 2}
+    normalized = normalize_text(text)
+    return {word.lower() for word in _WORD.findall(normalized) if word.lower() not in STOPWORDS and len(word) > 2}
 
 
 def _topic_records(topics_data: dict[str, Any]) -> list[dict[str, Any]]:
@@ -36,11 +53,102 @@ def _matching_topic_ids(user_input: str, topics_data: dict[str, Any]) -> set[str
     return matches
 
 
-def plan_queries(user_input: str, topics_data: dict[str, Any]) -> list[str]:
+def resolve_topic_context(
+    user_input: str,
+    topics_data: dict[str, Any],
+    *,
+    topic_hint: str | None = None,
+    session_context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    records = _topic_records(topics_data)
+    normalized_input = normalize_text(user_input)
+    match_input = expand_general_concepts(normalized_input)
+    hint = normalize_text(topic_hint or "")
+    last_topic = (session_context or {}).get("last_topic")
+    corrections: list[str] = []
+
+    def topic_terms(topic: dict[str, Any]) -> set[str]:
+        topic_text = " ".join(str(topic.get(key, "")) for key in ("topic_id", "name"))
+        return tokenize(topic_text) | {normalize_text(str(topic.get("topic_id", "")))}
+
+    chosen = None
+    reason = ""
+    for topic in records:
+        values = {normalize_text(str(topic.get("topic_id", ""))), normalize_text(str(topic.get("name", "")))}
+        if hint and hint in values:
+            chosen, reason = topic, "classifier"
+            break
+    if chosen is None and hint:
+        for topic in records:
+            if hint and (hint in topic_terms(topic) or topic_terms(topic) & tokenize(hint)):
+                chosen, reason = topic, "classifier"
+                break
+    if chosen is None:
+        input_tokens = tokenize(match_input)
+        best_score = 0.0
+        for topic in records:
+            terms = topic_terms(topic)
+            overlap = len(input_tokens & terms)
+            fuzzy = max(
+                (
+                    SequenceMatcher(None, token, term).ratio()
+                    for token in input_tokens
+                    for term in terms
+                    if len(token) > 3 and len(term) > 3
+                ),
+                default=0.0,
+            )
+            score = overlap + fuzzy
+            if score > best_score and (overlap > 0 or fuzzy >= 0.78):
+                best_score = score
+                chosen, reason = topic, "fuzzy" if overlap == 0 else "lexical"
+        if chosen and reason == "fuzzy":
+            corrections.append(str(chosen.get("name") or chosen.get("topic_id")))
+    if chosen is None and _looks_contextual_reference(normalized_input) and last_topic:
+        for topic in records:
+            if normalize_text(str(topic.get("topic_id", ""))) == normalize_text(str(last_topic)):
+                chosen, reason = topic, "session"
+                break
+
+    topic_id = str(chosen.get("topic_id", "")) if chosen else ""
+    topic_name = str(chosen.get("name") or topic_id) if chosen else ""
+    expanded_query = " ".join(part for part in (match_input, topic_name) if part).strip()
+    return {
+        "topic_id": topic_id,
+        "topic_name": topic_name,
+        "source": reason,
+        "normalized_input": normalized_input,
+        "expanded_query": expanded_query or user_input,
+        "corrections": corrections,
+    }
+
+
+def _looks_contextual_reference(normalized_input: str) -> bool:
+    markers = ("isso", "esse", "essa", "aquele", "aquela", "anterior", "negocio", "coisa")
+    return any(marker in normalized_input for marker in markers)
+
+
+def plan_queries(
+    user_input: str,
+    topics_data: dict[str, Any],
+    *,
+    topic_context: dict[str, Any] | None = None,
+) -> list[str]:
     query = " ".join(user_input.split())
     queries: list[str] = []
     if query:
         queries.append(query)
+    normalized = normalize_text(query)
+    if normalized and normalized not in queries:
+        queries.append(normalized)
+    topic_context = topic_context or {}
+    expanded = topic_context.get("expanded_query")
+    if expanded and expanded not in queries:
+        queries.append(expanded)
+    if topic_context.get("topic_name"):
+        topic_query = str(topic_context["topic_name"])
+        if topic_query not in queries:
+            queries.append(topic_query)
     q_tokens = tokenize(query)
     best_topic = None
     best_overlap = 0
@@ -58,7 +166,7 @@ def plan_queries(user_input: str, topics_data: dict[str, Any]) -> list[str]:
     keywords = " ".join(sorted(q_tokens)[:8])
     if keywords and keywords not in queries:
         queries.append(keywords)
-    return queries[:3]
+    return queries[:5]
 
 
 def dedupe_chunks(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:

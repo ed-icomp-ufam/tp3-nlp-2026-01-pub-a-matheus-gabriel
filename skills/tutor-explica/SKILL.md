@@ -16,6 +16,8 @@ quando o corpus não cobre a pergunta.
   `aprofundar`.
 - Saudações e perguntas sobre escopo também ficam nesta skill, mas não passam
   pelo RAG de conteúdo.
+- Perguntas de esclarecimento durante uma revisão pendente também podem usar
+  esta skill; nesse caso a revisão continua aberta.
 
 ## Tools MCP utilizadas
 - `list_topics` — descobrir cobertura e ajustar o escopo.
@@ -42,6 +44,8 @@ quando o corpus não cobre a pergunta.
 ## Adaptação pedagógica
 - Usar `topic_mastery` e `frequent_doubts` da memória para ajustar tom,
   profundidade, exemplos e recomendações por tópico.
+- Usar histórico recente apenas como contexto conversacional. Afirmações de
+  conteúdo continuam exigindo evidência MCP.
 
 ## Formato de saída para conteúdo
 ```text
@@ -56,7 +60,7 @@ Exemplo:
 
 Fontes:
 [S1] ...
-
-Limite da resposta:
-...
 ```
+
+Limitação ou incerteza só deve ser mencionada quando as evidências forem
+parciais ou insuficientes.

@@ -8,6 +8,7 @@ from typing import Any
 
 from langgraph.graph import END, StateGraph
 
+from agent.intent import classify_intent
 from agent.llm import DEFAULT_TEMPERATURE, build_chat_model, get_llm_config
 from agent.logging_utils import append_jsonl, execution_record
 from agent.mcp_client import ContentMCPClient, MCPContractError
@@ -29,6 +30,7 @@ from agent.rag import (
     evidence_sufficient,
     plan_queries,
     rerank_evidence as rerank_chunks,
+    resolve_topic_context,
     strip_invalid_citations,
     validate_citation_ids,
 )
@@ -48,24 +50,46 @@ def build_graph(
     mcp_client = client or ContentMCPClient()
     memory = memory_store or MemoryStore()
 
-    async def route_skill(state: TutorState) -> dict[str, Any]:
-        text = state.get("user_input", "").lower()
-        skill = "tutor-explica"
-        if any(trigger in text for trigger in REVISA_TRIGGERS):
-            skill = "tutor-revisa"
-        elif any(trigger in text for trigger in SIMULADO_TRIGGERS) or _looks_like_objective_question(text):
-            skill = "tutor-simulado"
-        elif any(trigger in text for trigger in EXPLAIN_TRIGGERS):
-            skill = "tutor-explica"
-        return {"skill": skill, "seed": SEED, "started_at": str(time.perf_counter())}
+    async def init_turn(state: TutorState) -> dict[str, Any]:
+        return {"seed": SEED, "started_at": str(time.perf_counter())}
 
     async def load_memory(state: TutorState) -> dict[str, Any]:
         context = memory.get_prompt_context(
             state["user_id"],
+            session_id=state.get("session_id"),
             discipline=state.get("discipline"),
         )
         signals = _memory_signals(context)
         return {"memory": context, "memory_signals_used": signals}
+
+    async def build_session_context(state: TutorState) -> dict[str, Any]:
+        memory_context = state.get("memory", {})
+        pending_review = memory_context.get("pending_review")
+        recent_messages = _compact_messages(memory_context.get("recent_messages", []))
+        last_sources = memory.get_last_answer_sources(state["user_id"], state.get("session_id"))
+        last_topic = ""
+        if pending_review:
+            last_topic = str(pending_review.get("topic") or "")
+        elif last_sources:
+            last_topic = str(last_sources[0].get("topic") or "").split(",")[0].strip()
+        session_context = {
+            "recent_messages": recent_messages,
+            "last_sources": last_sources[:3],
+            "last_topic": last_topic,
+            "pending_review": pending_review,
+        }
+        return {"session_context": session_context, "pending_review": pending_review}
+
+    async def route_skill(state: TutorState) -> dict[str, Any]:
+        result = await classify_intent(state.get("user_input", ""), state.get("topics", {}), state.get("session_context", {}))
+        return {
+            "skill": result["skill"],
+            "intent": result["intent"],
+            "intent_source": result["intent_source"],
+            "pending_review_action": result["pending_review_action"],
+            "normalized_input": result["normalized_query"],
+            "topic_hint": result.get("topic_hint", ""),
+        }
 
     async def discover_topics(state: TutorState) -> dict[str, Any]:
         errors = list(state.get("errors", []))
@@ -85,13 +109,35 @@ def build_graph(
     async def plan_query(state: TutorState) -> dict[str, Any]:
         if _is_greeting(state.get("user_input", "")) or _asks_scope(state.get("user_input", "")) or _asks_sources(state.get("user_input", "")):
             return {"queries": []}
-        return {"queries": plan_queries(state.get("user_input", ""), state.get("topics", {}))}
+        if state.get("pending_review_action") == "cancel":
+            return {"queries": []}
+        pending = state.get("pending_review") or {}
+        topic_hint = (
+            pending.get("topic")
+            if state.get("pending_review_action") in {"answer", "clarification"}
+            else state.get("topic_hint")
+        )
+        topic_context = resolve_topic_context(
+            state.get("normalized_input") or state.get("user_input", ""),
+            state.get("topics", {}),
+            topic_hint=topic_hint,
+            session_context=state.get("session_context", {}),
+        )
+        return {
+            "topic_context": topic_context,
+            "input_corrections": topic_context.get("corrections", []),
+            "queries": plan_queries(
+                state.get("normalized_input") or state.get("user_input", ""),
+                state.get("topics", {}),
+                topic_context=topic_context,
+            ),
+        }
 
     async def retrieve_evidence(state: TutorState) -> dict[str, Any]:
         errors = list(state.get("errors", []))
         chunks: list[dict[str, Any]] = []
         corpus_hash = state.get("corpus_hash")
-        for query in state.get("queries", [])[:3]:
+        for query in state.get("queries", [])[:5]:
             try:
                 data = await mcp_client.corpus_query(query, k=5, filters=None)
                 corpus_hash = corpus_hash or data.get("corpus_hash")
@@ -102,7 +148,16 @@ def build_graph(
 
     async def rerank_evidence(state: TutorState) -> dict[str, Any]:
         errors = list(state.get("errors", []))
-        selected = rerank_chunks(state.get("user_input", ""), state.get("chunks", []), state.get("topics", {}), limit=3)
+        rank_text = " ".join(
+            part
+            for part in (
+                state.get("user_input", ""),
+                state.get("normalized_input", ""),
+                state.get("topic_context", {}).get("topic_name", ""),
+            )
+            if part
+        )
+        selected = rerank_chunks(rank_text, state.get("chunks", []), state.get("topics", {}), limit=3)
         if not evidence_sufficient(selected):
             selected = []
         verified = []
@@ -123,11 +178,28 @@ def build_graph(
         citations = assign_source_ids(state.get("selected_evidence", []))
         memory_context = state.get("memory", {})
         if state.get("skill") == "tutor-simulado":
-            prompt = build_simulado_prompt(user_input=state["user_input"], evidence=citations, memory=memory_context)
+            prompt = build_simulado_prompt(
+                user_input=state["user_input"],
+                evidence=citations,
+                memory=memory_context,
+                session_context=state.get("session_context", {}),
+            )
         elif state.get("skill") == "tutor-revisa":
-            prompt = build_revisa_prompt(user_input=state["user_input"], evidence=citations, memory=memory_context)
+            prompt = build_revisa_prompt(
+                user_input=state["user_input"],
+                evidence=citations,
+                memory=memory_context,
+                session_context=state.get("session_context", {}),
+                pending_review_action=state.get("pending_review_action", "none"),
+            )
         else:
-            prompt = build_explain_prompt(user_input=state["user_input"], evidence=citations, memory=memory_context)
+            prompt = build_explain_prompt(
+                user_input=state["user_input"],
+                evidence=citations,
+                memory=memory_context,
+                session_context=state.get("session_context", {}),
+                pending_review_action=state.get("pending_review_action", "none"),
+            )
         return {"citations": citations, "selected_evidence": citations, "prompt": prompt}
 
     async def generate_answer(state: TutorState) -> dict[str, Any]:
@@ -149,7 +221,14 @@ def build_graph(
             }
         if _asks_sources(state.get("user_input", "")):
             return {
-                "answer": _sources_answer(memory.get_last_answer_sources(state["user_id"])),
+                "answer": _sources_answer(memory.get_last_answer_sources(state["user_id"], state.get("session_id"))),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
+        if state.get("pending_review_action") == "cancel":
+            return {
+                "answer": "Revisão pendente cancelada. Posso continuar com outro tópico quando quiser.",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -179,7 +258,12 @@ def build_graph(
     async def validate_citations(state: TutorState) -> dict[str, Any]:
         answer = state.get("answer", "")
         citations = state.get("citations", [])
-        if _is_greeting(state.get("user_input", "")) or _asks_scope(state.get("user_input", "")) or _asks_sources(state.get("user_input", "")):
+        if (
+            _is_greeting(state.get("user_input", ""))
+            or _asks_scope(state.get("user_input", ""))
+            or _asks_sources(state.get("user_input", ""))
+            or state.get("pending_review_action") == "cancel"
+        ):
             return {}
         if answer == SAFE_REFUSAL:
             return {}
@@ -230,6 +314,18 @@ def build_graph(
         )
         if state.get("citations"):
             memory.save_answer_sources(answer_message_id, state.get("citations", []))
+        if state.get("pending_review_action") == "cancel":
+            memory.cancel_review(session_id)
+        elif state.get("pending_review_action") == "answer":
+            memory.complete_review(session_id)
+        elif state.get("skill") == "tutor-revisa" and state.get("intent") == "start_review" and state.get("citations"):
+            memory.save_pending_review(
+                session_id,
+                state["user_id"],
+                topic=_review_topic(state),
+                question=_extract_question(state.get("answer", "")),
+                evidence=state.get("citations", []),
+            )
         _update_learning_memory(memory, state)
         return {"session_id": session_id}
 
@@ -243,8 +339,10 @@ def build_graph(
         return {"latency_ms": latency_ms, "tool_calls": tool_calls}
 
     graph = StateGraph(TutorState)
-    graph.add_node("route_skill", route_skill)
+    graph.add_node("init_turn", init_turn)
     graph.add_node("load_memory", load_memory)
+    graph.add_node("build_session_context", build_session_context)
+    graph.add_node("route_skill", route_skill)
     graph.add_node("discover_topics", discover_topics)
     graph.add_node("plan_query", plan_query)
     graph.add_node("retrieve_evidence", retrieve_evidence)
@@ -254,10 +352,12 @@ def build_graph(
     graph.add_node("validate_citations", validate_citations)
     graph.add_node("update_memory", update_memory)
     graph.add_node("write_logs", write_logs)
-    graph.set_entry_point("route_skill")
-    graph.add_edge("route_skill", "load_memory")
-    graph.add_edge("load_memory", "discover_topics")
-    graph.add_edge("discover_topics", "plan_query")
+    graph.set_entry_point("init_turn")
+    graph.add_edge("init_turn", "discover_topics")
+    graph.add_edge("discover_topics", "load_memory")
+    graph.add_edge("load_memory", "build_session_context")
+    graph.add_edge("build_session_context", "route_skill")
+    graph.add_edge("route_skill", "plan_query")
     graph.add_edge("plan_query", "retrieve_evidence")
     graph.add_edge("retrieve_evidence", "rerank_evidence")
     graph.add_edge("rerank_evidence", "build_prompt")
@@ -325,6 +425,19 @@ def _sources_answer(sources: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def _compact_messages(messages: list[dict[str, Any]], limit: int = 6) -> list[dict[str, str]]:
+    compact = []
+    for row in messages[-limit:]:
+        compact.append(
+            {
+                "role": str(row.get("role", "")),
+                "skill": str(row.get("skill", "")),
+                "content": " ".join(str(row.get("content", "")).split())[:240],
+            }
+        )
+    return compact
+
+
 def _use_llm() -> bool:
     flag = os.getenv("TUTOR_USE_LLM")
     if flag is not None:
@@ -341,8 +454,19 @@ def _deterministic_answer(state: TutorState) -> str:
     if skill == "tutor-simulado":
         return deterministic_simulado_answer(state.get("user_input", ""), evidence)
     if skill == "tutor-revisa":
-        return deterministic_revisa_answer(state.get("user_input", ""), evidence, state.get("memory", {}))
-    return deterministic_explain_answer(state.get("user_input", ""), evidence, state.get("memory", {}))
+        return deterministic_revisa_answer(
+            state.get("user_input", ""),
+            evidence,
+            state.get("memory", {}),
+            session_context=state.get("session_context", {}),
+            pending_review_action=state.get("pending_review_action", "none"),
+        )
+    return deterministic_explain_answer(
+        state.get("user_input", ""),
+        evidence,
+        state.get("memory", {}),
+        pending_review_action=state.get("pending_review_action", "none"),
+    )
 
 
 def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -> dict[str, Any]:
@@ -359,8 +483,6 @@ def _repair_llm_answer(answer: str, skill: str, citations: list[dict[str, Any]],
     }
     for old, new in replacements.items():
         repaired = repaired.replace(old, new)
-    if skill == "tutor-explica" and "Limite da resposta:" not in repaired:
-        repaired += "\n\nLimite da resposta:\nA resposta foi limitada às evidências retornadas pelo MCP."
     if skill == "tutor-revisa" and _starts_review(user_input):
         repaired = _replace_evaluation(
             repaired,
@@ -417,7 +539,7 @@ def _answer_has_required_shape(skill: str, answer: str) -> bool:
         return answer.strip().startswith("Resposta:") and "Fontes:" in answer
     if skill == "tutor-revisa":
         return all(part in answer for part in ("Pergunta:", "Avaliação:", "Lacunas", "Recomendação", "Fontes:"))
-    return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:", "Limite da resposta:"))
+    return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:"))
 
 
 def _memory_signals(context: dict[str, Any]) -> list[str]:
@@ -426,7 +548,32 @@ def _memory_signals(context: dict[str, Any]) -> list[str]:
         signals.append("topic_mastery")
     if context.get("frequent_doubts"):
         signals.append("frequent_doubts")
+    if context.get("recent_messages"):
+        signals.append("recent_messages")
+    if context.get("pending_review"):
+        signals.append("pending_review")
     return signals
+
+
+def _extract_question(answer: str) -> str:
+    start = answer.find("Pergunta:")
+    if start == -1:
+        return "Responda, com suas palavras, à pergunta de revisão proposta."
+    body_start = start + len("Pergunta:")
+    end = answer.find("Avaliação:", body_start)
+    question = answer[body_start : end if end != -1 else len(answer)].strip()
+    return question or "Responda, com suas palavras, à pergunta de revisão proposta."
+
+
+def _review_topic(state: TutorState) -> str:
+    topic_context = state.get("topic_context", {})
+    if topic_context.get("topic_id"):
+        return str(topic_context["topic_id"])
+    for citation in state.get("citations", []):
+        topics = citation.get("topics") or []
+        if topics:
+            return str(topics[0])
+    return "escopo-indefinido"
 
 
 def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:

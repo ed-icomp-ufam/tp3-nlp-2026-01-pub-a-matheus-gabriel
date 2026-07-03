@@ -117,7 +117,7 @@ class MemoryStore:
             )
         return message_id
 
-    def get_recent_messages(self, user_id: str, limit: int = 8) -> list[dict[str, Any]]:
+    def get_recent_messages(self, user_id: str, limit: int = 8, session_id: str | None = None) -> list[dict[str, Any]]:
         with self._connect() as conn:
             rows = conn.execute(
                 """
@@ -125,14 +125,15 @@ class MemoryStore:
                   FROM messages m
                   JOIN sessions s ON s.session_id = m.session_id
                  WHERE s.user_id = ?
+                   AND (? IS NULL OR s.session_id = ?)
                  ORDER BY m.created_at DESC, m.rowid DESC
                  LIMIT ?
                 """,
-                (user_id, limit),
+                (user_id, session_id, session_id, limit),
             ).fetchall()
         return [dict(row) for row in reversed(rows)]
 
-    def get_last_answer_sources(self, user_id: str) -> list[dict[str, Any]]:
+    def get_last_answer_sources(self, user_id: str, session_id: str | None = None) -> list[dict[str, Any]]:
         with self._connect() as conn:
             answer = conn.execute(
                 """
@@ -140,6 +141,7 @@ class MemoryStore:
                   FROM messages m
                   JOIN sessions s ON s.session_id = m.session_id
                  WHERE s.user_id = ?
+                   AND (? IS NULL OR s.session_id = ?)
                    AND m.role = 'assistant'
                    AND EXISTS (
                        SELECT 1 FROM answer_sources a
@@ -148,7 +150,7 @@ class MemoryStore:
                  ORDER BY m.created_at DESC
                  LIMIT 1
                 """,
-                (user_id,),
+                (user_id, session_id, session_id),
             ).fetchone()
             if answer is None:
                 return []
@@ -162,6 +164,75 @@ class MemoryStore:
                 (answer["message_id"],),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def get_pending_review(self, session_id: str | None) -> dict[str, Any] | None:
+        if not session_id:
+            return None
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT *
+                  FROM review_state
+                 WHERE session_id = ?
+                   AND status = 'pending'
+                 LIMIT 1
+                """,
+                (session_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        data = dict(row)
+        try:
+            data["evidence"] = json.loads(data.pop("evidence_json") or "[]")
+        except json.JSONDecodeError:
+            data["evidence"] = []
+        return data
+
+    def save_pending_review(
+        self,
+        session_id: str,
+        user_id: str,
+        *,
+        topic: str,
+        question: str,
+        evidence: list[dict[str, Any]],
+    ) -> None:
+        self.get_or_create_student(user_id)
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO review_state (session_id, user_id, topic, question, evidence_json, status)
+                VALUES (?, ?, ?, ?, ?, 'pending')
+                ON CONFLICT(session_id) DO UPDATE SET
+                    topic = excluded.topic,
+                    question = excluded.question,
+                    evidence_json = excluded.evidence_json,
+                    status = 'pending',
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (session_id, user_id, topic, question, _json(evidence)),
+            )
+
+    def complete_review(self, session_id: str | None) -> None:
+        self._set_review_status(session_id, "completed")
+
+    def cancel_review(self, session_id: str | None) -> None:
+        self._set_review_status(session_id, "cancelled")
+
+    def _set_review_status(self, session_id: str | None, status: str) -> None:
+        if not session_id:
+            return
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE review_state
+                   SET status = ?,
+                       updated_at = CURRENT_TIMESTAMP
+                 WHERE session_id = ?
+                   AND status = 'pending'
+                """,
+                (status, session_id),
+            )
 
     def update_topic_mastery(
         self,
@@ -239,6 +310,7 @@ class MemoryStore:
         self,
         user_id: str,
         *,
+        session_id: str | None = None,
         discipline: str | None = None,
         topics: list[str] | None = None,
     ) -> dict[str, Any]:
@@ -278,11 +350,12 @@ class MemoryStore:
             "user_id": user_id,
             "topic_mastery": mastery,
             "frequent_doubts": doubts,
-            "recent_messages": self.get_recent_messages(user_id, limit=6),
+            "recent_messages": self.get_recent_messages(user_id, limit=6, session_id=session_id),
+            "pending_review": self.get_pending_review(session_id),
             "memory_used": bool(mastery or doubts),
         }
 
     def table_counts(self) -> dict[str, int]:
-        tables = ["students", "sessions", "messages", "topic_mastery", "frequent_doubts", "answer_sources"]
+        tables = ["students", "sessions", "messages", "topic_mastery", "frequent_doubts", "answer_sources", "review_state"]
         with self._connect() as conn:
             return {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] for table in tables}

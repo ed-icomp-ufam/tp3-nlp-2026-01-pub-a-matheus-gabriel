@@ -60,6 +60,18 @@ CREATE TABLE IF NOT EXISTS answer_sources (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS review_state (
+    session_id TEXT PRIMARY KEY REFERENCES sessions(session_id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES students(user_id) ON DELETE CASCADE,
+    topic TEXT NOT NULL,
+    question TEXT NOT NULL,
+    evidence_json TEXT NOT NULL DEFAULT '[]',
+    status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (status IN ('pending', 'completed', 'cancelled')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE INDEX IF NOT EXISTS idx_messages_session_created
     ON messages(session_id, created_at);
 
@@ -68,3 +80,6 @@ CREATE INDEX IF NOT EXISTS idx_topic_mastery_user
 
 CREATE INDEX IF NOT EXISTS idx_frequent_doubts_user
     ON frequent_doubts(user_id, discipline, topic);
+
+CREATE INDEX IF NOT EXISTS idx_review_state_user_status
+    ON review_state(user_id, status, updated_at);

@@ -20,7 +20,7 @@
     "skills": ["tutor-explica", "tutor-simulado", "tutor-revisa"],
     "base_model": "Qwen2.5-7B-Instruct or meta/llama-3.1-8b-instruct",
     "model_access": "OpenAI-compatible endpoint via LM Studio or NVIDIA API",
-    "memory_format": "sqlite",
+    "memory_format": "sqlite: sessions, messages, topic_mastery, frequent_doubts, answer_sources, review_state",
     "orchestration": "LangGraph",
     "content_access": {
       "mode": "mcp-only",

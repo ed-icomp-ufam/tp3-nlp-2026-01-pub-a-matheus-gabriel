@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "input": "O que é baxia hidrográfica?",
+      "answer": "Resposta curta:\nBacia hidrográfica é a área que direciona a água das chuvas para um único ponto de saída.\n\nExplicação:\nUma bacia hidrográfica, também conhecida como bacia ou bacia fluvial, é uma área geográfica onde todas as águas da precipitação convergem para um único ponto de saída, geralmente uma corrente d'água principal. Esta área é delimitada pelos divisores de água, que são as linhas imaginárias onde a água flui em direções opostas.\n\nExemplo:\nImagine uma montanha com várias rios menores que se juntam para formar um rio maior. A área coberta por esta montanha, incluindo todas as pequenas rios e a grande corrente principal, constitui uma bacia hidrográfica.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/bacia-conceito",
+      "skill": "tutor-explica",
+      "intent": "explain",
+      "intent_source": "llm",
+      "pending_review_action": "none",
+      "queries": [
+        "o que é bacia hidrográfica?",
+        "o que e bacia hidrografica?",
+        "o que e bacia hidrografica? Bacias Hidrográficas",
+        "Bacias Hidrográficas",
+        "bacia hidrografica"
+      ],
+      "topic_context": {
+        "topic_id": "bacias-hidrograficas",
+        "topic_name": "Bacias Hidrográficas",
+        "source": "classifier",
+        "normalized_input": "o que e bacia hidrografica?",
+        "expanded_query": "o que e bacia hidrografica? Bacias Hidrográficas",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0005",
+        "chunk-0006",
+        "chunk-0002"
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "input": "O que é precepitação?",
+      "answer": "Resposta curta:\nPrecepitação é o processo pelo qual o vapor d'água na atmosfera condensa-se e cai como chuva, neve ou outras formas de precipitação.\n\nExplicação:\nA precipitação ocorre quando o vapor d'água na atmosfera condensa-se e atinge tamanho suficiente para cair sob ação da gravidade. Existem vários tipos principais de precipitação, incluindo precipitação convectiva (geralmente associada a tempestades), orográfica (ocorrendo quando o ar úmido é forçado a subir e resfriar ao passar por montanhas) e frontal (ocorrendo quando diferentes massas de ar se encontram).\n\nFontes:\n[S1]",
+      "skill": "tutor-explica",
+      "intent": "explain",
+      "intent_source": "llm",
+      "pending_review_action": "none",
+      "queries": [
+        "o que é precipitação?",
+        "o que e precipitacao?",
+        "o que e precipitacao? Precipitação",
+        "Precipitação",
+        "o que é precipitação? Precipitação"
+      ],
+      "topic_context": {
+        "topic_id": "precipitacao",
+        "topic_name": "Precipitação",
+        "source": "classifier",
+        "normalized_input": "o que e precipitacao?",
+        "expanded_query": "o que e precipitacao? Precipitação",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0003",
+        "chunk-0004",
+        "chunk-0005"
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "input": "A água fica rodando como?",
+      "answer": "Resposta curta:\nA água não \"roda\" fisicamente, mas sim circula através do ciclo hidrológico.\n\nExplicação:\nNo ciclo hidrológico, a água viaja por diferentes caminhos: é evaporada do solo e corpos d'água, condensa-se formando nuvens, precipita-se em forma de chuva ou neve, infiltra-se no solo ou escoa sobre ele, e eventualmente retorna aos corpos d'água. Este movimento contínuo é o que pode parecer como \"rotação\" da água.\n\nExemplo:\nImagine uma gota de chuva que cai em um lago. Ela será absorvida pelo solo, parte dela retornará à atmosfera através da evapotranspiração e outra parte irá para rios, escoando até o mar. Daí, a água será filtrada e evaporada novamente, iniciando todo o ciclo de novo.\n\nFontes:\n[S1] [S2]",
+      "skill": "tutor-explica",
+      "intent": "explain",
+      "intent_source": "llm",
+      "pending_review_action": "none",
+      "queries": [
+        "como a agua fica rodando?",
+        "como a agua fica rodando? ciclo Ciclo Hidrológico",
+        "Ciclo Hidrológico",
+        "agua fica rodando"
+      ],
+      "topic_context": {
+        "topic_id": "ciclo-hidrologico",
+        "topic_name": "Ciclo Hidrológico",
+        "source": "classifier",
+        "normalized_input": "como a agua fica rodando?",
+        "expanded_query": "como a agua fica rodando? ciclo Ciclo Hidrológico",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0001",
+        "chunk-0002",
+        "chunk-0005"
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "input": "Como funciona esse negócio da chuva?",
+      "answer": "Resposta curta:\nA chuva é parte da precipitação no ciclo hidrológico, onde água evaporada do solo e corpos d'água condensa-se na atmosfera e cai como chuva.\n\nExplicação:\nNo ciclo hidrológico, a água evapora do solo e corpos d'água, como oceanos e rios. Essa água vaporizada se eleva na atmosfera e, com a queda da temperatura, condensa-se formando nuvens. Quando o volume de água na nuvem é suficiente, ela cai como chuva, neve ou outras formas de precipitação.\n\nExemplo:\nImagine uma lagoa evaporando água para o ar. Essa água vaporizada se eleva e, ao encontrar uma massa de ar frio, condensa-se formando nuvens. Se o volume de água na nuvem for grande o suficiente, ela cai como chuva.\n\nFontes:\n[S1] O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n[S2] A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas. É uma componente central do balanço hídrico de uma bacia. [S2]",
+      "skill": "tutor-explica",
+      "intent": "explain",
+      "intent_source": "llm",
+      "pending_review_action": "none",
+      "queries": [
+        "como funciona a chuva",
+        "como funciona a chuva Ciclo Hidrológico",
+        "Ciclo Hidrológico",
+        "chuva funciona"
+      ],
+      "topic_context": {
+        "topic_id": "ciclo-hidrologico",
+        "topic_name": "Ciclo Hidrológico",
+        "source": "classifier",
+        "normalized_input": "como funciona a chuva",
+        "expanded_query": "como funciona a chuva Ciclo Hidrológico",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0001",
+        "chunk-0002",
+        "chunk-0004"
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "input": "quero revisar bacia hidrográfica",
+      "answer": "Pergunta:\nO que é uma bacia hidrográfica e como ela se relaciona com o ciclo hidrológico?\n\nAvaliação:\nAinda não avaliei uma resposta sua; responda à pergunta para eu apontar acertos e lacunas.\n\nLacunas percebidas:\n1. Definição detalhada de bacia hidrográfica.\n2. Relação entre a bacia hidrográfica e o ciclo hidrológico.\n3. Conceito de tempo de concentração (embora esteja relacionado, não foi diretamente mencionado na pergunta do aluno).\n\nRecomendação de revisição:\nPeça ao aluno que defina uma bacia hidrográfica e explique como ela se integra no ciclo hidrológico. Inclua a discussão sobre o tempo de concentração, que é um conceito importante relacionado à bacia hidrográfica.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/bacia-conceito\n[S2] https://exemplo.org/hidrologia/tempo-concentracao\n[S3] https://exemplo.org/hidrologia/evapotranspiracao",
+      "skill": "tutor-revisa",
+      "intent": "start_review",
+      "intent_source": "llm",
+      "pending_review_action": "none",
+      "queries": [
+        "revisar bacia hidrográfica",
+        "revisar bacia hidrografica",
+        "revisar bacia hidrografica Bacias Hidrográficas",
+        "Bacias Hidrográficas",
+        "bacia hidrografica revisar"
+      ],
+      "topic_context": {
+        "topic_id": "bacias-hidrograficas",
+        "topic_name": "Bacias Hidrográficas",
+        "source": "classifier",
+        "normalized_input": "revisar bacia hidrografica",
+        "expanded_query": "revisar bacia hidrografica Bacias Hidrográficas",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0005",
+        "chunk-0006",
+        "chunk-0002"
+      ],
+      "errors": [
+        "LLM normalizado para o formato obrigatório"
+      ],
+      "passed": true
+    },
+    {
+      "input": "gostaria de revisar o conceito de preciptação",
+      "answer": "Pergunta: O que é precipitação e quais são os principais tipos dela?\n\nAvaliação: A resposta do aluno não forneceu uma definição clara da precipitação nem mencionou os principais tipos. A resposta curta sobre a chuva, que é uma parte da precipitação, foi fornecida em um contexto anterior.\n\nLacunas percebidas: \n1. Definição completa da precipitação.\n2. Menção aos principais tipos de precipitação (convectiva, orográfica e frontal).\n3. Relação entre a precipitação e o ciclo hidrológico.\n\nRecomendação de revisão: O aluno deve fornecer uma definição completa da precipitação, incluindo os principais tipos mencionados em [S1], e explicar como a precipitação se relaciona com o ciclo hidrológico.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos\n[S2] https://exemplo.org/hidrologia/pluviometria\n[S3] https://exemplo.org/hidrologia/evapotranspiracao",
+      "skill": "tutor-revisa",
+      "intent": "start_review",
+      "intent_source": "deterministic",
+      "pending_review_action": "new_request",
+      "queries": [
+        "gostaria de revisar o conceito de preciptacao",
+        "gostaria de revisar o conceito de preciptacao Precipitação",
+        "Precipitação",
+        "conceito gostaria preciptacao revisar"
+      ],
+      "topic_context": {
+        "topic_id": "precipitacao",
+        "topic_name": "Precipitação",
+        "source": "classifier",
+        "normalized_input": "gostaria de revisar o conceito de preciptacao",
+        "expanded_query": "gostaria de revisar o conceito de preciptacao Precipitação",
+        "corrections": []
+      },
+      "chunks": [
+        "chunk-0003",
+        "chunk-0004",
+        "chunk-0002"
+      ],
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

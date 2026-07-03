@@ -17,6 +17,8 @@ revisão.
 - `faça perguntas`
 - `teste meu conhecimento`
 - `vamos revisar`
+- Continuação automática quando existe `review_state` pendente e a nova
+  mensagem é classificada como resposta do aluno.
 
 ## Tools MCP utilizadas
 - `list_topics` — escolher um tópico de revisão.
@@ -37,6 +39,12 @@ revisão.
 ## Avaliação da resposta do aluno
 - Se o aluno só pede revisão, gerar pergunta e dizer que ainda não há resposta
   avaliada.
+- Ao gerar pergunta de revisão, persistir `review_state` com tópico, pergunta e
+  evidências usadas.
+- Se a próxima mensagem pedir esclarecimento, usar `tutor-explica` e manter a
+  revisão pendente.
+- Se a próxima mensagem responder à pergunta pendente, avaliar e marcar a
+  revisão como concluída.
 - Comparar a resposta do aluno com os chunks recuperados.
 - Apontar lacunas de forma curta.
 - Atualizar `topic_mastery` e `frequent_doubts` quando houver dificuldade.
