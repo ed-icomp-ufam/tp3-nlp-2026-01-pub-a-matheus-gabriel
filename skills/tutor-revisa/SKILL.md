@@ -72,10 +72,16 @@ Pergunta:
 Avaliação:
 ...
 
-Pontos corretos:
+O que você acertou:
 ...
 
-Recomendação de revisão:
+O que ajustar:
+...
+
+Resposta esperada:
+...
+
+Próximo passo:
 ...
 
 Material para revisar:

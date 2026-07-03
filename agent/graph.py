@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from typing import Any
 
@@ -592,11 +593,24 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
                 "[S",
             )
             return answer.strip().startswith("Pergunta:") and answer.count("Pergunta:") == 1 and not any(part in answer for part in forbidden)
-        required = ("Avaliação:", "Pontos corretos:", "Recomendação de revisão:", "Material para revisar:")
-        forbidden = ("Lacunas percebidas:", "MCP", "chunk", "corpus")
+        required = ("Avaliação:", "O que você acertou:", "Resposta esperada:", "Próximo passo:", "Material para revisar:")
+        forbidden = (
+            "Lacunas percebidas:",
+            "Pontos corretos:",
+            "O que faltou:",
+            "Recomendação de revisão:",
+            "MCP",
+            "chunk",
+            "corpus",
+        )
+        lowered = answer.lower()
         return (
             all(part in answer for part in required)
             and not any(part in answer for part in forbidden)
+            and "sua resposta foi comparada" not in lowered
+            and "pontos esperados" not in lowered
+            and "critérios esperados" not in lowered
+            and "criterios esperados" not in lowered
             and not _review_false_missing_claim(state, answer)
         )
     return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:"))
@@ -622,7 +636,18 @@ def _extract_question(answer: str) -> str:
     body_start = start + len("Pergunta:")
     next_sections = [
         pos
-        for title in ("Como responder:", "Avaliação:", "Lacunas percebidas:", "Recomendação de revisão:", "Fontes:")
+        for title in (
+            "Como responder:",
+            "Avaliação:",
+            "O que você acertou:",
+            "O que ajustar:",
+            "Resposta esperada:",
+            "Próximo passo:",
+            "Lacunas percebidas:",
+            "Recomendação de revisão:",
+            "Material para revisar:",
+            "Fontes:",
+        )
         if (pos := answer.find(title, body_start)) != -1
     ]
     end = min(next_sections) if next_sections else len(answer)
@@ -728,9 +753,14 @@ def _expected_points(state: TutorState) -> list[str]:
     citations = state.get("citations", [])
     if not citations:
         return []
-    sentence = first_sentence(str(citations[0].get("text", "")), 260)
-    parts = [part.strip(" .") for part in sentence.split(",") if part.strip(" .")]
-    return parts[:8] or [sentence]
+    text = str(citations[0].get("text", ""))
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    if not sentences:
+        return []
+    parts = [part.strip(" .") for part in sentences[0].split(",") if part.strip(" .")]
+    if len(sentences) > 1:
+        parts.append(sentences[1].strip(" ."))
+    return parts[:8] or [first_sentence(text, 260)]
 
 
 def _update_learning_memory(memory: MemoryStore, state: TutorState) -> None:

@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT_ROOT = ROOT.parent
 sys.path.insert(0, str(ROOT))
 
 from agent.loop import TutorLoop
@@ -36,7 +35,7 @@ SCENARIOS: list[dict[str, Any]] = [
         ],
     },
     {
-        "name": "resposta_correta_conclui_revisao",
+        "name": "resposta_parcial_conclui_revisao_com_cobranca_de_profundidade",
         "turns": [
             {
                 "input": "Quero revisar ciclo hidrológico",
@@ -55,16 +54,23 @@ SCENARIOS: list[dict[str, Any]] = [
                 "pending_topic": None,
                 "must": [
                     "Avaliação:",
-                    "Pontos corretos:",
-                    "Recomendação de revisão:",
+                    "O que você acertou:",
+                    "O que ajustar:",
+                    "energia solar",
+                    "gravidade",
+                    "Resposta esperada:",
+                    "Próximo passo:",
                     "Material para revisar:",
                 ],
                 "must_not": [
                     "Ainda não avaliei",
                     "Lacunas percebidas:",
+                    "Pontos corretos:",
                     "O que faltou:",
+                    "Recomendação de revisão:",
+                    "Sua resposta foi comparada",
+                    "pontos esperados",
                     "não mencionou",
-                    "tente responder novamente",
                     "evapotranspiração",
                 ],
             },
@@ -281,7 +287,7 @@ async def main() -> None:
     markdown_path = Path(
         os.getenv(
             "REVISA_FLOW_MARKDOWN_REPORT",
-            PROJECT_ROOT / "revisa_flow_lmstudio_report.md",
+            ROOT / "docs" / "reports" / "revisa_flow_lmstudio_report.md",
         )
     )
     report_path.parent.mkdir(parents=True, exist_ok=True)

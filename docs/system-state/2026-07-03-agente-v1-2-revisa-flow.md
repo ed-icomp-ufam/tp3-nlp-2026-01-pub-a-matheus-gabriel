@@ -92,8 +92,8 @@ recuperadas. A pergunta inicial e a dica não citam fontes.
 
 Relatório final com LM Studio:
 
-- `evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.md`
-- `evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.json`
+- `docs/reports/revisa_flow_lmstudio_report_v1_2.md`
+- `evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.json` (JSON bruto local, ignorado pelo Git)
 
 Configuração usada:
 
@@ -128,5 +128,5 @@ Buscas finais no relatório não encontraram:
 .venv/bin/python -m py_compile agent/*.py evaluation/mock_interaction/*.py evaluation/structural/*.py evaluation/content/*.py
 .venv/bin/python evaluation/structural/intent_classifier_smoke.py
 .venv/bin/python evaluation/content/revisa_smoke.py
-TUTOR_USE_LLM=1 TUTOR_USE_INTENT_LLM=1 LLM_PROVIDER=lmstudio LMSTUDIO_BASE_URL="http://localhost:1234/v1" LMSTUDIO_API_KEY="lm-studio" LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" REVISA_FLOW_REPORT=evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.json REVISA_FLOW_MARKDOWN_REPORT=evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.md .venv/bin/python evaluation/mock_interaction/revisa_flow_suite.py
+TUTOR_USE_LLM=1 TUTOR_USE_INTENT_LLM=1 LLM_PROVIDER=lmstudio LMSTUDIO_BASE_URL="http://localhost:1234/v1" LMSTUDIO_API_KEY="lm-studio" LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" REVISA_FLOW_REPORT=evaluation/mock_interaction/revisa_flow_lmstudio_report_v1_2.json REVISA_FLOW_MARKDOWN_REPORT=docs/reports/revisa_flow_lmstudio_report_v1_2.md .venv/bin/python evaluation/mock_interaction/revisa_flow_suite.py
 ```
