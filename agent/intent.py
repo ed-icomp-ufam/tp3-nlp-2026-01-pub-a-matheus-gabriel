@@ -6,7 +6,6 @@ import json
 import os
 from typing import Any
 
-from agent.llm import build_chat_model
 from agent.rag import normalize_text, resolve_topic_context, tokenize
 
 
@@ -18,14 +17,20 @@ PENDING_ACTIONS = {"answer", "clarification", "hint", "new_request", "cancel", "
 async def classify_intent(user_input: str, topics: dict[str, Any], session_context: dict[str, Any]) -> dict[str, Any]:
     fallback = deterministic_intent(user_input, topics, session_context)
     normalized = normalize_text(user_input)
+    hard_guardrail = _hard_routing_guardrail(user_input, topics, session_context)
+    if hard_guardrail:
+        return hard_guardrail
     if not _use_intent_llm():
         return fallback
     try:
+        from agent.llm import build_chat_model
+
         llm = build_chat_model()
         result = await llm.ainvoke(_intent_prompt(user_input, topics, session_context))
         content = result.content if hasattr(result, "content") else str(result)
         parsed = _parse_json(content)
         sanitized = _sanitize(parsed, fallback, "llm")
+        sanitized = _apply_routing_guardrails(sanitized, fallback, user_input, topics, session_context)
         explicit_pending_override = session_context.get("pending_review") and (
             fallback["skill"] == "tutor-simulado"
             or fallback["pending_review_action"] in {"cancel", "hint"}
@@ -84,12 +89,14 @@ def deterministic_intent(user_input: str, topics: dict[str, Any], session_contex
             return _result("tutor-explica", "explain", "new_request", topics, user_input, "deterministic")
         return _result("tutor-revisa", "review_answer", "answer", topics, user_input, "deterministic")
 
-    if _looks_like_simulado(text):
+    if _looks_like_practice_request(text):
+        skill, intent = "tutor-revisa", "start_review"
+    elif _looks_like_simulado(text):
         skill, intent = "tutor-simulado", "simulado"
     elif _looks_like_no_answer(text):
         skill, intent = "tutor-explica", "explain"
     elif _looks_like_review_answer_request(text):
-        skill, intent = "tutor-revisa", "review_answer"
+        skill, intent = "tutor-revisa", "start_review"
     elif _looks_like_review_request(text):
         skill, intent = "tutor-revisa", "start_review"
     return _result(skill, intent, action, topics, user_input, "deterministic")
@@ -148,6 +155,8 @@ def _intent_prompt(user_input: str, topics: dict[str, Any], session_context: dic
                 "Se houver revisão pendente, não assuma que a próxima mensagem é resposta: "
                 "perguntas de ajuda são clarification, pedido de dica é hint, mudança de assunto é new_request. "
                 "Questões de simulado, ENADE ou alternativas a)/b) são simulado com pending_review_action=new_request. "
+                "Classifique como simulado somente quando o aluno trouxer uma questão para o tutor responder. "
+                "Pedidos para treinar, praticar, fazer uma pergunta, gerar 1 pergunta ou testar conhecimento são start_review/tutor-revisa, não simulado. "
                 "Se o aluno disser que não sabe responder, classifique como ajuda/explicação, não avaliação."
             ),
         },
@@ -210,18 +219,85 @@ def _align_pending_action(result: dict[str, Any]) -> None:
         result["pending_review_action"] = "cancel"
 
 
+def _hard_routing_guardrail(user_input: str, topics: dict[str, Any], session_context: dict[str, Any]) -> dict[str, Any] | None:
+    text = normalize_text(user_input)
+    pending = session_context.get("pending_review")
+    if pending:
+        if _looks_like_hint_request(text):
+            return _result("tutor-revisa", "review_hint", "hint", topics, user_input, "deterministic")
+        if _looks_like_no_answer(text):
+            return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, "deterministic")
+    if _looks_like_practice_request(text) and not _looks_like_exam_answer_request(text):
+        action = "new_request" if pending else "none"
+        return _result("tutor-revisa", "start_review", action, topics, user_input, "deterministic")
+    return None
+
+
+def _apply_routing_guardrails(
+    result: dict[str, Any],
+    fallback: dict[str, Any],
+    user_input: str,
+    topics: dict[str, Any],
+    session_context: dict[str, Any],
+) -> dict[str, Any]:
+    text = normalize_text(user_input)
+    guarded = dict(result)
+    pending = session_context.get("pending_review")
+    if _looks_like_practice_request(text) and not _looks_like_exam_answer_request(text):
+        return _result(
+            "tutor-revisa",
+            "start_review",
+            "new_request" if pending else "none",
+            topics,
+            user_input,
+            "deterministic",
+        )
+    if guarded.get("skill") == "tutor-simulado" and not _looks_like_exam_answer_request(text):
+        if fallback.get("skill") == "tutor-revisa":
+            fallback = dict(fallback)
+            fallback["intent_source"] = "deterministic"
+            return fallback
+        guarded.update(
+            _result("tutor-explica", "explain", "new_request" if pending else "none", topics, user_input, "deterministic")
+        )
+    if guarded.get("intent") == "review_answer" and not pending:
+        guarded.update(_result("tutor-explica", "explain", "none", topics, user_input, "deterministic"))
+    if guarded.get("intent") == "review_hint" and not pending:
+        guarded.update(_result("tutor-explica", "explain", "none", topics, user_input, "deterministic"))
+    return guarded
+
+
 def _looks_like_simulado(text: str) -> bool:
-    return (
-        "modo enade" in text
-        or "simulado" in text
-        or "questao discursiva" in text
-        or "alternativa" in text
-        or ("a)" in text and "b)" in text)
+    return _looks_like_exam_answer_request(text)
+
+
+def _looks_like_exam_answer_request(text: str) -> bool:
+    has_exam_marker = any(marker in text for marker in ("modo enade", "simulado", "questao discursiva", "questao objetiva"))
+    has_answer_marker = any(marker in text for marker in ("responda", "responder", "alternativa", "escolha", "assinale"))
+    has_options = "a)" in text and "b)" in text
+    return has_options or (has_exam_marker and (has_answer_marker or "questao" in text))
+
+
+def _looks_like_practice_request(text: str) -> bool:
+    practice_markers = ("trein", "pratic", "exercit", "teste meu conhecimento", "me teste", "me testa")
+    question_generation_markers = (
+        "me faca uma pergunta",
+        "me faça uma pergunta",
+        "faca uma pergunta",
+        "faça uma pergunta",
+        "faca perguntas",
+        "faça perguntas",
+        "1 pergunta",
+        "uma pergunta",
+        "pergunte",
     )
+    if any(marker in text for marker in question_generation_markers):
+        return True
+    return any(marker in text for marker in practice_markers) and not _looks_like_exam_answer_request(text)
 
 
 def _looks_like_review_request(text: str) -> bool:
-    return any(marker in text for marker in ("revis", "avalie", "corrig", "teste", "pergunt"))
+    return _looks_like_practice_request(text) or any(marker in text for marker in ("revis", "avalie", "corrig", "teste", "pergunt"))
 
 
 def _looks_like_review_answer_request(text: str) -> bool:

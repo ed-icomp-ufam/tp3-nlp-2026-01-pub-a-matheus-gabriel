@@ -17,6 +17,8 @@ revisão.
 - `faça perguntas`
 - `teste meu conhecimento`
 - `vamos revisar`
+- `quero treinar`, `quero praticar`, `me faça uma pergunta`, `1 pergunta
+  sobre isso`
 - Continuação automática quando existe `review_state` pendente e a nova
   mensagem é classificada como resposta do aluno.
 
@@ -40,6 +42,8 @@ revisão.
 ## Avaliação da resposta do aluno
 - Se o aluno só pede revisão, gerar apenas uma pergunta de revisão. Não orientar
   como responder, não citar fontes, não avaliar e não entregar a resposta pronta.
+- Se o aluno pede para treinar ou praticar com perguntas, tratar como início de
+  revisão ativa, não como `tutor-simulado`.
 - Ao gerar pergunta de revisão, persistir `review_state` com tópico, pergunta e
   evidências usadas.
 - Se a próxima mensagem pedir esclarecimento, usar `tutor-explica` e manter a
