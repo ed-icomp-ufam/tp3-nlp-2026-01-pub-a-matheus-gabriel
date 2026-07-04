@@ -24,6 +24,9 @@ def main() -> None:
     pending = {"pending_review": {"topic": "ciclo-hidrologico", "question": "Explique o ciclo."}}
     assert deterministic_intent("Modo ENADE: a) evapora b) teoria musical", TOPICS, {})["skill"] == "tutor-simulado"
     assert deterministic_intent("Modo ENADE: a) evapora b) teoria musical", TOPICS, pending)["pending_review_action"] == "new_request"
+    assert deterministic_intent("eu gostaria de treinar esse assunto com 1 pergunta", TOPICS, {})["skill"] == "tutor-revisa"
+    assert deterministic_intent("me faça uma pergunta sobre ciclo hidrológico", TOPICS, {})["intent"] == "start_review"
+    assert deterministic_intent("quero praticar precipitação", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("gostaria de revisar preciptação", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("me relembra o que é hidrológico?", TOPICS, pending)["pending_review_action"] == "clarification"
     assert deterministic_intent("me dá uma dica", TOPICS, pending)["pending_review_action"] == "hint"

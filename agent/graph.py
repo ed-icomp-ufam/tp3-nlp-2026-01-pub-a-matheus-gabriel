@@ -568,6 +568,8 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
     if _has_internal_terms(answer):
         return False
     if skill == "tutor-simulado":
+        if _simulado_answer_is_question(answer):
+            return False
         if answer.strip().startswith("Alternativa:"):
             return "Justificativa curta:" in answer and "Fontes:" in answer
         return answer.strip().startswith("Resposta:") and "Fontes:" in answer
@@ -753,6 +755,21 @@ def _review_answer_covers_expected(normalized_input: str, expected: list[str]) -
 def _has_internal_terms(answer: str) -> bool:
     lowered = answer.lower()
     return any(term in lowered for term in ("mcp", "chunk", "corpus", "get_chunk", "corpus_query"))
+
+
+def _simulado_answer_is_question(answer: str) -> bool:
+    match = re.search(r"^Alternativa:\s*(.+?)(?:\n|$)", answer.strip(), flags=re.IGNORECASE)
+    if not match:
+        return False
+    value = match.group(1).strip()
+    if not value:
+        return True
+    normalized = normalize_text(value)
+    if value.endswith("?"):
+        return True
+    if normalized.startswith(("qual ", "quais ", "como ", "por que ", "porque ", "o que ")):
+        return True
+    return len(value) > 8 and not re.fullmatch(r"[A-Ea-e]", value)
 
 
 def _review_topic(state: TutorState) -> str:
