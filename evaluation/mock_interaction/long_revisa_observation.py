@@ -94,7 +94,7 @@ async def main() -> None:
     markdown_path.parent.mkdir(parents=True, exist_ok=True)
     os.environ["TUTOR_LOG_PATH"] = str(report_path.with_suffix(".jsonl"))
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store = MemoryStore(Path(tmp) / "memory.sqlite")
         session_results = []
         for session in SESSIONS:
@@ -119,7 +119,7 @@ async def main() -> None:
 async def _run_session(store: MemoryStore, session: dict[str, Any]) -> dict[str, Any]:
     loop = TutorLoop(
         user_id=USER_ID,
-        client=ContentMCPClient("agent/mcp_config.example.json"),
+        client=ContentMCPClient(),
         memory_store=store,
     )
     await loop.setup()

@@ -40,11 +40,11 @@ SESSION_CONTEXT = {
 
 
 async def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store = MemoryStore(Path(tmp) / "memory.sqlite")
         loop = TutorLoop(
             user_id="aluno-revisa",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=store,
         )
         await loop.setup()

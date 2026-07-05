@@ -154,7 +154,7 @@ SCENARIOS: list[dict[str, Any]] = [
         ],
     },
     {
-        "name": "novo_assunto_mantem_revisao_pendente",
+        "name": "novo_assunto_cancela_revisao_pendente",
         "turns": [
             {
                 "input": "Quero revisar ciclo hidrológico",
@@ -168,7 +168,7 @@ SCENARIOS: list[dict[str, Any]] = [
                 "skill": "tutor-explica",
                 "pending_review_action": "new_request",
                 "topic": "precipitacao",
-                "pending_topic": "ciclo-hidrologico",
+                "pending_topic": None,
                 "must": ["Resposta curta:", "Fontes:"],
                 "must_not": ["Avaliação:", "Lacunas percebidas:"],
             },
@@ -321,11 +321,11 @@ async def main() -> None:
 
 async def _run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
     turns = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store = MemoryStore(Path(tmp) / "memory.sqlite")
         loop = TutorLoop(
             user_id=f"aluno-{scenario['name']}",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=store,
         )
         await loop.setup()

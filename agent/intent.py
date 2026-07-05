@@ -13,6 +13,14 @@ SKILLS = {"tutor-explica", "tutor-simulado", "tutor-revisa"}
 INTENTS = {"explain", "simulado", "start_review", "review_answer", "review_clarification", "review_hint", "cancel_review"}
 PENDING_ACTIONS = {"answer", "clarification", "hint", "new_request", "cancel", "none"}
 
+CAT_EXPLANATION = "explanation_request"
+CAT_ACTIVE_REVIEW = "active_review_request"
+CAT_REVIEW_ANSWER = "review_answer"
+CAT_REVIEW_CLARIFICATION = "review_clarification"
+CAT_HINT = "hint_request"
+CAT_CANCEL = "cancel_review"
+CAT_EXAM_ANSWER = "exam_answer_request"
+
 
 async def classify_intent(user_input: str, topics: dict[str, Any], session_context: dict[str, Any]) -> dict[str, Any]:
     fallback = deterministic_intent(user_input, topics, session_context)
@@ -33,7 +41,7 @@ async def classify_intent(user_input: str, topics: dict[str, Any], session_conte
         sanitized = _apply_routing_guardrails(sanitized, fallback, user_input, topics, session_context)
         explicit_pending_override = session_context.get("pending_review") and (
             fallback["skill"] == "tutor-simulado"
-            or fallback["pending_review_action"] in {"cancel", "hint"}
+            or fallback["pending_review_action"] in {"answer", "cancel", "hint"}
         )
         if _looks_like_no_answer(normalized) or explicit_pending_override:
             fallback["intent_source"] = "deterministic"
@@ -42,7 +50,7 @@ async def classify_intent(user_input: str, topics: dict[str, Any], session_conte
             sanitized["pending_review_action"] = "none"
         else:
             _align_pending_action(sanitized)
-            if fallback["pending_review_action"] == "new_request" and sanitized["pending_review_action"] == "clarification":
+            if fallback["pending_review_action"] == "new_request" and sanitized["pending_review_action"] != "new_request":
                 sanitized.update(
                     {
                         "skill": fallback["skill"],
@@ -62,44 +70,79 @@ async def classify_intent(user_input: str, topics: dict[str, Any], session_conte
 def deterministic_intent(user_input: str, topics: dict[str, Any], session_context: dict[str, Any]) -> dict[str, Any]:
     text = normalize_text(user_input)
     pending = session_context.get("pending_review")
-    skill = "tutor-explica"
-    intent = "explain"
-    action = "none"
+    category = _detect_route_category(text, user_input, topics, session_context)
+    result = _route_for_category(category, bool(pending), topics, user_input, "deterministic")
+    if pending and result["pending_review_action"] in {"answer", "clarification", "hint"}:
+        result["topic_hint"] = str(pending.get("topic") or result.get("topic_hint") or "")
+    return result
 
+
+def _detect_route_category(
+    text: str,
+    user_input: str,
+    topics: dict[str, Any],
+    session_context: dict[str, Any],
+) -> str:
+    pending = session_context.get("pending_review")
     if pending:
         hint = _topic_hint(user_input, topics)
         pending_topic = str(pending.get("topic") or "")
         if any(word in text for word in ("cancel", "cancela", "parar revisao", "deixa pra la", "desistir")):
-            return _result("tutor-explica", "cancel_review", "cancel", topics, user_input, "deterministic")
+            return CAT_CANCEL
         if _looks_like_simulado(text):
-            return _result("tutor-simulado", "simulado", "new_request", topics, user_input, "deterministic")
+            return CAT_EXAM_ANSWER
         if _looks_like_hint_request(text):
-            return _result("tutor-revisa", "review_hint", "hint", topics, user_input, "deterministic")
+            return CAT_HINT
         if _looks_like_no_answer(text):
-            return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, "deterministic")
+            return CAT_REVIEW_CLARIFICATION
         if _looks_like_review_answer_request(text):
-            return _result("tutor-revisa", "review_answer", "answer", topics, user_input, "deterministic")
+            return CAT_REVIEW_ANSWER
         if _looks_like_review_request(text) and not _looks_like_clarification(text):
-            return _result("tutor-revisa", "start_review", "new_request", topics, user_input, "deterministic")
-        if hint and pending_topic and normalize_text(hint) != normalize_text(pending_topic):
-            return _result("tutor-explica", "explain", "new_request", topics, user_input, "deterministic")
+            return CAT_ACTIVE_REVIEW
+        if hint and pending_topic and normalize_text(hint) != normalize_text(pending_topic) and _looks_like_topic_change_request(text):
+            return CAT_EXPLANATION
         if _looks_like_clarification(text):
-            return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, "deterministic")
+            return CAT_REVIEW_CLARIFICATION
         if _looks_like_question(text):
-            return _result("tutor-explica", "explain", "new_request", topics, user_input, "deterministic")
-        return _result("tutor-revisa", "review_answer", "answer", topics, user_input, "deterministic")
+            return CAT_EXPLANATION
+        return CAT_REVIEW_ANSWER
 
     if _looks_like_practice_request(text):
-        skill, intent = "tutor-revisa", "start_review"
-    elif _looks_like_simulado(text):
-        skill, intent = "tutor-simulado", "simulado"
-    elif _looks_like_no_answer(text):
-        skill, intent = "tutor-explica", "explain"
-    elif _looks_like_review_answer_request(text):
-        skill, intent = "tutor-revisa", "start_review"
-    elif _looks_like_review_request(text):
-        skill, intent = "tutor-revisa", "start_review"
-    return _result(skill, intent, action, topics, user_input, "deterministic")
+        return CAT_ACTIVE_REVIEW
+    if _looks_like_simulado(text):
+        return CAT_EXAM_ANSWER
+    if _looks_like_no_answer(text):
+        return CAT_EXPLANATION
+    if _looks_like_review_answer_request(text):
+        return CAT_ACTIVE_REVIEW
+    if _looks_like_review_request(text):
+        return CAT_ACTIVE_REVIEW
+    return CAT_EXPLANATION
+
+
+def _route_for_category(
+    category: str,
+    has_pending_review: bool,
+    topics: dict[str, Any],
+    user_input: str,
+    source: str,
+) -> dict[str, Any]:
+    if category == CAT_CANCEL:
+        return _result("tutor-explica", "cancel_review", "cancel", topics, user_input, source)
+    if category == CAT_EXAM_ANSWER:
+        action = "new_request" if has_pending_review else "none"
+        return _result("tutor-simulado", "simulado", action, topics, user_input, source)
+    if category == CAT_HINT:
+        return _result("tutor-revisa", "review_hint", "hint", topics, user_input, source)
+    if category == CAT_REVIEW_CLARIFICATION:
+        return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, source)
+    if category == CAT_REVIEW_ANSWER:
+        return _result("tutor-revisa", "review_answer", "answer", topics, user_input, source)
+    if category == CAT_ACTIVE_REVIEW:
+        action = "new_request" if has_pending_review else "none"
+        return _result("tutor-revisa", "start_review", action, topics, user_input, source)
+    action = "new_request" if has_pending_review else "none"
+    return _result("tutor-explica", "explain", action, topics, user_input, source)
 
 
 def _result(
@@ -152,11 +195,16 @@ def _intent_prompt(user_input: str, topics: dict[str, Any], session_context: dic
                 "skill, intent, topic_hint, normalized_query, confidence, pending_review_action. "
                 "skill deve ser tutor-explica, tutor-simulado ou tutor-revisa. "
                 "pending_review_action deve ser answer, clarification, hint, new_request, cancel ou none. "
+                "Use estas categorias conceituais ao decidir: explanation_request, active_review_request, "
+                "review_answer, review_clarification, hint_request, cancel_review e exam_answer_request. "
+                "Mapeie active_review_request para tutor-revisa/start_review; exam_answer_request para "
+                "tutor-simulado/simulado; explanation_request para tutor-explica/explain. "
                 "Se houver revisão pendente, não assuma que a próxima mensagem é resposta: "
                 "perguntas de ajuda são clarification, pedido de dica é hint, mudança de assunto é new_request. "
                 "Questões de simulado, ENADE ou alternativas a)/b) são simulado com pending_review_action=new_request. "
                 "Classifique como simulado somente quando o aluno trouxer uma questão para o tutor responder. "
-                "Pedidos para treinar, praticar, fazer uma pergunta, gerar 1 pergunta ou testar conhecimento são start_review/tutor-revisa, não simulado. "
+                "Pedidos para treinar, praticar, fazer uma pergunta, gerar 1 pergunta, testar conhecimento, "
+                "fazer quiz, verificar se aprendeu ou conferir se sabe são start_review/tutor-revisa, não simulado. "
                 "Se o aluno disser que não sabe responder, classifique como ajuda/explicação, não avaliação."
             ),
         },
@@ -279,7 +327,42 @@ def _looks_like_exam_answer_request(text: str) -> bool:
 
 
 def _looks_like_practice_request(text: str) -> bool:
-    practice_markers = ("trein", "pratic", "exercit", "teste meu conhecimento", "me teste", "me testa")
+    return _looks_like_active_review_request(text)
+
+
+def _looks_like_active_review_request(text: str) -> bool:
+    if _looks_like_exam_answer_request(text):
+        return False
+    return (
+        _mentions_training(text)
+        or _mentions_self_testing(text)
+        or _asks_tutor_to_generate_question(text)
+        or _mentions_quiz(text)
+        or _mentions_learning_check(text)
+    )
+
+
+def _mentions_training(text: str) -> bool:
+    return any(marker in text for marker in ("trein", "pratic", "exercic", "exercit", "bora praticar"))
+
+
+def _mentions_self_testing(text: str) -> bool:
+    return any(
+        marker in text
+        for marker in (
+            "teste meu conhecimento",
+            "teste meus conhecimentos",
+            "testar meu conhecimento",
+            "testar meus conhecimentos",
+            "testar conhecimento",
+            "testar conhecimentos",
+            "me teste",
+            "me testa",
+        )
+    )
+
+
+def _asks_tutor_to_generate_question(text: str) -> bool:
     question_generation_markers = (
         "me faca uma pergunta",
         "me faça uma pergunta",
@@ -291,9 +374,26 @@ def _looks_like_practice_request(text: str) -> bool:
         "uma pergunta",
         "pergunte",
     )
-    if any(marker in text for marker in question_generation_markers):
-        return True
-    return any(marker in text for marker in practice_markers) and not _looks_like_exam_answer_request(text)
+    return any(marker in text for marker in question_generation_markers)
+
+
+def _mentions_quiz(text: str) -> bool:
+    return any(marker in text for marker in ("quiz", "sabatina"))
+
+
+def _mentions_learning_check(text: str) -> bool:
+    return any(
+        marker in text
+        for marker in (
+            "ver se aprendi",
+            "ve se aprendi",
+            "se aprendi",
+            "confere se eu sei",
+            "confira se eu sei",
+            "verifica se eu sei",
+            "ve se eu sei",
+        )
+    )
 
 
 def _looks_like_review_request(text: str) -> bool:
@@ -317,7 +417,23 @@ def _looks_like_clarification(text: str) -> bool:
 
 
 def _looks_like_question(text: str) -> bool:
-    return text.endswith("?") or any(marker in text for marker in ("o que", "como", "qual", "porque", "por que"))
+    return text.endswith("?") or any(marker in text for marker in ("o que", "como", "qual", "por que"))
+
+
+def _looks_like_topic_change_request(text: str) -> bool:
+    if _looks_like_clarification(text) or _looks_like_question(text):
+        return True
+    return text.startswith(
+        (
+            "agora",
+            "me explique",
+            "me explica",
+            "quero entender",
+            "gostaria de entender",
+            "ensine",
+            "me ensine",
+        )
+    )
 
 
 def _topic_hint(user_input: str, topics: dict[str, Any]) -> str:

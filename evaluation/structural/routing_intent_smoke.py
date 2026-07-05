@@ -34,6 +34,8 @@ def main() -> None:
     assert_route("me faça uma pergunta sobre ciclo hidrológico", skill="tutor-revisa", intent="start_review")
     assert_route("quero praticar precipitação", skill="tutor-revisa", intent="start_review")
     assert_route("teste meu conhecimento sobre bacias", skill="tutor-revisa", intent="start_review")
+    assert_route("quero testar meus conhecimentos sobre preciptação", skill="tutor-revisa", intent="start_review")
+    assert_route("me ajude a testar meus conhecimentos sobre preciptação", skill="tutor-revisa", intent="start_review")
 
     assert_route("Modo ENADE: sobre ciclo hidrológico, a) envolve evaporação b) teoria musical", skill="tutor-simulado", intent="simulado")
     assert_route("responda esta questão: a) precipitação b) teoria musical", skill="tutor-simulado", intent="simulado")

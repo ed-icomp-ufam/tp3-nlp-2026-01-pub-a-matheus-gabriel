@@ -18,10 +18,10 @@ async def main() -> None:
     os.environ["TUTOR_USE_LLM"] = "0"
     os.environ["TUTOR_USE_INTENT_LLM"] = "0"
     os.environ["TUTOR_LOG_PATH"] = str(Path(tempfile.gettempdir()) / "typo_query_smoke.jsonl")
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         loop = TutorLoop(
             user_id="typo-smoke",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=MemoryStore(Path(tmp) / "memory.sqlite"),
         )
         await loop.setup()

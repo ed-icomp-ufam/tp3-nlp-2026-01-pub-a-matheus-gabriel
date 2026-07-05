@@ -11,7 +11,7 @@ from agent.memory import MemoryStore
 
 
 def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store = MemoryStore(Path(tmp) / "memory.sqlite")
         session_id = store.start_session(
             "aluno-smoke",

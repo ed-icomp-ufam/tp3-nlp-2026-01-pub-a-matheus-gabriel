@@ -1,0 +1,342 @@
+[
+  {
+    "name": "explain_cycle",
+    "input": "Explique ciclo hidrologico",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "ciclo-hidrologico"
+  },
+  {
+    "name": "explain_precipitation_question",
+    "input": "O que e precipitacao?",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "explain_basin_confusion",
+    "input": "nao entendi bacias hidrograficas",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "teach_precipitation",
+    "input": "me ensine precipitacao",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "start_review_direct",
+    "input": "quero revisar precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "start_review_typo",
+    "input": "gostaria de revisar precipatacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "practice_precipitation",
+    "input": "quero praticar precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "train_one_question",
+    "input": "eu gostaria de treinar ciclo hidrologico com 1 pergunta",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "ciclo-hidrologico"
+  },
+  {
+    "name": "ask_me_question_cycle",
+    "input": "me faca uma pergunta sobre ciclo hidrologico",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "ciclo-hidrologico"
+  },
+  {
+    "name": "ask_questions_basins",
+    "input": "faca perguntas sobre bacias hidrograficas",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "ask_about_precipitation",
+    "input": "pergunte sobre precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "test_my_knowledge",
+    "input": "quero testar meus conhecimentos sobre precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "help_test_my_knowledge_typo",
+    "input": "me ajude a testar meus conhecimentos sobre precipatacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "check_if_learned",
+    "input": "quero ver se aprendi precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "check_if_i_know_basins",
+    "input": "confere se eu sei bacias hidrograficas",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "quiz_precipitation",
+    "input": "faz um quiz de precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "practice_casual_cycle",
+    "input": "bora praticar ciclo hidrologico",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "ciclo-hidrologico"
+  },
+  {
+    "name": "exercises_basins",
+    "input": "quero exercicios sobre bacias hidrograficas",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "evaluate_without_pending",
+    "input": "me avalie sobre precipitacao",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "correct_without_pending",
+    "input": "corrige minha resposta sobre bacias hidrograficas",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "simulado_enade_options",
+    "input": "Modo ENADE: sobre ciclo hidrologico, a) envolve evaporacao b) teoria musical",
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "ciclo-hidrologico"
+  },
+  {
+    "name": "simulado_answer_this_question",
+    "input": "responda esta questao: a) precipitacao b) teoria musical",
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "simulado_discursive",
+    "input": "questao discursiva: explique precipitacao",
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "simulado_choose_alternative",
+    "input": "simulado: escolha a alternativa sobre precipitacao a) chuva b) teoria musical",
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "simulado_assinale",
+    "input": "assinale a correta sobre bacias hidrograficas: a) area de captacao b) instrumento musical",
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "none",
+    "expected_topic_hint": "bacias-hidrograficas"
+  },
+  {
+    "name": "hint_without_pending",
+    "input": "me da uma dica",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none"
+  },
+  {
+    "name": "no_answer_without_pending",
+    "input": "nao sei",
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "none"
+  },
+  {
+    "name": "pending_hint",
+    "input": "me da uma dica",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "review_hint",
+    "expected_pending_review_action": "hint"
+  },
+  {
+    "name": "pending_hint_pista",
+    "input": "preciso de uma pista",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "review_hint",
+    "expected_pending_review_action": "hint"
+  },
+  {
+    "name": "pending_no_answer",
+    "input": "nao sei explicar",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "review_clarification",
+    "expected_pending_review_action": "clarification"
+  },
+  {
+    "name": "pending_no_memory",
+    "input": "nao lembro",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "review_clarification",
+    "expected_pending_review_action": "clarification"
+  },
+  {
+    "name": "pending_clarification",
+    "input": "me relembra o que e hidrologico?",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "review_clarification",
+    "expected_pending_review_action": "clarification"
+  },
+  {
+    "name": "pending_contextual_clarification",
+    "input": "como funciona isso?",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "review_clarification",
+    "expected_pending_review_action": "clarification"
+  },
+  {
+    "name": "pending_cancel",
+    "input": "cancela revisao",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "cancel_review",
+    "expected_pending_review_action": "cancel"
+  },
+  {
+    "name": "pending_cancel_casual",
+    "input": "deixa pra la",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "cancel_review",
+    "expected_pending_review_action": "cancel"
+  },
+  {
+    "name": "pending_simulado_new_request",
+    "input": "Modo ENADE: a) evapora b) teoria musical",
+    "pending_review": true,
+    "expected_skill": "tutor-simulado",
+    "expected_intent": "simulado",
+    "expected_pending_review_action": "new_request"
+  },
+  {
+    "name": "pending_new_review",
+    "input": "quero revisar precipitacao",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "new_request",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "pending_new_self_test",
+    "input": "quero testar meus conhecimentos sobre precipitacao",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "start_review",
+    "expected_pending_review_action": "new_request",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "pending_topic_change_question",
+    "input": "O que e precipitacao?",
+    "pending_review": true,
+    "expected_skill": "tutor-explica",
+    "expected_intent": "explain",
+    "expected_pending_review_action": "new_request",
+    "expected_topic_hint": "precipitacao"
+  },
+  {
+    "name": "pending_review_answer_plain",
+    "input": "e o movimento da agua",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "review_answer",
+    "expected_pending_review_action": "answer"
+  },
+  {
+    "name": "pending_review_answer_prefixed",
+    "input": "resposta: e o movimento continuo da agua",
+    "pending_review": true,
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "review_answer",
+    "expected_pending_review_action": "answer"
+  },
+  {
+    "name": "pending_basin_answer_long",
+    "input": "Essa area e chamada de bacia hidrografica, porque a agua da precipitacao converge para um ponto de saida.",
+    "pending_review": true,
+    "pending_topic": "bacias-hidrograficas",
+    "pending_question": "Qual e a area que a agua da precipitacao converge para um unico ponto de saida?",
+    "expected_skill": "tutor-revisa",
+    "expected_intent": "review_answer",
+    "expected_pending_review_action": "answer",
+    "expected_topic_hint": "bacias-hidrograficas"
+  }
+]

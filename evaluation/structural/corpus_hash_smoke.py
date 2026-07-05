@@ -17,14 +17,14 @@ from agent.memory import MemoryStore
 
 
 async def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         tmp_path = Path(tmp)
         db_path = tmp_path / "memory.sqlite"
         log_path = tmp_path / "run.jsonl"
         os.environ["TUTOR_LOG_PATH"] = str(log_path)
         loop = TutorLoop(
             user_id="aluno-hash",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=MemoryStore(db_path),
         )
         await loop.setup()

@@ -27,6 +27,8 @@ def main() -> None:
     assert deterministic_intent("eu gostaria de treinar esse assunto com 1 pergunta", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("me faça uma pergunta sobre ciclo hidrológico", TOPICS, {})["intent"] == "start_review"
     assert deterministic_intent("quero praticar precipitação", TOPICS, {})["skill"] == "tutor-revisa"
+    assert deterministic_intent("quero testar meus conhecimentos sobre preciptação", TOPICS, {})["skill"] == "tutor-revisa"
+    assert deterministic_intent("me ajude a testar meus conhecimentos sobre preciptação", TOPICS, {})["intent"] == "start_review"
     assert deterministic_intent("gostaria de revisar preciptação", TOPICS, {})["skill"] == "tutor-revisa"
     assert deterministic_intent("me relembra o que é hidrológico?", TOPICS, pending)["pending_review_action"] == "clarification"
     assert deterministic_intent("me dá uma dica", TOPICS, pending)["pending_review_action"] == "hint"

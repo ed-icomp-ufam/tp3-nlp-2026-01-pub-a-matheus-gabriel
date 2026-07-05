@@ -30,13 +30,13 @@ async def main() -> None:
     if log_path.exists():
         log_path.unlink()
     os.environ["TUTOR_LOG_PATH"] = str(log_path)
-    shutil.copyfile(ROOT / "agent" / "mcp_config.example.json", output_dir / "mcp_config_used.json")
+    shutil.copyfile(ROOT / "agent" / "mcp_config.json", output_dir / "mcp_config_used.json")
 
     results = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         loop = TutorLoop(
             user_id="aluno-structural",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=MemoryStore(Path(tmp) / "memory.sqlite"),
         )
         await loop.setup()

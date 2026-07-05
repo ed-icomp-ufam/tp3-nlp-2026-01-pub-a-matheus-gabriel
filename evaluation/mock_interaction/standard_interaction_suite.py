@@ -141,11 +141,11 @@ async def main() -> None:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("TUTOR_LOG_PATH", str(report_path.with_suffix(".jsonl")))
     results = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         store = MemoryStore(Path(tmp) / "memory.sqlite")
         loop = TutorLoop(
             user_id="aluno-suite-mock",
-            client=ContentMCPClient("agent/mcp_config.example.json"),
+            client=ContentMCPClient(),
             memory_store=store,
         )
         await loop.setup()
