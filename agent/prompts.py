@@ -216,6 +216,8 @@ def deterministic_explain_answer(
         return SAFE_REFUSAL
     first = evidence[0]
     sid = first["source_id"]
+    main_text = first_sentence(first.get("text", ""))
+    second_sentence = _second_sentence(first.get("text", ""))
     simple = memory.get("memory_used") and any(
         row.get("mastery_level") == "low" for row in memory.get("topic_mastery", [])
     )
@@ -225,13 +227,42 @@ def deterministic_explain_answer(
         topic = memory["frequent_doubts"][0]["topic"]
         recommendation = f"\n\nRecomendação: revise novamente o tópico {topic}, pois ele aparece como dúvida recorrente."
     reminder = "\n\nQuando quiser, responda à pergunta de revisão anterior." if pending_review_action == "clarification" else ""
+    explanation_parts = [_deterministic_explain_expansion(main_text, second_sentence)]
+    if simple:
+        explanation_parts.append("Em uma leitura mais simples: comece pela ideia principal e depois conecte os elementos citados na fonte.")
+    example = _deterministic_explain_example(main_text, second_sentence, sid)
     return (
-        f"Resposta curta:\n{prefix}{first_sentence(first.get('text', ''))} [{sid}]\n\n"
-        f"Explicação:\nA fonte consultada indica que este ponto deve ser entendido a partir do trecho citado. "
-        f"{'Vou manter a explicação mais direta e gradual por causa do histórico do aluno. ' if simple else ''}"
-        f"Use a fonte [{sid}] como base principal.\n\n"
-        f"Exemplo:\nPense no conceito como uma relação entre os elementos descritos na fonte [{sid}].\n\n"
+        f"Resposta curta:\n{prefix}{main_text} [{sid}]\n\n"
+        f"Explicação:\n{' '.join(explanation_parts)} [{sid}]\n\n"
+        f"Exemplo:\n{example}\n\n"
         f"Fontes:\n{citation_lines(evidence)}{recommendation}{reminder}"
+    )
+
+
+def _second_sentence(text: str, max_chars: int = 220) -> str:
+    sentences = _sentences(str(text))
+    return sentences[1][:max_chars].rstrip() if len(sentences) > 1 else ""
+
+
+def _deterministic_explain_expansion(main_text: str, second_sentence: str) -> str:
+    if second_sentence:
+        return (
+            f"A ideia central é: {main_text} "
+            f"Um detalhe importante da mesma fonte é: {second_sentence}"
+        )
+    return f"A ideia central é: {main_text}"
+
+
+def _deterministic_explain_example(main_text: str, second_sentence: str, source_id: str) -> str:
+    if second_sentence:
+        return (
+            "Para conferir se entendeu, tente explicar a primeira frase com suas palavras "
+            "e depois acrescente o detalhe complementar citado na fonte. "
+            f"Baseie sua resposta em [{source_id}]."
+        )
+    return (
+        "Para conferir se entendeu, tente reescrever essa definição com suas palavras "
+        f"sem sair do que a fonte afirma. Baseie sua resposta em [{source_id}]."
     )
 
 
@@ -241,9 +272,17 @@ def deterministic_simulado_answer(user_input: str, evidence: list[dict[str, Any]
     source_id = evidence[0]["source_id"]
     is_objective = any(marker in user_input.lower() for marker in ["alternativa", "a)", "b)", "c)", "d)", "e)"])
     if is_objective:
+        alternative, option_text = _select_objective_alternative(user_input, evidence)
+        justification = (
+            f"A alternativa {alternative} foi escolhida por ser a que melhor corresponde ao trecho: "
+            if alternative != "indeterminada"
+            else "NÃ£o foi possÃ­vel determinar uma alternativa com seguranÃ§a apenas pelo trecho: "
+        )
+        if option_text:
+            justification = f"A alternativa {alternative} foi escolhida porque a opÃ§Ã£o diz: {option_text}. Base: "
         return (
-            f"Alternativa: A\n\n"
-            f"Justificativa curta:\nA alternativa deve ser escolhida apenas se corresponder ao trecho: "
+            f"Alternativa: {alternative}\n\n"
+            f"Justificativa curta:\n{justification}"
             f"{first_sentence(evidence[0].get('text', ''))} [{source_id}]\n\n"
             f"Fontes:\n{citation_lines(evidence[:1])}"
         )
@@ -251,6 +290,75 @@ def deterministic_simulado_answer(user_input: str, evidence: list[dict[str, Any]
         f"Resposta:\n{first_sentence(evidence[0].get('text', ''))} [{source_id}]\n\n"
         f"Fontes:\n{citation_lines(evidence[:1])}"
     )
+
+
+def _select_objective_alternative(user_input: str, evidence: list[dict[str, Any]]) -> tuple[str, str]:
+    options = _parse_objective_options(user_input)
+    if not options:
+        return "indeterminada", ""
+    evidence_terms = _simulado_terms(" ".join(str(item.get("text", "")) for item in evidence[:3]))
+    best_label = ""
+    best_text = ""
+    best_score = float("-inf")
+    for label, text in options:
+        terms = _simulado_terms(text)
+        overlap = len(terms & evidence_terms)
+        score = overlap - _objective_penalty(text)
+        if score > best_score:
+            best_label = label
+            best_text = text
+            best_score = score
+    return best_label or "indeterminada", best_text
+
+
+def _parse_objective_options(text: str) -> list[tuple[str, str]]:
+    matches = list(re.finditer(r"(?i)(?:^|\s)([a-e])\)\s*", text))
+    options: list[tuple[str, str]] = []
+    for index, match in enumerate(matches):
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        option = text[start:end].strip(" .;:\n\t")
+        if option:
+            options.append((match.group(1).upper(), option))
+    return options
+
+
+def _normalize_for_match(text: str) -> str:
+    return unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+
+
+def _simulado_terms(text: str) -> set[str]:
+    normalized = _normalize_for_match(text)
+    stop = {
+        "a",
+        "as",
+        "com",
+        "como",
+        "da",
+        "de",
+        "do",
+        "dos",
+        "e",
+        "em",
+        "na",
+        "no",
+        "o",
+        "os",
+        "para",
+        "pela",
+        "pelo",
+        "por",
+        "que",
+        "uma",
+        "um",
+    }
+    return {word for word in re.findall(r"[a-z0-9]{4,}", normalized) if word not in stop}
+
+
+def _objective_penalty(text: str) -> int:
+    normalized = _normalize_for_match(text)
+    markers = ("apenas", "irrelevante", "nao ", " nunca", " impede completamente", " completamente")
+    return sum(2 for marker in markers if marker in normalized)
 
 
 def deterministic_revisa_answer(

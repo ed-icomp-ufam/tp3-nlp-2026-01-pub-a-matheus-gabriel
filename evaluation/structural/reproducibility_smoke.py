@@ -16,7 +16,7 @@ from agent.memory import MemoryStore
 async def run_once(tmp: str) -> dict:
     loop = TutorLoop(
         user_id="aluno-repro",
-        client=ContentMCPClient("agent/mcp_config.example.json"),
+        client=ContentMCPClient(),
         memory_store=MemoryStore(Path(tmp) / "memory.sqlite"),
     )
     await loop.setup()
@@ -31,7 +31,7 @@ async def run_once(tmp: str) -> dict:
 
 
 async def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp1, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp2:
         first = await run_once(tmp1)
         second = await run_once(tmp2)
     assert first == second, (first, second)

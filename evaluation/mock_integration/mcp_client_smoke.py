@@ -11,7 +11,7 @@ from agent.mcp_client import ALLOWED_TOOLS, ContentMCPClient, MCPContractError
 
 
 async def main() -> None:
-    client = ContentMCPClient("agent/mcp_config.example.json")
+    client = ContentMCPClient()
     await client.connect()
     topics = await client.list_topics()
     assert topics["discipline"]

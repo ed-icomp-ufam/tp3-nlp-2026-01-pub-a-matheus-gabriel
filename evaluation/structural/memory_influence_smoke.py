@@ -16,7 +16,7 @@ from agent.memory import MemoryStore
 async def answer_with(store: MemoryStore, user_id: str) -> tuple[str, dict]:
     loop = TutorLoop(
         user_id=user_id,
-        client=ContentMCPClient("agent/mcp_config.example.json"),
+        client=ContentMCPClient(),
         memory_store=store,
     )
     await loop.setup()
@@ -25,7 +25,7 @@ async def answer_with(store: MemoryStore, user_id: str) -> tuple[str, dict]:
 
 
 async def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         db_path = Path(tmp) / "memory.sqlite"
         store = MemoryStore(db_path)
         without, plain_state = await answer_with(store, "sem-memoria")

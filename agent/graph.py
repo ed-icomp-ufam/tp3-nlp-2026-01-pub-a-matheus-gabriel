@@ -40,11 +40,6 @@ from agent.rag import (
 from agent.state import TutorState
 
 
-EXPLAIN_TRIGGERS = ("explique", "o que é", "não entendi", "me ensine", "aprofundar")
-SIMULADO_TRIGGERS = ("responda como prova", "modo enade", "simulado", "questão discursiva")
-REVISA_TRIGGERS = ("me avalie", "quero revisar", "faça perguntas", "teste meu conhecimento", "vamos revisar")
-
-
 def build_graph(
     *,
     client: ContentMCPClient | None = None,
@@ -71,10 +66,10 @@ def build_graph(
         recent_messages = _compact_messages(memory_context.get("recent_messages", []))
         last_sources = memory.get_last_answer_sources(state["user_id"], state.get("session_id"))
         last_topic = ""
-        if pending_review:
-            last_topic = str(pending_review.get("topic") or "")
-        elif last_sources:
+        if last_sources:
             last_topic = str(last_sources[0].get("topic") or "").split(",")[0].strip()
+        elif pending_review:
+            last_topic = str(pending_review.get("topic") or "")
         session_context = {
             "recent_messages": recent_messages,
             "last_sources": last_sources[:3],
@@ -350,6 +345,8 @@ def build_graph(
             memory.cancel_review(session_id)
         elif state.get("pending_review_action") == "answer":
             memory.complete_review(session_id)
+        elif state.get("pending_review_action") == "new_request" and state.get("skill") == "tutor-explica":
+            memory.cancel_review(session_id)
         elif state.get("skill") == "tutor-revisa" and state.get("intent") == "start_review" and state.get("citations"):
             memory.save_pending_review(
                 session_id,
@@ -606,8 +603,14 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
             "corpus",
         )
         lowered = answer.lower()
+        expected = state.get("pending_review", {}).get("expected_points") or _expected_points(state)
+        needs_adjustment = state.get("pending_review_action") == "answer" and not _review_answer_covers_expected(
+            normalize_text(state.get("user_input", "")),
+            expected,
+        )
         return (
             all(part in answer for part in required)
+            and (not needs_adjustment or "O que ajustar:" in answer)
             and not any(part in answer for part in forbidden)
             and "sua resposta foi comparada" not in lowered
             and "pontos esperados" not in lowered
