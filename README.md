@@ -173,6 +173,21 @@ e `evaluation/structural/tutor_runs.jsonl`, permanecem ignorados. A evidência
 final da Fase 1 é a Suíte Estrutural com LLM real registrada nos arquivos acima;
 o teste de roteamento é apenas uma regressão unitária.
 
+### Bônus: comparação entre modelos base
+
+A comparação entre modelos deve ser gerada em `evaluation/model_comparison/`,
+sem sobrescrever a evidência final de `evaluation/structural/`:
+
+```bash
+.venv/bin/python evaluation/model_comparison/run_model_comparison.py \
+  --models qwen2.5-7b-instruct-mlx google/gemma-4-e4b
+
+.venv/bin/python evaluation/model_comparison/summarize_model_comparison.py
+```
+
+O runner grava cada modelo em uma subpasta própria e o summarizer gera
+`model_comparison_summary.md` e `model_comparison_summary.json`.
+
 ## O que entregar (resumo — ver CHECKLIST.md)
 
 - `agent/` com loop conversacional, cliente MCP e memória do aluno persistente.

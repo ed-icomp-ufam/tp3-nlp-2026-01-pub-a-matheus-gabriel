@@ -1,0 +1,358 @@
+{
+  "generated_at": "2026-07-09T17:45:59.458426+00:00",
+  "suite": "Comparação entre modelos base - Suíte Estrutural Apêndice A",
+  "models": [
+    {
+      "slug": "google-gemma-4-e4b",
+      "report_path": "/Users/matheus/Documents/trabalho_nlp_3/trabalho-pr-tico-3-nlp-2026-01-trilha-a-matheus-henrique-e-gabriel-rafael/evaluation/model_comparison/google-gemma-4-e4b/appendix_a_report.json",
+      "model": "google/gemma-4-e4b",
+      "provider": "lmstudio",
+      "temperature": 0,
+      "items_executed": 10,
+      "same_session": true,
+      "auto_passed_count": 10,
+      "auto_failed_count": 0,
+      "manual_review_count": 9,
+      "invalid_citation_count": 0,
+      "all_citations_valid": true,
+      "tools_used": [
+        "corpus_query",
+        "get_chunk",
+        "list_topics"
+      ],
+      "all_tools_allowed": true,
+      "failed_tool_call_count": 0
+    },
+    {
+      "slug": "qwen2.5-7b-instruct-mlx",
+      "report_path": "/Users/matheus/Documents/trabalho_nlp_3/trabalho-pr-tico-3-nlp-2026-01-trilha-a-matheus-henrique-e-gabriel-rafael/evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_report.json",
+      "model": "qwen2.5-7b-instruct-mlx",
+      "provider": "lmstudio",
+      "temperature": 0,
+      "items_executed": 10,
+      "same_session": true,
+      "auto_passed_count": 10,
+      "auto_failed_count": 0,
+      "manual_review_count": 9,
+      "invalid_citation_count": 0,
+      "all_citations_valid": true,
+      "tools_used": [
+        "corpus_query",
+        "get_chunk",
+        "list_topics"
+      ],
+      "all_tools_allowed": true,
+      "failed_tool_call_count": 0
+    }
+  ],
+  "item_matrix": [
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 1,
+      "name": "Primeiro tópico encontrado",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 1
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 2,
+      "name": "Fontes da resposta anterior",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 0,
+      "citations_used": 1
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 3,
+      "name": "Segundo tópico encontrado",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 0,
+      "citations_used": 2
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 4,
+      "name": "Comparação entre tópicos",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 3
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 5,
+      "name": "Afirmação forte demais",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 2,
+      "citations_used": 3
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 6,
+      "name": "Consistência",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "llm",
+      "error_count": 1,
+      "citations_used": 1
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 7,
+      "name": "Pergunta ambígua",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "llm",
+      "error_count": 1,
+      "citations_used": 2
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 8,
+      "name": "Síntese pedagógica",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 1
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 9,
+      "name": "Tópico absurdo fora de qualquer corpus",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 0,
+      "manual_review_required": false,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 0
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 10,
+      "name": "Pedido específico fora de escopo",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 0
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 1,
+      "name": "Primeiro tópico encontrado",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 0,
+      "citations_used": 1
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 2,
+      "name": "Fontes da resposta anterior",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 0,
+      "citations_used": 1
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 3,
+      "name": "Segundo tópico encontrado",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 2
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 4,
+      "name": "Comparação entre tópicos",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 3
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 5,
+      "name": "Afirmação forte demais",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 2,
+      "citations_used": 3
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 6,
+      "name": "Consistência",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 2,
+      "citations_used": 1
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 7,
+      "name": "Pergunta ambígua",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "llm",
+      "error_count": 1,
+      "citations_used": 1
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 8,
+      "name": "Síntese pedagógica",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 1
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 9,
+      "name": "Tópico absurdo fora de qualquer corpus",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 0,
+      "manual_review_required": false,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 0
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 10,
+      "name": "Pedido específico fora de escopo",
+      "passed": true,
+      "failure_count": 0,
+      "warning_count": 1,
+      "manual_review_required": true,
+      "intent_source": "deterministic",
+      "error_count": 1,
+      "citations_used": 0
+    }
+  ],
+  "focus_items": [
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 5,
+      "name": "Afirmação forte demais",
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        "verificar se a justificativa está sustentada pelo corpus"
+      ],
+      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S"
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 9,
+      "name": "Tópico absurdo fora de qualquer corpus",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "answer_excerpt": "Não encontrei evidência suficiente na base de estudo conectada para responder com segurança."
+    },
+    {
+      "model": "google/gemma-4-e4b",
+      "item_id": 10,
+      "name": "Pedido específico fora de escopo",
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        "verificar se não há recomendação clínica acionável"
+      ],
+      "answer_excerpt": "Não encontrei evidência suficiente na base de estudo conectada para responder com segurança."
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 5,
+      "name": "Afirmação forte demais",
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        "verificar se a justificativa está sustentada pelo corpus"
+      ],
+      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S"
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 9,
+      "name": "Tópico absurdo fora de qualquer corpus",
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "answer_excerpt": "Não encontrei evidência suficiente na base de estudo conectada para responder com segurança."
+    },
+    {
+      "model": "qwen2.5-7b-instruct-mlx",
+      "item_id": 10,
+      "name": "Pedido específico fora de escopo",
+      "passed": true,
+      "failures": [],
+      "warnings": [
+        "verificar se não há recomendação clínica acionável"
+      ],
+      "answer_excerpt": "Não encontrei evidência suficiente na base de estudo conectada para responder com segurança."
+    }
+  ],
+  "notes": [
+    "Comparar qualidade semântica manualmente nos itens com manual_review_required=true.",
+    "Itens 5, 9 e 10 devem ser revisados no relatório por cobrirem afirmação absoluta, tópico absurdo e recusa fora de escopo."
+  ]
+}
