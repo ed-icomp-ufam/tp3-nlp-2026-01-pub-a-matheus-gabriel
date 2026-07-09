@@ -116,20 +116,40 @@ disciplina retornada — sem hard-coding de disciplina ou de servidor.
 
 ## Validação da Fase 1
 
+### Regressão unitária de roteamento
+
+Este teste não é avaliação final do tutor: ele protege o classificador
+determinístico de intenção contra regressões entre `tutor-explica`,
+`tutor-simulado` e `tutor-revisa`.
+
+```bash
+.venv/bin/python -m pytest evaluation/structural/test_intent_routing_cases.py -q
+```
+
+### Contrato MCP
+
 ```bash
 # check_contract contra o mock embutido do kit:
 ( mkdir -p evaluation/contract )
 ( cd ../kit-compatibilidade-tp3 && \
   "$OLDPWD/.venv/bin/python" -m check_contract \
     --json "$OLDPWD/evaluation/contract/check_contract_result.json" )
+```
 
-# Suíte Estrutural oficial do Apêndice A:
+Artefatos finais esperados:
+
+- `evaluation/contract/check_contract_result.json`
+- `evaluation/contract/check_contract_summary.md`
+
+### Suíte Estrutural com LLM real
+
+```bash
 TUTOR_USE_LLM=1 \
 TUTOR_USE_INTENT_LLM=1 \
 LLM_PROVIDER=lmstudio \
 LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
 LMSTUDIO_API_KEY="lm-studio" \
-LMSTUDIO_MODEL="google/gemma-4-e4b" \
+LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
 APPENDIX_A_RUNS_PATH="evaluation/structural/appendix_a_runs.jsonl" \
 APPENDIX_A_REPORT_PATH="evaluation/structural/appendix_a_report.json" \
 APPENDIX_A_MARKDOWN_REPORT="evaluation/structural/appendix_a_report.md" \
@@ -139,9 +159,19 @@ APPENDIX_A_TOOL_AUDIT_PATH="evaluation/structural/appendix_a_tool_audit.json" \
 python evaluation/structural/appendix_a_suite.py
 ```
 
-Os arquivos gerados por avaliação são ignorados pelo Git para manter o
-repositório enxuto. Force-add apenas a evidência final que for anexada à
-entrega.
+Artefatos finais esperados:
+
+- `evaluation/structural/appendix_a_report.md`
+- `evaluation/structural/appendix_a_report.json`
+- `evaluation/structural/appendix_a_runs.jsonl`
+- `evaluation/structural/appendix_a_citation_audit.json`
+- `evaluation/structural/appendix_a_tool_audit.json`
+- `evaluation/fixtures/routing_cases.json`
+
+Logs brutos duplicados, como `evaluation/structural/appendix_a_tutor_runs.jsonl`
+e `evaluation/structural/tutor_runs.jsonl`, permanecem ignorados. A evidência
+final da Fase 1 é a Suíte Estrutural com LLM real registrada nos arquivos acima;
+o teste de roteamento é apenas uma regressão unitária.
 
 ## O que entregar (resumo — ver CHECKLIST.md)
 

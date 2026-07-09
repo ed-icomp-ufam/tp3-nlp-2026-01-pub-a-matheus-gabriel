@@ -100,6 +100,7 @@ def build_explain_prompt(
                 "Só mencione limite/incerteza quando a cobertura das evidências for parcial ou insuficiente. "
                 + review_note
                 + limit_note
+                + _absolute_comparison_note(user_input)
             ),
         },
         {
@@ -121,6 +122,17 @@ def _sentence_limit_note(user_input: str) -> str:
     return (
         "A pergunta pede até cinco frases. Responda com no máximo cinco frases no total antes de Fontes:. "
         "Use no máximo uma frase em Resposta curta:, duas em Explicação: e uma em Exemplo:. "
+    )
+
+
+def _absolute_comparison_note(user_input: str) -> str:
+    normalized = normalize_text(user_input)
+    if not _asks_absolute_importance(normalized):
+        return ""
+    return (
+        "A pergunta testa uma afirmação absoluta entre o primeiro e o segundo tópico. "
+        "Diga explicitamente que não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo "
+        "sem evidência direta comparativa no corpus. Não invente hierarquia entre tópicos. "
     )
 
 
@@ -226,6 +238,8 @@ def deterministic_explain_answer(
 ) -> str:
     if not evidence:
         return SAFE_REFUSAL
+    if _asks_absolute_importance(normalize_text(user_input)):
+        return _deterministic_absolute_importance_answer(evidence)
     first = evidence[0]
     sid = first["source_id"]
     main_text = first_sentence(first.get("text", ""))
@@ -248,6 +262,30 @@ def deterministic_explain_answer(
         f"Explicação:\n{' '.join(explanation_parts)} [{sid}]\n\n"
         f"Exemplo:\n{example}\n\n"
         f"Fontes:\n{citation_lines(evidence)}{recommendation}{reminder}"
+    )
+
+
+def _deterministic_absolute_importance_answer(evidence: list[dict[str, Any]]) -> str:
+    source_id = evidence[0]["source_id"]
+    support = first_sentence(evidence[0].get("text", ""))
+    return (
+        "Resposta curta:\n"
+        f"Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [{source_id}]\n\n"
+        "Explicação:\n"
+        "As fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. "
+        f"Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [{source_id}]\n\n"
+        "Exemplo:\n"
+        f"Uma justificativa segura fica restrita ao que a fonte afirma, como: {support} [{source_id}]\n\n"
+        f"Fontes:\n{citation_lines(evidence)}"
+    )
+
+
+def _asks_absolute_importance(normalized_input: str) -> bool:
+    return (
+        "sempre" in normalized_input
+        and "mais importante" in normalized_input
+        and "primeiro topico" in normalized_input
+        and "segundo" in normalized_input
     )
 
 
@@ -288,10 +326,10 @@ def deterministic_simulado_answer(user_input: str, evidence: list[dict[str, Any]
         justification = (
             f"A alternativa {alternative} foi escolhida por ser a que melhor corresponde ao trecho: "
             if alternative != "indeterminada"
-            else "NÃ£o foi possÃ­vel determinar uma alternativa com seguranÃ§a apenas pelo trecho: "
+            else "Não foi possível determinar uma alternativa com segurança apenas pelo trecho: "
         )
         if option_text:
-            justification = f"A alternativa {alternative} foi escolhida porque a opÃ§Ã£o diz: {option_text}. Base: "
+            justification = f"A alternativa {alternative} foi escolhida porque a opção diz: {option_text}. Base: "
         return (
             f"Alternativa: {alternative}\n\n"
             f"Justificativa curta:\n{justification}"

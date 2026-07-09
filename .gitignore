@@ -44,6 +44,16 @@ evaluation/**/*_report.md
 evaluation/**/report.json
 docs/reports/
 
+# === Pacote final de evidências da Fase 1 ===
+!evaluation/contract/check_contract_result.json
+!evaluation/contract/check_contract_summary.md
+!evaluation/structural/appendix_a_report.md
+!evaluation/structural/appendix_a_report.json
+!evaluation/structural/appendix_a_runs.jsonl
+!evaluation/structural/appendix_a_citation_audit.json
+!evaluation/structural/appendix_a_tool_audit.json
+!evaluation/fixtures/routing_cases.json
+
 # === Sistema ===
 .DS_Store
 Thumbs.db
