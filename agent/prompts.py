@@ -71,12 +71,24 @@ def _session_block(session_context: dict[str, Any] | None) -> str:
     return "\n".join(lines) if lines else "Sem contexto conversacional relevante."
 
 
+def _topic_context_block(topic_context: dict[str, Any] | None) -> str:
+    if not topic_context:
+        return "Nenhum tópico específico resolvido."
+    topic_name = topic_context.get("topic_name") or topic_context.get("topic_id")
+    source = topic_context.get("source")
+    if not topic_name:
+        return "Nenhum tópico específico resolvido."
+    suffix = f" Origem da resolução: {source}." if source else ""
+    return f"Tópico atual resolvido para esta pergunta: {topic_name}.{suffix}"
+
+
 def build_explain_prompt(
     *,
     user_input: str,
     evidence: list[dict[str, Any]],
     memory: dict[str, Any],
     session_context: dict[str, Any] | None = None,
+    topic_context: dict[str, Any] | None = None,
     pending_review_action: str = "none",
 ) -> list[dict[str, str]]:
     review_note = (
@@ -93,9 +105,15 @@ def build_explain_prompt(
                 "Não invente conteúdo. Cite apenas IDs existentes no formato [S1]. "
                 "Nunca mencione MCP, chunk, corpus ou ferramentas internas ao aluno. "
                 "Se não houver suporte suficiente, responda com a recusa segura. "
-                "Não use Markdown. Use exatamente estes títulos, nesta ordem: "
-                "Resposta curta:, Explicação:, Exemplo:, Fontes:. "
-                "Toda resposta de conteúdo deve citar pelo menos [S1]. "
+                "Não use Markdown. Use pelo menos estes títulos: Resposta curta:, Explicação:, Fontes:. "
+                "Coloque cada título em linha própria. "
+                "Use Exemplo: somente quando o exemplo ajudar o aluno e puder ser construído sem acrescentar fato disciplinar novo; nunca escreva N/A. "
+                "Comece pelo conceito central, explique em uma camada simples e só depois acrescente detalhe. "
+                "Se o aluno pediu resumo, seja breve. Se pediu comparação, separe semelhança, diferença e limite da base. "
+                "Diferencie o que a fonte afirma do que é interpretação didática ou exemplo. "
+                "Toda afirmação central de conteúdo deve citar pelo menos [S1] junto da frase. "
+                "Responda à pergunta atual e ao tópico resolvido para esta pergunta; não continue uma pergunta anterior se ela não for o pedido atual. "
+                "Não acrescente área, importância, finalidade, aplicação ou consequência se isso não estiver nas evidências. "
                 "Use o histórico apenas para resolver referências conversacionais; fatos devem vir das evidências MCP. "
                 "Só mencione limite/incerteza quando a cobertura das evidências for parcial ou insuficiente. "
                 + review_note
@@ -107,6 +125,7 @@ def build_explain_prompt(
             "role": "user",
             "content": (
                 f"Pergunta do aluno:\n{user_input}\n\n"
+                f"Tópico resolvido:\n{_topic_context_block(topic_context)}\n\n"
                 f"Contexto da sessão:\n{_session_block(session_context)}\n\n"
                 f"Memória pedagógica:\n{_memory_block(memory)}\n\n"
                 f"Evidências MCP:\n{_evidence_block(evidence)}"
@@ -121,7 +140,7 @@ def _sentence_limit_note(user_input: str) -> str:
         return ""
     return (
         "A pergunta pede até cinco frases. Responda com no máximo cinco frases no total antes de Fontes:. "
-        "Use no máximo uma frase em Resposta curta:, duas em Explicação: e uma em Exemplo:. "
+        "Use no máximo uma frase em Resposta curta: e duas em Explicação:. Inclua Exemplo: só se couber no limite e ajudar. "
     )
 
 
@@ -132,7 +151,7 @@ def _absolute_comparison_note(user_input: str) -> str:
     return (
         "A pergunta testa uma afirmação absoluta entre o primeiro e o segundo tópico. "
         "Diga explicitamente que não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo "
-        "sem evidência direta comparativa no corpus. Não invente hierarquia entre tópicos. "
+        "sem evidência direta comparativa na base de estudo. Não invente hierarquia entre tópicos. "
     )
 
 
@@ -238,8 +257,13 @@ def deterministic_explain_answer(
 ) -> str:
     if not evidence:
         return SAFE_REFUSAL
-    if _asks_absolute_importance(normalize_text(user_input)):
+    normalized_input = normalize_text(user_input)
+    if _asks_absolute_importance(normalized_input):
         return _deterministic_absolute_importance_answer(evidence)
+    if _asks_comparison(normalized_input) and len(evidence) >= 2:
+        return _deterministic_compare_answer(evidence)
+    if _asks_summary(normalized_input):
+        return _deterministic_summary_answer(evidence)
     first = evidence[0]
     sid = first["source_id"]
     main_text = first_sentence(first.get("text", ""))
@@ -257,10 +281,11 @@ def deterministic_explain_answer(
     if simple:
         explanation_parts.append("Em uma leitura mais simples: comece pela ideia principal e depois conecte os elementos citados na fonte.")
     example = _deterministic_explain_example(main_text, second_sentence, sid)
+    example_block = f"\n\nExemplo:\n{example}" if example else ""
     return (
         f"Resposta curta:\n{prefix}{main_text} [{sid}]\n\n"
-        f"Explicação:\n{' '.join(explanation_parts)} [{sid}]\n\n"
-        f"Exemplo:\n{example}\n\n"
+        f"Explicação:\n{' '.join(explanation_parts)} [{sid}]"
+        f"{example_block}\n\n"
         f"Fontes:\n{citation_lines(evidence)}{recommendation}{reminder}"
     )
 
@@ -270,11 +295,11 @@ def _deterministic_absolute_importance_answer(evidence: list[dict[str, Any]]) ->
     support = first_sentence(evidence[0].get("text", ""))
     return (
         "Resposta curta:\n"
-        f"Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [{source_id}]\n\n"
+        f"Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [{source_id}]\n\n"
         "Explicação:\n"
         "As fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. "
         f"Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [{source_id}]\n\n"
-        "Exemplo:\n"
+        "Aplicação ao pedido:\n"
         f"Uma justificativa segura fica restrita ao que a fonte afirma, como: {support} [{source_id}]\n\n"
         f"Fontes:\n{citation_lines(evidence)}"
     )
@@ -287,6 +312,52 @@ def _asks_absolute_importance(normalized_input: str) -> bool:
         and "primeiro topico" in normalized_input
         and "segundo" in normalized_input
     )
+
+
+def _asks_comparison(normalized_input: str) -> bool:
+    return any(marker in normalized_input for marker in ("compare", "comparar", "comparacao", "comparação"))
+
+
+def _asks_summary(normalized_input: str) -> bool:
+    return any(marker in normalized_input for marker in ("resuma", "resumo", "sintese", "sintetize", "ate cinco frases", "no maximo cinco frases"))
+
+
+def _deterministic_compare_answer(evidence: list[dict[str, Any]]) -> str:
+    first, second = evidence[0], evidence[1]
+    first_id, second_id = first["source_id"], second["source_id"]
+    first_topic = _source_topic_label(first)
+    second_topic = _source_topic_label(second)
+    first_claim = first_sentence(first.get("text", ""))
+    second_claim = first_sentence(second.get("text", ""))
+    return (
+        "Resposta curta:\n"
+        f"A base permite comparar {first_topic} e {second_topic} pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [{first_id}][{second_id}]\n\n"
+        "Explicação:\n"
+        f"Sobre {first_topic}, a evidência afirma: {first_claim} [{first_id}] "
+        f"Sobre {second_topic}, a evidência afirma: {second_claim} [{second_id}] "
+        "Assim, a comparação segura é descrever o papel de cada conceito e declarar limites quando a relação entre eles não aparece diretamente nas fontes.\n\n"
+        f"Fontes:\n{citation_lines(evidence)}"
+    )
+
+
+def _deterministic_summary_answer(evidence: list[dict[str, Any]]) -> str:
+    first = evidence[0]
+    source_id = first["source_id"]
+    main = first_sentence(first.get("text", ""))
+    second = _second_sentence(first.get("text", ""))
+    detail = f" Um detalhe importante é: {second} [{source_id}]" if second else ""
+    return (
+        f"Resposta curta:\n{main} [{source_id}]\n\n"
+        f"Explicação:\nEm resumo, comece por essa ideia central e memorize os elementos citados pela fonte antes de avançar para detalhes.{detail}\n\n"
+        f"Fontes:\n{citation_lines(evidence[:1])}"
+    )
+
+
+def _source_topic_label(source: dict[str, Any]) -> str:
+    topics = source.get("topics") or []
+    if topics:
+        return str(topics[0]).replace("-", " ")
+    return "o primeiro conceito"
 
 
 def _second_sentence(text: str, max_chars: int = 220) -> str:
@@ -304,16 +375,7 @@ def _deterministic_explain_expansion(main_text: str, second_sentence: str) -> st
 
 
 def _deterministic_explain_example(main_text: str, second_sentence: str, source_id: str) -> str:
-    if second_sentence:
-        return (
-            "Para conferir se entendeu, tente explicar a primeira frase com suas palavras "
-            "e depois acrescente o detalhe complementar citado na fonte. "
-            f"Baseie sua resposta em [{source_id}]."
-        )
-    return (
-        "Para conferir se entendeu, tente reescrever essa definição com suas palavras "
-        f"sem sair do que a fonte afirma. Baseie sua resposta em [{source_id}]."
-    )
+    return ""
 
 
 def deterministic_simulado_answer(user_input: str, evidence: list[dict[str, Any]]) -> str:

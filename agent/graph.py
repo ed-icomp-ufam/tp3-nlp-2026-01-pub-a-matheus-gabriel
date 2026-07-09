@@ -212,6 +212,7 @@ def build_graph(
                 evidence=citations,
                 memory=memory_context,
                 session_context=state.get("session_context", {}),
+                topic_context=state.get("topic_context", {}),
                 pending_review_action=state.get("pending_review_action", "none"),
             )
         return {"citations": citations, "selected_evidence": citations, "prompt": prompt}
@@ -264,6 +265,13 @@ def build_graph(
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors + ["evidência insuficiente"],
+            }
+        if state.get("skill") == "tutor-explica" and _asks_absolute_importance_question(state.get("user_input", "")):
+            return {
+                "answer": _deterministic_answer(state),
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
             }
         if state.get("skill") == "tutor-simulado" and _looks_like_objective_question(state.get("user_input", "")):
             return {
@@ -328,6 +336,8 @@ def build_graph(
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
         if _needs_absolute_importance_fallback(state, answer):
             return _deterministic_fallback(state, errors, "LLM não negou explicitamente a afirmação absoluta")
+        if _explain_answer_too_loose(state, answer):
+            return _deterministic_fallback(state, errors, "LLM acrescentou detalhes pouco sustentados pela evidência")
         if result["valid"]:
             if answer == state.get("answer", "") and errors == state.get("errors", []):
                 return {}
@@ -657,7 +667,11 @@ def _deterministic_answer(state: TutorState) -> str:
 
 def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -> dict[str, Any]:
     errors.append(f"{reason}; resposta determinística usada")
-    return {"answer": _deterministic_answer(state), "errors": errors}
+    answer = _deterministic_answer(state)
+    citations = state.get("citations", [])
+    if state.get("skill") == "tutor-explica" and citations and "Fontes:" in answer:
+        answer = _replace_sources_section(answer, citations, include_support=True)
+    return {"answer": answer, "errors": errors}
 
 
 def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str, Any]]) -> str:
@@ -671,14 +685,17 @@ def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str,
     }
     for old, new in replacements.items():
         repaired = repaired.replace(old, new)
+    explain_sources = skill == "tutor-explica"
     if skill == "tutor-revisa" and not _review_question_mode(state):
         repaired = _ensure_question_section(repaired, citations)
     if skill == "tutor-revisa" and not _review_question_mode(state) and state.get("pending_review_action") != "hint":
         repaired = _replace_or_append_material(repaired, citations)
     elif citations and "Fontes:" in repaired:
-        repaired = _replace_sources_section(repaired, citations)
+        repaired = _replace_sources_section(repaired, citations, include_support=explain_sources)
     elif citations and "Fontes:" not in repaired and not _review_question_mode(state) and state.get("pending_review_action") != "hint":
-        repaired = _append_sources(repaired, citations)
+        repaired = _append_sources(repaired, citations, include_support=explain_sources)
+    if explain_sources and citations:
+        repaired = _ensure_explain_body_citations(repaired, citations)
     return repaired
 
 
@@ -696,15 +713,58 @@ def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> st
     return replacement + (answer[end:].lstrip() if end != -1 else answer[body_start:].lstrip())
 
 
-def _append_sources(answer: str, citations: list[dict[str, Any]]) -> str:
-    return answer.rstrip() + "\n\nFontes:\n" + citation_lines(citations)
+def _append_sources(answer: str, citations: list[dict[str, Any]], *, include_support: bool = False) -> str:
+    lines = _citation_lines_with_support(citations) if include_support else citation_lines(citations)
+    return answer.rstrip() + "\n\nFontes:\n" + lines
 
 
-def _replace_sources_section(answer: str, citations: list[dict[str, Any]]) -> str:
+def _replace_sources_section(answer: str, citations: list[dict[str, Any]], *, include_support: bool = False) -> str:
     start = answer.find("Fontes:")
     if start == -1:
-        return _append_sources(answer, citations)
-    return answer[:start].rstrip() + "\n\nFontes:\n" + citation_lines(citations)
+        return _append_sources(answer, citations, include_support=include_support)
+    lines = _citation_lines_with_support(citations) if include_support else citation_lines(citations)
+    return answer[:start].rstrip() + "\n\nFontes:\n" + lines
+
+
+def _citation_lines_with_support(citations: list[dict[str, Any]]) -> str:
+    lines = []
+    for citation in citations:
+        url = citation.get("source_url", "fonte sem URL")
+        support = first_sentence(str(citation.get("text", "")), 160)
+        suffix = f" - sustenta: {support}" if support else ""
+        lines.append(f"[{citation['source_id']}] {url}{suffix}")
+    return "\n".join(lines)
+
+
+def _ensure_explain_body_citations(answer: str, citations: list[dict[str, Any]]) -> str:
+    if not citations or answer == SAFE_REFUSAL:
+        return answer
+    source_id = str(citations[0].get("source_id") or "S1")
+    section_titles = ("Resposta curta:", "Explicação:", "Exemplo:", "Aplicação ao pedido:", "Fontes:")
+    updated = answer
+    for title in ("Explicação:", "Resposta curta:"):
+        start = updated.find(title)
+        if start == -1:
+            continue
+        body_start = start + len(title)
+        next_positions = [
+            pos
+            for other in section_titles
+            if other != title and (pos := updated.find(other, body_start)) != -1
+        ]
+        end = min(next_positions) if next_positions else len(updated)
+        section = updated[body_start:end]
+        if "[S" in section or not section.strip():
+            continue
+        updated = updated[:body_start] + _append_citation_to_section(section, source_id) + updated[end:]
+    return updated
+
+
+def _append_citation_to_section(section: str, source_id: str) -> str:
+    trailing_ws_len = len(section) - len(section.rstrip())
+    trailing = section[len(section) - trailing_ws_len :] if trailing_ws_len else ""
+    core = section.rstrip()
+    return f"{core} [{source_id}]{trailing}"
 
 
 def _replace_or_append_material(answer: str, citations: list[dict[str, Any]]) -> str:
@@ -803,6 +863,68 @@ def _needs_absolute_importance_fallback(state: TutorState, answer: str) -> bool:
     )
     faces_phrase = "sempre" in normalized_answer and "mais importante" in normalized_answer
     return not (denies_absolute and faces_phrase)
+
+
+def _asks_absolute_importance_question(text: str) -> bool:
+    question = normalize_text(text)
+    return (
+        "sempre" in question
+        and "mais importante" in question
+        and "primeiro topico" in question
+        and "segundo" in question
+    )
+
+
+def _explain_answer_too_loose(state: TutorState, answer: str) -> bool:
+    if state.get("skill") != "tutor-explica" or answer == SAFE_REFUSAL:
+        return False
+    evidence_text = " ".join(str(item.get("text", "")) for item in state.get("selected_evidence", []))
+    if not evidence_text.strip():
+        return False
+    body = answer.split("Fontes:", 1)[0]
+    answer_terms = _content_terms(normalize_text(body)) - _pedagogical_terms()
+    evidence_terms = _content_terms(normalize_text(evidence_text)) | _content_terms(normalize_text(state.get("user_input", "")))
+    if not answer_terms:
+        return False
+    unsupported = answer_terms - evidence_terms
+    unsupported_ratio = len(unsupported) / max(len(answer_terms), 1)
+    return len(unsupported) >= 8 and unsupported_ratio >= 0.30
+
+
+def _pedagogical_terms() -> set[str]:
+    return {
+        "afirma",
+        "afirmar",
+        "base",
+        "central",
+        "citado",
+        "citada",
+        "conceito",
+        "conclusao",
+        "conclusão",
+        "detalhe",
+        "direta",
+        "evidencia",
+        "evidência",
+        "explicacao",
+        "explicação",
+        "fonte",
+        "fontes",
+        "frase",
+        "geral",
+        "hierarquia",
+        "ideia",
+        "importante",
+        "limite",
+        "movimento",
+        "pergunta",
+        "principal",
+        "resposta",
+        "segura",
+        "sustenta",
+        "tópico",
+        "topico",
+    }
 
 
 def _memory_signals(context: dict[str, Any]) -> list[str]:
