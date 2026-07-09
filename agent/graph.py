@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import json
 import re
 import time
 from typing import Any
@@ -65,8 +66,11 @@ def build_graph(
         pending_review = memory_context.get("pending_review")
         recent_messages = _compact_messages(memory_context.get("recent_messages", []))
         last_sources = memory.get_last_answer_sources(state["user_id"], state.get("session_id"))
+        topic_sequence = memory.get_session_topics(state["user_id"], state.get("session_id"))
         last_topic = ""
-        if last_sources:
+        if topic_sequence:
+            last_topic = str(topic_sequence[-1].get("topic_id") or "")
+        elif last_sources:
             last_topic = str(last_sources[0].get("topic") or "").split(",")[0].strip()
         elif pending_review:
             last_topic = str(pending_review.get("topic") or "")
@@ -74,6 +78,9 @@ def build_graph(
             "recent_messages": recent_messages,
             "last_sources": last_sources[:3],
             "last_topic": last_topic,
+            "topic_sequence": topic_sequence,
+            "first_topic": topic_sequence[0] if topic_sequence else None,
+            "second_topic": topic_sequence[1] if len(topic_sequence) > 1 else None,
             "pending_review": pending_review,
         }
         return {"session_context": session_context, "pending_review": pending_review}
@@ -109,6 +116,9 @@ def build_graph(
             return {"queries": []}
         if state.get("pending_review_action") == "cancel":
             return {"queries": []}
+        ordinal_plan = _ordinal_topic_plan(state)
+        if ordinal_plan:
+            return ordinal_plan
         pending = state.get("pending_review") or {}
         topic_hint = (
             pending.get("topic")
@@ -224,8 +234,12 @@ def build_graph(
                 "errors": errors,
             }
         if _asks_sources(state.get("user_input", "")):
+            last_sources = memory.get_last_answer_sources(state["user_id"], state.get("session_id"))
+            source_citations = _stored_sources_as_citations(last_sources)
             return {
-                "answer": _sources_answer(memory.get_last_answer_sources(state["user_id"], state.get("session_id"))),
+                "answer": _sources_answer(source_citations),
+                "citations": source_citations,
+                "selected_evidence": source_citations,
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -337,7 +351,11 @@ def build_graph(
             role="assistant",
             content=state.get("answer", ""),
             skill=state.get("skill"),
-            metadata={"errors": state.get("errors", [])},
+            metadata={
+                "errors": state.get("errors", []),
+                "topic_context": state.get("topic_context", {}),
+                "topic_ids": sorted(_state_topic_ids(state)),
+            },
         )
         if state.get("citations"):
             memory.save_answer_sources(answer_message_id, state.get("citations", []))
@@ -419,8 +437,91 @@ def _asks_scope(text: str) -> bool:
 
 
 def _asks_sources(text: str) -> bool:
-    clean = _clean_text(text)
-    return "fontes" in clean and any(word in clean for word in ("anterior", "última", "ultima", "usadas"))
+    clean = normalize_text(text)
+    if "fontes" not in clean:
+        return False
+    previous_markers = ("resposta anterior", "ultima resposta")
+    return any(marker in clean for marker in previous_markers)
+
+
+def _ordinal_topic_plan(state: TutorState) -> dict[str, Any]:
+    clean = normalize_text(state.get("user_input", ""))
+    records = [topic for topic in state.get("topics", {}).get("topics", []) if isinstance(topic, dict)]
+    if not records:
+        return {}
+    session_context = state.get("session_context", {})
+    topic_sequence = [topic for topic in session_context.get("topic_sequence", []) if isinstance(topic, dict)]
+    first = _topic_record_from_memory(topic_sequence[0], records) if topic_sequence else records[0]
+    second = (
+        _topic_record_from_memory(topic_sequence[1], records)
+        if len(topic_sequence) > 1
+        else (_first_topic_not_in_sequence(records, topic_sequence) if topic_sequence else (records[1] if len(records) > 1 else None))
+    )
+    mentions_first = any(marker in clean for marker in ("primeiro topico", "primeiro conceito", "topico explicado"))
+    mentions_second = any(marker in clean for marker in ("segundo topico", "segundo conceito", "diferente do anterior", "segundo"))
+    if mentions_first and mentions_second and second:
+        names = [_topic_name(first), _topic_name(second)]
+        ids = [_topic_id(first), _topic_id(second)]
+        expanded = " ".join([*names, *ids]).strip()
+        return {
+            "topic_context": {
+                "topic_id": "",
+                "topic_name": "; ".join(name for name in names if name),
+                "source": "ordinal-pair",
+                "normalized_input": clean,
+                "expanded_query": expanded,
+                "corrections": [],
+            },
+            "input_corrections": [],
+            "queries": [item for item in [names[0], ids[0], names[1], ids[1], expanded] if item],
+        }
+    if mentions_second and second:
+        return _single_ordinal_topic_plan(second, clean, source="session-ordinal" if topic_sequence else "ordinal")
+    if mentions_first:
+        return _single_ordinal_topic_plan(first, clean, source="session-ordinal" if topic_sequence else "ordinal")
+    return {}
+
+
+def _single_ordinal_topic_plan(topic: dict[str, Any], clean_input: str, *, source: str = "ordinal") -> dict[str, Any]:
+    topic_id = _topic_id(topic)
+    topic_name = _topic_name(topic)
+    expanded = " ".join(part for part in (topic_name, topic_id) if part)
+    return {
+        "topic_context": {
+            "topic_id": topic_id,
+            "topic_name": topic_name,
+            "source": source,
+            "normalized_input": clean_input,
+            "expanded_query": expanded,
+            "corrections": [],
+        },
+        "input_corrections": [],
+        "queries": [item for item in (topic_name, topic_id, expanded) if item],
+    }
+
+
+def _topic_record_from_memory(topic_info: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Any]:
+    topic_id = str(topic_info.get("topic_id") or "")
+    for record in records:
+        if _topic_id(record) == topic_id:
+            return record
+    return {"topic_id": topic_id, "name": str(topic_info.get("topic_name") or topic_id)}
+
+
+def _first_topic_not_in_sequence(records: list[dict[str, Any]], topic_sequence: list[dict[str, Any]]) -> dict[str, Any] | None:
+    seen = {str(topic.get("topic_id") or "") for topic in topic_sequence}
+    for record in records:
+        if _topic_id(record) not in seen:
+            return record
+    return None
+
+
+def _topic_id(topic: dict[str, Any]) -> str:
+    return str(topic.get("topic_id") or "")
+
+
+def _topic_name(topic: dict[str, Any]) -> str:
+    return str(topic.get("name") or topic.get("topic_id") or "")
 
 
 def _topic_names(state: TutorState) -> list[str]:
@@ -448,8 +549,62 @@ def _sources_answer(sources: list[dict[str, Any]]) -> str:
         return "Ainda não há fontes de uma resposta anterior nesta sessão."
     lines = ["Fontes da resposta anterior:"]
     for source in sources:
-        lines.append(f"[{source['source_id']}] {source.get('source_url') or 'fonte sem URL'}")
+        claim = _source_claim(source)
+        lines.append(f"[{source['source_id']}] {source.get('source_url') or 'fonte sem URL'} - sustenta: {claim}")
     return "\n".join(lines)
+
+
+def _source_claim(source: dict[str, Any]) -> str:
+    parsed = _source_metadata(source)
+    text = str(parsed.get("text") or source.get("text") or "")
+    if text:
+        return first_sentence(text, 220)
+    topic = str(source.get("topic") or ", ".join(source.get("topics", [])) or "").strip()
+    if topic:
+        return f"a explicação sobre {topic}"
+    return "a explicação citada na resposta anterior"
+
+
+def _stored_sources_as_citations(sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    citations = []
+    for source in sources:
+        metadata = _source_metadata(source)
+        citation = dict(metadata)
+        citation.update(
+            {
+                "source_id": source.get("source_id"),
+                "chunk_id": source.get("chunk_id"),
+                "source_url": source.get("source_url"),
+                "corpus_hash": source.get("corpus_hash"),
+                "evaluator_score": source.get("evaluator_score"),
+                "topic": source.get("topic"),
+                "topics": _source_topics(source, metadata),
+                "text": metadata.get("text") or source.get("text", ""),
+            }
+        )
+        citations.append(citation)
+    return citations
+
+
+def _source_metadata(source: dict[str, Any]) -> dict[str, Any]:
+    metadata = source.get("metadata_json")
+    if isinstance(metadata, str) and metadata.strip():
+        try:
+            data = json.loads(metadata)
+        except json.JSONDecodeError:
+            return {}
+        return data if isinstance(data, dict) else {}
+    elif isinstance(metadata, dict):
+        return metadata
+    return {}
+
+
+def _source_topics(source: dict[str, Any], metadata: dict[str, Any]) -> list[str]:
+    topics = metadata.get("topics") or source.get("topics")
+    if isinstance(topics, list):
+        return [str(topic) for topic in topics if str(topic)]
+    topic = str(source.get("topic") or "").strip()
+    return [part.strip() for part in topic.split(",") if part.strip()]
 
 
 def _compact_messages(messages: list[dict[str, Any]], limit: int = 6) -> list[dict[str, str]]:
@@ -786,6 +941,22 @@ def _review_topic(state: TutorState) -> str:
     return "escopo-indefinido"
 
 
+def _state_topic_ids(state: TutorState) -> set[str]:
+    topics = set()
+    topic_context = state.get("topic_context", {})
+    if topic_context.get("topic_id"):
+        topics.add(str(topic_context["topic_id"]))
+    for citation in state.get("citations", []):
+        for topic in citation.get("topics") or []:
+            topics.add(str(topic))
+        if citation.get("topic"):
+            for part in str(citation["topic"]).split(","):
+                part = part.strip()
+                if part:
+                    topics.add(part)
+    return {topic for topic in topics if topic}
+
+
 def _expected_points(state: TutorState) -> list[str]:
     citations = state.get("citations", [])
     if not citations:
@@ -849,6 +1020,10 @@ def _filter_by_topic(chunks: list[dict[str, Any]], topic_context: dict[str, Any]
     if not topic_id:
         return chunks
     matching = [chunk for chunk in chunks if topic_id in {str(topic) for topic in chunk.get("topics", [])}]
+    if topic_context.get("source") in {"ordinal", "session-ordinal"}:
+        strict = [chunk for chunk in matching if {str(topic) for topic in chunk.get("topics", [])} == {topic_id}]
+        if strict:
+            return strict
     return matching or chunks
 
 

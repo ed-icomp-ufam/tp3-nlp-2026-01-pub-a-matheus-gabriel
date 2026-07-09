@@ -18,6 +18,17 @@ def _json(data: Any) -> str:
     return json.dumps(data if data is not None else {}, ensure_ascii=False, sort_keys=True)
 
 
+def _loads_json(value: Any, default: Any) -> Any:
+    if isinstance(value, (dict, list)):
+        return value
+    if not isinstance(value, str) or not value.strip():
+        return default
+    try:
+        return json.loads(value)
+    except json.JSONDecodeError:
+        return default
+
+
 class MemoryStore:
     """Persistence layer for sessions, messages, mastery and answer sources."""
 
@@ -156,7 +167,7 @@ class MemoryStore:
                 return []
             rows = conn.execute(
                 """
-                SELECT source_id, chunk_id, source_url, corpus_hash, evaluator_score, topic
+                SELECT source_id, chunk_id, source_url, corpus_hash, evaluator_score, topic, metadata_json
                   FROM answer_sources
                  WHERE answer_message_id = ?
                  ORDER BY source_id
@@ -164,6 +175,85 @@ class MemoryStore:
                 (answer["message_id"],),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def get_session_topics(self, user_id: str, session_id: str | None = None, limit: int = 8) -> list[dict[str, Any]]:
+        """Return the unique sequence of content topics already answered in a session."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT m.message_id,
+                       m.created_at,
+                       m.metadata_json AS message_metadata_json,
+                       a.topic AS source_topic,
+                       a.metadata_json AS source_metadata_json
+                  FROM messages m
+                  JOIN sessions s ON s.session_id = m.session_id
+                  LEFT JOIN answer_sources a ON a.answer_message_id = m.message_id
+                 WHERE s.user_id = ?
+                   AND (? IS NULL OR s.session_id = ?)
+                   AND m.role = 'assistant'
+                   AND EXISTS (
+                       SELECT 1 FROM answer_sources ax
+                        WHERE ax.answer_message_id = m.message_id
+                   )
+                 ORDER BY m.created_at ASC, m.rowid ASC, a.source_id ASC
+                """,
+                (user_id, session_id, session_id),
+            ).fetchall()
+
+        sequence: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        current_message_id = ""
+        message_topics: list[dict[str, Any]] = []
+
+        def flush() -> None:
+            for topic in message_topics:
+                topic_id = str(topic.get("topic_id") or "").strip()
+                if topic_id and topic_id not in seen:
+                    seen.add(topic_id)
+                    sequence.append(topic)
+                    break
+
+        for row in rows:
+            data = dict(row)
+            message_id = str(data.get("message_id") or "")
+            if message_id != current_message_id:
+                if current_message_id:
+                    flush()
+                current_message_id = message_id
+                message_topics = []
+                metadata = _loads_json(data.get("message_metadata_json"), {})
+                topic_context = metadata.get("topic_context") if isinstance(metadata, dict) else {}
+                if isinstance(topic_context, dict) and topic_context.get("topic_id"):
+                    message_topics.append(
+                        {
+                            "topic_id": str(topic_context.get("topic_id") or ""),
+                            "topic_name": str(topic_context.get("topic_name") or topic_context.get("topic_id") or ""),
+                            "message_id": message_id,
+                            "created_at": data.get("created_at"),
+                            "source": "message_metadata",
+                        }
+                    )
+
+            source_metadata = _loads_json(data.get("source_metadata_json"), {})
+            source_topics = source_metadata.get("topics") if isinstance(source_metadata, dict) else []
+            if not source_topics and data.get("source_topic"):
+                source_topics = [part.strip() for part in str(data["source_topic"]).split(",") if part.strip()]
+            for source_topic in source_topics or []:
+                topic_id = str(source_topic).strip()
+                if topic_id:
+                    message_topics.append(
+                        {
+                            "topic_id": topic_id,
+                            "topic_name": topic_id,
+                            "message_id": message_id,
+                            "created_at": data.get("created_at"),
+                            "source": "answer_sources",
+                        }
+                    )
+        if current_message_id:
+            flush()
+        return sequence[:limit]
 
     def get_pending_review(self, session_id: str | None) -> dict[str, Any] | None:
         if not session_id:
