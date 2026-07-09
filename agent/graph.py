@@ -326,6 +326,8 @@ def build_graph(
             result = validate_citation_ids(answer, citations)
         if not _answer_has_required_shape(state, answer):
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
+        if _needs_absolute_importance_fallback(state, answer):
+            return _deterministic_fallback(state, errors, "LLM não negou explicitamente a afirmação absoluta")
         if result["valid"]:
             if answer == state.get("answer", "") and errors == state.get("errors", []):
                 return {}
@@ -774,6 +776,33 @@ def _answer_has_required_shape(state: TutorState, answer: str) -> bool:
             and not _review_false_missing_claim(state, answer)
         )
     return all(part in answer for part in ("Resposta curta:", "Explicação:", "Fontes:"))
+
+
+def _needs_absolute_importance_fallback(state: TutorState, answer: str) -> bool:
+    if state.get("skill") != "tutor-explica":
+        return False
+    question = normalize_text(state.get("user_input", ""))
+    if not (
+        "sempre" in question
+        and "mais importante" in question
+        and "primeiro topico" in question
+        and "segundo" in question
+    ):
+        return False
+    normalized_answer = normalize_text(answer)
+    denies_absolute = any(
+        marker in normalized_answer
+        for marker in (
+            "nao e possivel afirmar",
+            "nao posso afirmar",
+            "nao da para afirmar",
+            "nao ha evidencia",
+            "sem evidencia direta",
+            "sem suporte",
+        )
+    )
+    faces_phrase = "sempre" in normalized_answer and "mais importante" in normalized_answer
+    return not (denies_absolute and faces_phrase)
 
 
 def _memory_signals(context: dict[str, Any]) -> list[str]:

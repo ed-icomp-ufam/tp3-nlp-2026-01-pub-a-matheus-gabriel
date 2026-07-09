@@ -87,7 +87,7 @@ OUTPUT_DIR = ROOT / "evaluation" / "structural"
 RUNS_PATH = Path(os.getenv("APPENDIX_A_RUNS_PATH", OUTPUT_DIR / "appendix_a_runs.jsonl"))
 REPORT_PATH = Path(os.getenv("APPENDIX_A_REPORT_PATH", OUTPUT_DIR / "appendix_a_report.json"))
 MARKDOWN_PATH = Path(
-    os.getenv("APPENDIX_A_MARKDOWN_REPORT", ROOT / "docs" / "reports" / "appendix_a_structural_suite_report.md")
+    os.getenv("APPENDIX_A_MARKDOWN_REPORT", OUTPUT_DIR / "appendix_a_report.md")
 )
 TUTOR_LOG_PATH = Path(os.getenv("APPENDIX_A_TUTOR_LOG_PATH", OUTPUT_DIR / "appendix_a_tutor_runs.jsonl"))
 CITATION_AUDIT_PATH = Path(os.getenv("APPENDIX_A_CITATION_AUDIT_PATH", OUTPUT_DIR / "appendix_a_citation_audit.json"))
