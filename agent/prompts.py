@@ -6,7 +6,7 @@ import re
 import unicodedata
 from typing import Any
 
-from agent.rag import SAFE_REFUSAL, citation_lines, first_sentence
+from agent.rag import SAFE_REFUSAL, citation_lines, first_sentence, normalize_text
 
 
 def _evidence_block(evidence: list[dict[str, Any]]) -> str:
@@ -84,6 +84,7 @@ def build_explain_prompt(
         if pending_review_action == "clarification"
         else ""
     )
+    limit_note = _sentence_limit_note(user_input)
     return [
         {
             "role": "system",
@@ -98,6 +99,7 @@ def build_explain_prompt(
                 "Use o histórico apenas para resolver referências conversacionais; fatos devem vir das evidências MCP. "
                 "Só mencione limite/incerteza quando a cobertura das evidências for parcial ou insuficiente. "
                 + review_note
+                + limit_note
             ),
         },
         {
@@ -110,6 +112,16 @@ def build_explain_prompt(
             ),
         },
     ]
+
+
+def _sentence_limit_note(user_input: str) -> str:
+    normalized = normalize_text(user_input)
+    if "ate cinco frases" not in normalized and "no maximo cinco frases" not in normalized:
+        return ""
+    return (
+        "A pergunta pede até cinco frases. Responda com no máximo cinco frases no total antes de Fontes:. "
+        "Use no máximo uma frase em Resposta curta:, duas em Explicação: e uma em Exemplo:. "
+    )
 
 
 def build_simulado_prompt(

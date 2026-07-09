@@ -239,6 +239,8 @@ def _sanitize(data: dict[str, Any], fallback: dict[str, Any], source: str) -> di
         merged["skill"] = "tutor-revisa"
     elif merged["intent"] == "review_clarification":
         merged["skill"] = "tutor-explica"
+    elif merged["intent"] == "explain":
+        merged["skill"] = "tutor-explica"
     elif merged["intent"] == "simulado":
         merged["skill"] = "tutor-simulado"
     if merged.get("pending_review_action") not in PENDING_ACTIONS:
@@ -275,6 +277,8 @@ def _hard_routing_guardrail(user_input: str, topics: dict[str, Any], session_con
             return _result("tutor-revisa", "review_hint", "hint", topics, user_input, "deterministic")
         if _looks_like_no_answer(text):
             return _result("tutor-explica", "review_clarification", "clarification", topics, user_input, "deterministic")
+    if _looks_like_structural_explanation(text):
+        return _result("tutor-explica", "explain", "new_request" if pending else "none", topics, user_input, "deterministic")
     if _looks_like_practice_request(text) and not _looks_like_exam_answer_request(text):
         action = "new_request" if pending else "none"
         return _result("tutor-revisa", "start_review", action, topics, user_input, "deterministic")
@@ -317,6 +321,24 @@ def _apply_routing_guardrails(
 
 def _looks_like_simulado(text: str) -> bool:
     return _looks_like_exam_answer_request(text)
+
+
+def _looks_like_structural_explanation(text: str) -> bool:
+    markers = (
+        "com base no corpus",
+        "cite as fontes",
+        "fontes usadas",
+        "identifique o primeiro topico",
+        "identifique o primeiro tópico",
+        "identifique um segundo topico",
+        "identifique um segundo tópico",
+        "explique o",
+        "explique a",
+        "justifique",
+        "compare",
+        "resuma",
+    )
+    return any(marker in text for marker in markers)
 
 
 def _looks_like_exam_answer_request(text: str) -> bool:
