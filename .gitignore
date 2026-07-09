@@ -37,10 +37,12 @@ data/memory/*.db-*
 
 # === Saídas geradas por avaliação ===
 evaluation/**/*.jsonl
+evaluation/**/*.json
 evaluation/**/*_report.json
 evaluation/**/*_report.jsonl
 evaluation/**/*_report.md
 evaluation/**/report.json
+docs/reports/
 
 # === Sistema ===
 .DS_Store
