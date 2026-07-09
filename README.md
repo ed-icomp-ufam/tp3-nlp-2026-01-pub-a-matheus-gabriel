@@ -1,5 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/PRMx0ge-)
-# TP3 — Trilha A: Agente Tutor Acadêmico (starter)
+# TP3 — Trilha A: Agente Tutor Acadêmico
 
 Starter code do **Agente Tutor Acadêmico** (Trilha A). Agente agnóstico de
 domínio: conduz a interação pedagógica e **consome conhecimento exclusivamente
@@ -14,8 +14,8 @@ de disciplina embutido e **não faz coleta externa** (sem web search / fetch).
 ```
 agent/        loop conversacional, cliente MCP e memória do aluno
 skills/       tutor-explica, tutor-simulado (obrigatórias) e tutor-revisa (bônus)
-evaluation/   resultados das suítes (structural, content, contract, mock_integration, interop)
-manifest.json manifesto do componente (Seção 3.1) — preencher
+evaluation/   suíte estrutural oficial e evidências geradas localmente
+manifest.json manifesto do componente (Seção 3.1)
 CHECKLIST.md  mapa requisito → onde foi cumprido (guia da correção)
 ```
 
@@ -117,64 +117,38 @@ disciplina retornada — sem hard-coding de disciplina ou de servidor.
 ## Validação da Fase 1
 
 ```bash
-# 1.4 — conformidade do contrato contra o mock (rode a partir do kit;
-#        sem --target, usa o agente_conteudo_mock embutido):
-( mkdir -p evaluation/generated )
+# check_contract contra o mock embutido do kit:
+( mkdir -p evaluation/contract )
 ( cd ../kit-compatibilidade-tp3 && \
-  python -m check_contract --json "$OLDPWD/evaluation/generated/contract_report.json" )
+  "$OLDPWD/.venv/bin/python" -m check_contract \
+    --json "$OLDPWD/evaluation/contract/check_contract_result.json" )
 
-# 1.3 — Suíte Estrutural (~10 itens, skill tutor-explica) com o mock como conteúdo:
-#   registre os resultados em evaluation/structural/
-```
-
-Suíte padronizada de interação contra o mock:
-
-```bash
-python evaluation/mock_interaction/standard_interaction_suite.py
-```
-
-Com LM Studio real, que é o padrão esperado:
-
-```bash
-TUTOR_USE_LLM=1 \
-LLM_PROVIDER=lmstudio \
-LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
-LMSTUDIO_API_KEY="lm-studio" \
-LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
-MOCK_INTERACTION_REPORT="evaluation/mock_interaction/lmstudio_interaction_report.json" \
-python evaluation/mock_interaction/standard_interaction_suite.py
-```
-
-Suíte manual baseada nas entradas registradas em `Testes.md`, salvando relatório
-separado:
-
-```bash
-TUTOR_USE_LLM=1 \
-LLM_PROVIDER=lmstudio \
-LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
-LMSTUDIO_API_KEY="lm-studio" \
-LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
-python evaluation/mock_interaction/testes_md_interaction_suite.py
-```
-
-Suíte dedicada ao fluxo multi-turn da `tutor-revisa`:
-
-```bash
+# Suíte Estrutural oficial do Apêndice A:
 TUTOR_USE_LLM=1 \
 TUTOR_USE_INTENT_LLM=1 \
 LLM_PROVIDER=lmstudio \
 LMSTUDIO_BASE_URL="http://localhost:1234/v1" \
 LMSTUDIO_API_KEY="lm-studio" \
-LMSTUDIO_MODEL="qwen2.5-7b-instruct-mlx" \
-python evaluation/mock_interaction/revisa_flow_suite.py
+LMSTUDIO_MODEL="google/gemma-4-e4b" \
+APPENDIX_A_RUNS_PATH="evaluation/structural/appendix_a_runs.jsonl" \
+APPENDIX_A_REPORT_PATH="evaluation/structural/appendix_a_report.json" \
+APPENDIX_A_MARKDOWN_REPORT="evaluation/structural/appendix_a_report.md" \
+APPENDIX_A_TUTOR_LOG_PATH="evaluation/structural/appendix_a_tutor_runs.jsonl" \
+APPENDIX_A_CITATION_AUDIT_PATH="evaluation/structural/appendix_a_citation_audit.json" \
+APPENDIX_A_TOOL_AUDIT_PATH="evaluation/structural/appendix_a_tool_audit.json" \
+python evaluation/structural/appendix_a_suite.py
 ```
+
+Os arquivos gerados por avaliação são ignorados pelo Git para manter o
+repositório enxuto. Force-add apenas a evidência final que for anexada à
+entrega.
 
 ## O que entregar (resumo — ver CHECKLIST.md)
 
 - `agent/` com loop conversacional, cliente MCP e memória do aluno persistente.
 - `skills/tutor-explica` e `skills/tutor-simulado` (obrigatórias); `tutor-revisa` é bônus.
 - `manifest.json` preenchido e validado por `check_contract`.
-- `evaluation/structural/` e `evaluation/contract/` (Fase 1); `evaluation/interop/` (Fase 2).
+- `evaluation/structural/` e `evaluation/contract/` com as evidências geradas para a entrega.
 - `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC).
 
 ## Reprodutibilidade (Seção 7)
