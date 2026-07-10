@@ -19,7 +19,6 @@ from agent.prompts import (
     deterministic_explain_answer,
     deterministic_revisa_answer,
     deterministic_simulado_answer,
-    evidence_has_list_limits,
     build_explain_prompt,
     build_revisa_prompt,
     build_simulado_prompt,
@@ -257,14 +256,6 @@ def build_graph(
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
             }
-        if state.get("pending_review_action") == "hint":
-            return {
-                "answer": _deterministic_answer(state),
-                "answer_origin": "deterministic",
-                "model": model,
-                "temperature": DEFAULT_TEMPERATURE,
-                "errors": errors,
-            }
         if not state.get("selected_evidence"):
             return {
                 "answer": SAFE_REFUSAL,
@@ -272,30 +263,6 @@ def build_graph(
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors + ["evidência insuficiente"],
-            }
-        if state.get("skill") == "tutor-explica" and _asks_absolute_importance_question(state.get("user_input", "")):
-            return {
-                "answer": _deterministic_answer(state),
-                "answer_origin": "deterministic",
-                "model": model,
-                "temperature": DEFAULT_TEMPERATURE,
-                "errors": errors,
-            }
-        if state.get("skill") == "tutor-simulado":
-            return {
-                "answer": _deterministic_answer(state),
-                "answer_origin": "deterministic",
-                "model": model,
-                "temperature": DEFAULT_TEMPERATURE,
-                "errors": errors,
-            }
-        if state.get("skill") == "tutor-explica" and evidence_has_list_limits(state.get("selected_evidence", [])[:1]):
-            return {
-                "answer": _deterministic_answer(state),
-                "answer_origin": "deterministic",
-                "model": model,
-                "temperature": DEFAULT_TEMPERATURE,
-                "errors": errors,
             }
         if _use_llm():
             try:
@@ -335,14 +302,14 @@ def build_graph(
         if _review_question_mode(state) or state.get("pending_review_action") == "hint":
             result = validate_citation_ids(answer, citations)
             if result["used"]:
-                return _deterministic_fallback(state, errors, "resposta de revisão inicial/dica citou fontes")
+                return _preserve_llm_answer(state, errors, "resposta de revisão inicial/dica citou fontes", answer)
             if not _answer_has_required_shape(state, answer):
-                return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
+                return _preserve_llm_answer(state, errors, "LLM não seguiu o formato obrigatório", answer)
             if answer == state.get("answer", "") and errors == state.get("errors", []):
                 return {}
             return {"answer": answer, "errors": errors}
         if answer.strip().lower().startswith("recusa segura") and citations:
-            return _deterministic_fallback(state, errors, "LLM recusou apesar de haver evidência selecionada")
+            return _preserve_llm_answer(state, errors, "LLM recusou apesar de haver evidência selecionada", answer)
         result = validate_citation_ids(answer, citations)
         if result["invalid"]:
             answer = strip_invalid_citations(answer, citations)
@@ -353,16 +320,16 @@ def build_graph(
             errors.append("fontes anexadas à resposta do LLM")
             result = validate_citation_ids(answer, citations)
         if not _answer_has_required_shape(state, answer):
-            return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
+            return _preserve_llm_answer(state, errors, "LLM não seguiu o formato obrigatório", answer)
         if _needs_absolute_importance_fallback(state, answer):
-            return _deterministic_fallback(state, errors, "LLM não negou explicitamente a afirmação absoluta")
+            return _preserve_llm_answer(state, errors, "LLM não negou explicitamente a afirmação absoluta", answer)
         if from_llm and _explain_answer_too_loose(state, answer):
-            return _deterministic_fallback(state, errors, "LLM acrescentou detalhes pouco sustentados pela evidência")
+            return _preserve_llm_answer(state, errors, "LLM acrescentou detalhes pouco sustentados pela evidência", answer)
         if result["valid"]:
             if answer == state.get("answer", "") and errors == state.get("errors", []):
                 return {}
             return {"answer": answer, "errors": errors}
-        return _deterministic_fallback(state, errors, "LLM manteve citações inválidas após correção")
+        return _preserve_llm_answer(state, errors, "LLM manteve citações inválidas após correção", answer)
 
     async def update_memory(state: TutorState) -> dict[str, Any]:
         session_id = state.get("session_id") or memory.start_session(
@@ -685,13 +652,18 @@ def _deterministic_answer(state: TutorState) -> str:
     )
 
 
-def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -> dict[str, Any]:
-    errors.append(f"{reason}; resposta determinística usada")
-    answer = _deterministic_answer(state)
-    citations = state.get("citations", [])
-    if state.get("skill") == "tutor-explica" and citations and "Fontes:" in answer:
-        answer = _replace_sources_section(answer, citations, include_support=True)
-    return {"answer": answer, "answer_origin": "deterministic", "errors": errors}
+def _preserve_llm_answer(
+    state: TutorState,
+    errors: list[str],
+    reason: str,
+    answer: str | None = None,
+) -> dict[str, Any]:
+    errors.append(f"{reason}; resposta da LLM preservada")
+    return {
+        "answer": answer if answer is not None else state.get("answer", ""),
+        "answer_origin": state.get("answer_origin", "llm"),
+        "errors": errors,
+    }
 
 
 def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str, Any]]) -> str:
@@ -1253,3 +1225,4 @@ def _filter_by_topic(chunks: list[dict[str, Any]], topic_context: dict[str, Any]
 
 def _review_question_mode(state: TutorState) -> bool:
     return state.get("intent") == "start_review" and state.get("pending_review_action") in {"none", "new_request"}
+
