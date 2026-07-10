@@ -19,6 +19,7 @@ from agent.prompts import (
     deterministic_explain_answer,
     deterministic_revisa_answer,
     deterministic_simulado_answer,
+    evidence_has_list_limits,
     build_explain_prompt,
     build_revisa_prompt,
     build_simulado_prompt,
@@ -223,6 +224,7 @@ def build_graph(
         if _is_greeting(state.get("user_input", "")):
             return {
                 "answer": _greeting_answer(state),
+                "answer_origin": "system",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -230,6 +232,7 @@ def build_graph(
         if _asks_scope(state.get("user_input", "")):
             return {
                 "answer": _scope_answer(state),
+                "answer_origin": "system",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -239,6 +242,7 @@ def build_graph(
             source_citations = _stored_sources_as_citations(last_sources)
             return {
                 "answer": _sources_answer(source_citations),
+                "answer_origin": "system",
                 "citations": source_citations,
                 "selected_evidence": source_citations,
                 "model": model,
@@ -248,6 +252,7 @@ def build_graph(
         if state.get("pending_review_action") == "cancel":
             return {
                 "answer": "Revisão pendente cancelada. Posso continuar com outro tópico quando quiser.",
+                "answer_origin": "system",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -255,6 +260,7 @@ def build_graph(
         if state.get("pending_review_action") == "hint":
             return {
                 "answer": _deterministic_answer(state),
+                "answer_origin": "deterministic",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -262,6 +268,7 @@ def build_graph(
         if not state.get("selected_evidence"):
             return {
                 "answer": SAFE_REFUSAL,
+                "answer_origin": "safe_refusal",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors + ["evidência insuficiente"],
@@ -269,6 +276,7 @@ def build_graph(
         if state.get("skill") == "tutor-explica" and _asks_absolute_importance_question(state.get("user_input", "")):
             return {
                 "answer": _deterministic_answer(state),
+                "answer_origin": "deterministic",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -276,6 +284,15 @@ def build_graph(
         if state.get("skill") == "tutor-simulado":
             return {
                 "answer": _deterministic_answer(state),
+                "answer_origin": "deterministic",
+                "model": model,
+                "temperature": DEFAULT_TEMPERATURE,
+                "errors": errors,
+            }
+        if state.get("skill") == "tutor-explica" and evidence_has_list_limits(state.get("selected_evidence", [])[:1]):
+            return {
+                "answer": _deterministic_answer(state),
+                "answer_origin": "deterministic",
                 "model": model,
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
@@ -286,6 +303,7 @@ def build_graph(
                 result = await llm.ainvoke(state.get("prompt", []))
                 return {
                     "answer": result.content if hasattr(result, "content") else str(result),
+                    "answer_origin": "llm",
                     "model": model,
                     "temperature": DEFAULT_TEMPERATURE,
                     "errors": errors,
@@ -293,7 +311,7 @@ def build_graph(
             except Exception as exc:
                 errors.append(f"LLM indisponível; resposta determinística usada: {exc}")
         answer = _deterministic_answer(state)
-        return {"answer": answer, "model": model, "temperature": DEFAULT_TEMPERATURE, "errors": errors}
+        return {"answer": answer, "answer_origin": "deterministic", "model": model, "temperature": DEFAULT_TEMPERATURE, "errors": errors}
 
     async def validate_citations(state: TutorState) -> dict[str, Any]:
         answer = state.get("answer", "")
@@ -308,10 +326,12 @@ def build_graph(
         if answer == SAFE_REFUSAL:
             return {}
         errors = list(state.get("errors", []))
+        from_llm = state.get("answer_origin") == "llm"
         repaired = _repair_llm_answer(answer, state, citations)
         if repaired != answer:
             answer = repaired
-            errors.append("LLM normalizado para o formato obrigatório")
+            if from_llm:
+                errors.append("LLM normalizado para o formato obrigatório")
         if _review_question_mode(state) or state.get("pending_review_action") == "hint":
             result = validate_citation_ids(answer, citations)
             if result["used"]:
@@ -336,7 +356,7 @@ def build_graph(
             return _deterministic_fallback(state, errors, "LLM não seguiu o formato obrigatório")
         if _needs_absolute_importance_fallback(state, answer):
             return _deterministic_fallback(state, errors, "LLM não negou explicitamente a afirmação absoluta")
-        if _explain_answer_too_loose(state, answer):
+        if from_llm and _explain_answer_too_loose(state, answer):
             return _deterministic_fallback(state, errors, "LLM acrescentou detalhes pouco sustentados pela evidência")
         if result["valid"]:
             if answer == state.get("answer", "") and errors == state.get("errors", []):
@@ -671,7 +691,7 @@ def _deterministic_fallback(state: TutorState, errors: list[str], reason: str) -
     citations = state.get("citations", [])
     if state.get("skill") == "tutor-explica" and citations and "Fontes:" in answer:
         answer = _replace_sources_section(answer, citations, include_support=True)
-    return {"answer": answer, "errors": errors}
+    return {"answer": answer, "answer_origin": "deterministic", "errors": errors}
 
 
 def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str, Any]]) -> str:
@@ -686,6 +706,8 @@ def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str,
     for old, new in replacements.items():
         repaired = repaired.replace(old, new)
     explain_sources = skill == "tutor-explica"
+    if explain_sources:
+        repaired = _normalize_explain_section_titles(repaired)
     if skill == "tutor-revisa" and not _review_question_mode(state):
         repaired = _ensure_question_section(repaired, citations)
     if skill == "tutor-revisa" and not _review_question_mode(state) and state.get("pending_review_action") != "hint":
@@ -697,6 +719,21 @@ def _repair_llm_answer(answer: str, state: TutorState, citations: list[dict[str,
     if explain_sources and citations:
         repaired = _ensure_explain_body_citations(repaired, citations)
     return repaired
+
+
+def _normalize_explain_section_titles(answer: str) -> str:
+    patterns = (
+        (r"(?im)^[ \t]*(?:#{1,6}\s*)?(?:[-*]\s*)?resposta\s+curta\s*[:：-]\s*", "Resposta curta:\n"),
+        (r"(?im)^[ \t]*(?:#{1,6}\s*)?(?:[-*]\s*)?explica[cç][aã]o\s*[:：-]\s*", "Explicação:\n"),
+        (
+            r"(?im)^[ \t]*(?:#{1,6}\s*)?(?:[-*]\s*)?fontes?(?:\s+(?:consultadas|usadas|citadas))?\s*[:：-]\s*",
+            "Fontes:\n",
+        ),
+    )
+    normalized = answer
+    for pattern, replacement in patterns:
+        normalized = re.sub(pattern, replacement, normalized)
+    return normalized
 
 
 def _ensure_question_section(answer: str, citations: list[dict[str, Any]]) -> str:
@@ -895,19 +932,37 @@ def _pedagogical_terms() -> set[str]:
     return {
         "afirma",
         "afirmar",
+        "apenas",
         "base",
         "central",
         "citado",
         "citada",
+        "citadas",
+        "citados",
+        "cita",
         "conceito",
         "conclusao",
         "conclusão",
+        "cada",
+        "curta",
+        "define",
+        "definicao",
+        "definição",
         "detalhe",
+        "detalha",
+        "detalhada",
+        "detalhado",
+        "detalhes",
         "direta",
+        "essa",
+        "esse",
         "evidencia",
         "evidência",
+        "explicar",
         "explicacao",
         "explicação",
+        "falta",
+        "faltam",
         "fonte",
         "fontes",
         "frase",
@@ -915,13 +970,29 @@ def _pedagogical_terms() -> set[str]:
         "hierarquia",
         "ideia",
         "importante",
+        "informa",
+        "informar",
+        "item",
+        "itens",
         "limite",
+        "lista",
+        "listar",
+        "mecanismo",
         "movimento",
+        "necessaria",
+        "necessária",
+        "necessario",
+        "necessário",
+        "nomear",
         "pergunta",
         "principal",
+        "recuperada",
         "resposta",
         "segura",
+        "separadamente",
         "sustenta",
+        "tipo",
+        "tipos",
         "tópico",
         "topico",
     }

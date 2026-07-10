@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from difflib import SequenceMatcher
 from typing import Any
 
 from agent.rag import SAFE_REFUSAL, citation_lines, first_sentence, normalize_text
@@ -23,6 +24,31 @@ def _evidence_block(evidence: list[dict[str, Any]]) -> str:
             f"text: {item.get('text')}"
         )
     return "\n\n".join(blocks)
+
+
+def _evidence_limits_block(evidence: list[dict[str, Any]]) -> str:
+    limits = []
+    for item in evidence:
+        text = str(item.get("text") or "")
+        list_sentence = _first_list_sentence(text)
+        listed_items = _extract_listed_items(list_sentence)
+        if listed_items:
+            limits.append(
+                f"[{item['source_id']}] lista {_join_list_items(listed_items)}, "
+                "mas não fornece definição, diferença, causa, mecanismo, exemplo ou consequência separados para esses itens."
+            )
+    return "\n".join(limits) if limits else "Nenhum limite estrutural adicional detectado."
+
+
+def evidence_has_list_limits(evidence: list[dict[str, Any]]) -> bool:
+    return any(len(_extract_listed_items(_first_list_sentence(str(item.get("text") or "")))) >= 2 for item in evidence)
+
+
+def _first_list_sentence(text: str) -> str:
+    for sentence in _sentences(str(text)):
+        if len(_extract_listed_items(sentence)) >= 2:
+            return sentence
+    return ""
 
 
 def _memory_block(memory: dict[str, Any]) -> str:
@@ -114,6 +140,8 @@ def build_explain_prompt(
                 "Toda afirmação central de conteúdo deve citar pelo menos [S1] junto da frase. "
                 "Responda à pergunta atual e ao tópico resolvido para esta pergunta; não continue uma pergunta anterior se ela não for o pedido atual. "
                 "Não acrescente área, importância, finalidade, aplicação ou consequência se isso não estiver nas evidências. "
+                "Obedeça ao bloco Limites da evidência: se ele disser que itens foram apenas listados, é proibido definir, diferenciar, explicar causa, mecanismo, exemplo ou consequência desses itens. "
+                "Nesses casos, você pode nomear os itens e deve dizer que a base não os define separadamente. "
                 "Use o histórico apenas para resolver referências conversacionais; fatos devem vir das evidências MCP. "
                 "Só mencione limite/incerteza quando a cobertura das evidências for parcial ou insuficiente. "
                 + review_note
@@ -128,7 +156,8 @@ def build_explain_prompt(
                 f"Tópico resolvido:\n{_topic_context_block(topic_context)}\n\n"
                 f"Contexto da sessão:\n{_session_block(session_context)}\n\n"
                 f"Memória pedagógica:\n{_memory_block(memory)}\n\n"
-                f"Evidências MCP:\n{_evidence_block(evidence)}"
+                f"Evidências MCP:\n{_evidence_block(evidence)}\n\n"
+                f"Limites da evidência:\n{_evidence_limits_block(evidence)}"
             ),
         },
     ]
@@ -266,6 +295,9 @@ def deterministic_explain_answer(
         return _deterministic_absolute_importance_answer(evidence)
     if _asks_comparison(normalized_input) and len(evidence) >= 2:
         return _deterministic_compare_answer(evidence)
+    list_detail = _deterministic_list_detail_answer(normalized_input, evidence)
+    if list_detail:
+        return list_detail
     if _asks_summary(normalized_input):
         return _deterministic_summary_answer(evidence)
     first = evidence[0]
@@ -292,6 +324,115 @@ def deterministic_explain_answer(
         f"{example_block}\n\n"
         f"Fontes:\n{citation_lines(evidence)}{recommendation}{reminder}"
     )
+
+
+def _deterministic_list_detail_answer(normalized_input: str, evidence: list[dict[str, Any]]) -> str:
+    first = evidence[0]
+    source_id = first["source_id"]
+    main_text = first_sentence(first.get("text", ""))
+    list_sentence = _second_sentence(first.get("text", ""))
+    listed_items = _extract_listed_items(list_sentence)
+    if not main_text or len(listed_items) < 2:
+        return ""
+    matched_item = _matched_list_item(normalized_input, listed_items, main_text)
+    asks_all_items = _asks_all_list_items(normalized_input)
+    if not asks_all_items and not matched_item:
+        return ""
+    items_text = _join_list_items(listed_items)
+    if matched_item:
+        return (
+            "Resposta curta:\n"
+            f"A base recuperada cita {matched_item} como item da lista, mas não traz uma definição separada para esse item. [{source_id}]\n\n"
+            "Explicação:\n"
+            f"O que a fonte sustenta é: {main_text} Ela também lista {items_text}. "
+            f"Para explicar esse item em detalhe, seria necessária evidência mais detalhada. [{source_id}]\n\n"
+            f"Fontes:\n{citation_lines(evidence)}"
+        )
+    return (
+        "Resposta curta:\n"
+        f"A evidência lista {items_text}, mas não define cada item separadamente. [{source_id}]\n\n"
+        "Explicação:\n"
+        f"A definição sustentada pela fonte é: {main_text} "
+        "Como a fonte apenas apresenta a lista, a resposta segura é nomear os itens citados e indicar que faltam detalhes para explicar cada um. "
+        f"[{source_id}]\n\n"
+        f"Fontes:\n{citation_lines(evidence)}"
+    )
+
+
+def _extract_listed_items(sentence: str) -> list[str]:
+    normalized = normalize_text(sentence)
+    if not any(marker in normalized for marker in (" sao ", " incluem ", " consistem em ", " envolvendo ", " tipos ")):
+        return []
+    text = sentence.strip().rstrip(".")
+    match = re.search(r"\b(?:são|sao|incluem|consistem em|envolvendo)\b(.+)$", text, flags=re.IGNORECASE)
+    if match:
+        text = match.group(1)
+    text = re.sub(r"^(?:os|as|o|a)\s+[^:]{0,80}?:\s*", "", text, flags=re.IGNORECASE)
+    parts = re.split(r",|\s+e\s+", text)
+    items = [part.strip(" .;:-") for part in parts if part.strip(" .;:-")]
+    return items[:6]
+
+
+def _asks_all_list_items(normalized_input: str) -> bool:
+    markers = (
+        "cada tipo",
+        "cada item",
+        "cada um",
+        "tipos de",
+        "todos os tipos",
+        "todas as etapas",
+        "explique os tipos",
+        "explique cada",
+    )
+    return any(marker in normalized_input for marker in markers)
+
+
+def _matched_list_item(normalized_input: str, listed_items: list[str], main_text: str) -> str:
+    input_terms = _simple_content_terms(normalized_input)
+    main_terms = _simple_content_terms(normalize_text(main_text))
+    for item in listed_items:
+        item_terms = _simple_content_terms(normalize_text(item)) - main_terms
+        if not item_terms:
+            item_terms = _simple_content_terms(normalize_text(item))
+        for input_term in input_terms:
+            for item_term in item_terms:
+                if input_term == item_term or SequenceMatcher(None, input_term, item_term).ratio() >= 0.84:
+                    return item
+    return ""
+
+
+def _simple_content_terms(text: str) -> set[str]:
+    stop = {
+        "a",
+        "as",
+        "com",
+        "como",
+        "da",
+        "de",
+        "do",
+        "dos",
+        "e",
+        "em",
+        "na",
+        "no",
+        "o",
+        "os",
+        "para",
+        "por",
+        "que",
+        "um",
+        "uma",
+    }
+    return {word for word in re.findall(r"[a-z0-9]{4,}", normalize_text(text)) if word not in stop}
+
+
+def _join_list_items(items: list[str]) -> str:
+    clean = [item.strip() for item in items if item.strip()]
+    if not clean:
+        return ""
+    if len(clean) == 1:
+        return clean[0]
+    return ", ".join(clean[:-1]) + " e " + clean[-1]
 
 
 def _deterministic_absolute_importance_answer(evidence: list[dict[str, Any]]) -> str:

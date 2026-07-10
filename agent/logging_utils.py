@@ -49,6 +49,7 @@ def execution_record(state: dict[str, Any]) -> dict[str, Any]:
         "chunks_used": [chunk.get("chunk_id") for chunk in state.get("selected_evidence", [])],
         "citations": state.get("citations", []),
         "answer": state.get("answer"),
+        "answer_origin": state.get("answer_origin"),
         "latency_ms": state.get("latency_ms"),
         "model": state.get("model", {}),
         "temperature": state.get("temperature", 0),

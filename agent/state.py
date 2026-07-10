@@ -28,6 +28,7 @@ class TutorState(TypedDict, total=False):
     selected_evidence: list[dict[str, Any]]
     prompt: list[dict[str, str]]
     answer: str
+    answer_origin: str
     citations: list[dict[str, Any]]
     corpus_hash: str | None
     errors: list[str]
@@ -64,6 +65,7 @@ def make_initial_state(user_id: str, user_input: str, session_id: str | None = N
         "selected_evidence": [],
         "prompt": [],
         "answer": "",
+        "answer_origin": "",
         "citations": [],
         "corpus_hash": None,
         "errors": [],
