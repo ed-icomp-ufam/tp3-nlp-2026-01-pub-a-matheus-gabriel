@@ -1,6 +1,6 @@
 # Suíte Estrutural - Apêndice A
 
-Gerado em: `2026-07-09T23:29:57.391091+00:00`
+Gerado em: `2026-07-10T02:48:21.903383+00:00`
 
 ## Resumo
 
@@ -251,10 +251,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -329,16 +326,16 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": null,
@@ -522,16 +519,16 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": null,
@@ -640,10 +637,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -770,30 +764,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -927,10 +921,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -1060,30 +1051,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -1216,10 +1207,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -1308,30 +1296,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -1418,10 +1406,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -1530,30 +1515,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -1663,10 +1648,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -1755,30 +1737,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -1865,10 +1847,7 @@ Dados de execução:
     "warnings": [],
     "passed": true
   },
-  "errors": [
-    "LLM normalizado para o formato obrigatório",
-    "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-  ]
+  "errors": []
 }
 ```
 
@@ -1923,30 +1902,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {
@@ -2063,30 +2042,30 @@ Dados de execução:
     {
       "topic_id": "ciclo-hidrologico",
       "topic_name": "Ciclo Hidrológico",
-      "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-      "created_at": "2026-07-09 23:29:14",
+      "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+      "created_at": "2026-07-10 02:48:06",
       "source": "message_metadata"
     },
     {
       "topic_id": "precipitacao",
       "topic_name": "Precipitação",
-      "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-      "created_at": "2026-07-09 23:29:21",
+      "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+      "created_at": "2026-07-10 02:48:07",
       "source": "message_metadata"
     }
   ],
   "session_first_topic": {
     "topic_id": "ciclo-hidrologico",
     "topic_name": "Ciclo Hidrológico",
-    "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-    "created_at": "2026-07-09 23:29:14",
+    "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+    "created_at": "2026-07-10 02:48:06",
     "source": "message_metadata"
   },
   "session_second_topic": {
     "topic_id": "precipitacao",
     "topic_name": "Precipitação",
-    "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-    "created_at": "2026-07-09 23:29:21",
+    "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+    "created_at": "2026-07-10 02:48:07",
     "source": "message_metadata"
   },
   "citation_validation": {

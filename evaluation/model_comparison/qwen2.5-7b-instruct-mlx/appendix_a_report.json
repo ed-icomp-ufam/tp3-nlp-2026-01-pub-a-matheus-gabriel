@@ -1,13 +1,13 @@
 {
   "suite": "Apêndice A - Suíte Estrutural tutor-explica",
-  "generated_at": "2026-07-09T23:29:57.391091+00:00",
+  "generated_at": "2026-07-10T02:48:21.903383+00:00",
   "items_executed": 10,
   "all_items_executed": true,
   "same_session": true,
   "session_ids": [
-    "d09aa91b-15c8-4b43-9425-d187ee730c97"
+    "0f709cce-293c-4f88-8c0b-b5217d3e300f"
   ],
-  "initial_session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+  "initial_session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
   "auto_passed_count": 10,
   "auto_failed_count": 0,
   "manual_review_count": 9,
@@ -33,7 +33,7 @@
   "report_path": "evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_report.json",
   "citation_audit_path": "evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_citation_audit.json",
   "citation_audit": {
-    "generated_at": "2026-07-09T23:29:57.391015+00:00",
+    "generated_at": "2026-07-10T02:48:21.903305+00:00",
     "scope": "Itens 1, 2, 3, 4, 6 e 8 exigem citação; itens 9 e 10 não devem inventar fonte.",
     "summary": {
       "items_total": 10,
@@ -555,7 +555,7 @@
   },
   "tool_audit_path": "evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_tool_audit.json",
   "tool_audit": {
-    "generated_at": "2026-07-09T23:29:57.391089+00:00",
+    "generated_at": "2026-07-10T02:48:21.903377+00:00",
     "scope": "Auditoria de uso exclusivo das tools MCP permitidas durante a Suíte Estrutural.",
     "summary": {
       "items_total": 10,
@@ -907,7 +907,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1018,10 +1018,7 @@
       "source_claim_map": {
         "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1040,7 +1037,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1064,16 +1061,16 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": null,
@@ -1131,7 +1128,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1218,16 +1215,16 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": null,
@@ -1282,10 +1279,7 @@
         "S1": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
         "S2": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1304,7 +1298,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1425,30 +1419,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1519,10 +1513,7 @@
         "S2": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1]",
         "S3": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1541,7 +1532,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1662,30 +1653,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1756,10 +1747,7 @@
         "S2": "https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
         "S3": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1778,7 +1766,7 @@
       "skill": "tutor-explica",
       "intent": "review_clarification",
       "intent_source": "llm",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1855,30 +1843,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1916,10 +1904,7 @@
       "source_claim_map": {
         "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1938,7 +1923,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "llm",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2037,30 +2022,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -2116,10 +2101,7 @@
         "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
         "S2": "https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -2138,7 +2120,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2215,30 +2197,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -2276,10 +2258,7 @@
       "source_claim_map": {
         "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
       },
-      "errors": [
-        "LLM normalizado para o formato obrigatório",
-        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
-      ],
+      "errors": [],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -2298,7 +2277,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2352,30 +2331,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [],
@@ -2408,7 +2387,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "d09aa91b-15c8-4b43-9425-d187ee730c97",
+      "session_id": "0f709cce-293c-4f88-8c0b-b5217d3e300f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2462,30 +2441,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-          "created_at": "2026-07-09 23:29:14",
+          "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+          "created_at": "2026-07-10 02:48:06",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-          "created_at": "2026-07-09 23:29:21",
+          "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+          "created_at": "2026-07-10 02:48:07",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "d830911f-7d03-4386-be78-febdb28c3442",
-        "created_at": "2026-07-09 23:29:14",
+        "message_id": "e6fd2dcb-3cb2-46eb-810f-97795ec511ea",
+        "created_at": "2026-07-10 02:48:06",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "9be252e2-314c-4524-b50d-62aa92926151",
-        "created_at": "2026-07-09 23:29:21",
+        "message_id": "98b095d9-c921-440f-add6-b19732b94548",
+        "created_at": "2026-07-10 02:48:07",
         "source": "message_metadata"
       },
       "topic_ids": [],

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-09T23:32:38.318693+00:00",
+  "generated_at": "2026-07-10T02:49:24.049521+00:00",
   "scope": "Itens 1, 2, 3, 4, 6 e 8 exigem citação; itens 9 e 10 não devem inventar fonte.",
   "summary": {
     "items_total": 10,
@@ -484,7 +484,7 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra .",
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
