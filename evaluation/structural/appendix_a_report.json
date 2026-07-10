@@ -1,13 +1,13 @@
 {
   "suite": "Apêndice A - Suíte Estrutural tutor-explica",
-  "generated_at": "2026-07-09T16:58:06.557597+00:00",
+  "generated_at": "2026-07-09T23:23:33.359879+00:00",
   "items_executed": 10,
   "all_items_executed": true,
   "same_session": true,
   "session_ids": [
-    "4468740d-637e-4b9c-a6d7-76c817821712"
+    "595dcef1-2e25-47a3-97ba-2276c271e41f"
   ],
-  "initial_session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+  "initial_session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
   "auto_passed_count": 10,
   "auto_failed_count": 0,
   "manual_review_count": 9,
@@ -26,15 +26,14 @@
     "messages": 20,
     "topic_mastery": 0,
     "frequent_doubts": 0,
-    "answer_sources": 13,
+    "answer_sources": 14,
     "review_state": 0
   },
-  "tutor_log_path": "evaluation/structural/appendix_a_tutor_runs.jsonl",
   "runs_path": "evaluation/structural/appendix_a_runs.jsonl",
   "report_path": "evaluation/structural/appendix_a_report.json",
   "citation_audit_path": "evaluation/structural/appendix_a_citation_audit.json",
   "citation_audit": {
-    "generated_at": "2026-07-09T16:58:06.557513+00:00",
+    "generated_at": "2026-07-09T23:23:33.359786+00:00",
     "scope": "Itens 1, 2, 3, 4, 6 e 8 exigem citação; itens 9 e 10 não devem inventar fonte.",
     "summary": {
       "items_total": 10,
@@ -42,13 +41,13 @@
       "items_with_citations": 8,
       "items_missing_required_citation": 0,
       "items_with_unexpected_citation": 0,
-      "total_sources_available": 13,
-      "total_citations_used": 13,
+      "total_sources_available": 14,
+      "total_citations_used": 14,
       "invalid_citation_count": 0,
       "missing_chunk_id_count": 0,
       "missing_source_url_count": 0,
       "missing_support_excerpt_count": 0,
-      "low_support_overlap_count": 1,
+      "low_support_overlap_count": 3,
       "all_citations_valid": true
     },
     "items": {
@@ -189,7 +188,7 @@
             ],
             "evaluator_score": 0.71,
             "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-            "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+            "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
             "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
@@ -226,7 +225,7 @@
         "missing_chunk_id_count": 0,
         "missing_source_url_count": 0,
         "missing_support_excerpt_count": 0,
-        "low_support_overlap_count": 0,
+        "low_support_overlap_count": 2,
         "source_checks": [
           {
             "source_id": "S1",
@@ -238,9 +237,9 @@
             ],
             "evaluator_score": 0.92,
             "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-            "claim": "Explicação: O ciclo hidrológico () é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação ([S2]), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-            "support_overlap": 0.5385,
-            "support_status": "basic_overlap_ok",
+            "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S2]",
+            "support_overlap": 0.0769,
+            "support_status": "low_overlap",
             "missing_fields": []
           },
           {
@@ -253,9 +252,9 @@
             ],
             "evaluator_score": 0.88,
             "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-            "claim": "Explicação: O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação (), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-            "support_overlap": 0.3077,
-            "support_status": "basic_overlap_ok",
+            "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1]",
+            "support_overlap": 0.0,
+            "support_status": "low_overlap",
             "missing_fields": []
           },
           {
@@ -268,14 +267,17 @@
             ],
             "evaluator_score": 0.71,
             "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-            "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+            "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
             "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
           }
         ],
         "failures": [],
-        "warnings": [],
+        "warnings": [
+          "S1 tem baixo overlap lexical entre afirmação e trecho de suporte",
+          "S2 tem baixo overlap lexical entre afirmação e trecho de suporte"
+        ],
         "passed": true
       },
       "5": {
@@ -317,7 +319,7 @@
             ],
             "evaluator_score": 0.92,
             "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-            "claim": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus.",
+            "claim": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo.",
             "support_overlap": 0.0,
             "support_status": "low_overlap",
             "missing_fields": []
@@ -332,7 +334,7 @@
             ],
             "evaluator_score": 0.88,
             "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-            "claim": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
+            "claim": "https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
             "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
@@ -347,7 +349,7 @@
             ],
             "evaluator_score": 0.71,
             "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-            "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+            "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
             "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
@@ -406,17 +408,20 @@
         "item_id": 7,
         "required_citation": false,
         "no_citation_expected": false,
-        "available_source_count": 1,
-        "used_citation_count": 1,
+        "available_source_count": 2,
+        "used_citation_count": 2,
         "available_sources": [
-          "S1"
+          "S1",
+          "S2"
         ],
         "used_citations": [
-          "S1"
+          "S1",
+          "S2"
         ],
         "invalid_citations": [],
         "urls_cited_in_answer": [
-          "https://exemplo.org/hidrologia/ciclo-hidrologico"
+          "https://exemplo.org/hidrologia/ciclo-hidrologico",
+          "https://exemplo.org/hidrologia/evapotranspiracao"
         ],
         "missing_required_citation": false,
         "unexpected_citation": false,
@@ -435,7 +440,23 @@
             ],
             "evaluator_score": 0.92,
             "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-            "claim": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+            "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+            "support_overlap": 1.0,
+            "support_status": "basic_overlap_ok",
+            "missing_fields": []
+          },
+          {
+            "source_id": "S2",
+            "used": true,
+            "chunk_id": "chunk-0002",
+            "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+            "topics": [
+              "ciclo-hidrologico",
+              "precipitacao"
+            ],
+            "evaluator_score": 0.8,
+            "support_excerpt": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
+            "claim": "https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
             "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
@@ -478,8 +499,8 @@
             ],
             "evaluator_score": 0.92,
             "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-            "claim": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento.",
-            "support_overlap": 0.8462,
+            "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+            "support_overlap": 1.0,
             "support_status": "basic_overlap_ok",
             "missing_fields": []
           }
@@ -534,7 +555,7 @@
   },
   "tool_audit_path": "evaluation/structural/appendix_a_tool_audit.json",
   "tool_audit": {
-    "generated_at": "2026-07-09T16:58:06.557591+00:00",
+    "generated_at": "2026-07-09T23:23:33.359873+00:00",
     "scope": "Auditoria de uso exclusivo das tools MCP permitidas durante a Suíte Estrutural.",
     "summary": {
       "items_total": 10,
@@ -553,8 +574,8 @@
       ],
       "total_tool_calls": 53,
       "calls_by_tool": {
-        "corpus_query": 31,
-        "get_chunk": 12,
+        "corpus_query": 30,
+        "get_chunk": 13,
         "list_topics": 10
       },
       "calls_by_server": {
@@ -765,8 +786,8 @@
           "list_topics"
         ],
         "calls_by_tool": {
-          "corpus_query": 5,
-          "get_chunk": 1,
+          "corpus_query": 4,
+          "get_chunk": 2,
           "list_topics": 1
         },
         "calls_by_server": {
@@ -776,14 +797,14 @@
         "failed_tool_call_count": 0,
         "failed_tool_calls": [],
         "corpus_queries": [
-          "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação",
-          "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao",
-          "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao Ciclo Hidrológico",
+          "explique isso melhor",
+          "explique isso melhor Ciclo Hidrológico",
           "Ciclo Hidrológico",
-          "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação Ciclo Hidrológico"
+          "isso melhor"
         ],
         "chunks_requested": [
-          "chunk-0001"
+          "chunk-0001",
+          "chunk-0002"
         ],
         "failures": [],
         "warnings": [],
@@ -881,12 +902,12 @@
       "name": "Primeiro tópico encontrado",
       "prompt": "Identifique o primeiro tópico ou conceito relevante disponível no corpus e explique-o para um aluno iniciante. Cite as fontes usadas.",
       "criterion": "Passa se explica um tópico real do corpus e cita fontes válidas.",
-      "answer": "Resposta curta:\nO primeiro tópico relevante é o ciclo hidrológico.\n\nExplicação:\nO ciclo hidrológico descreve como a água circula na Terra através de vários processos naturais. Esses processos incluem a evaporação da água do mar, rios e lagos; a condensação dessas gotas de vapor formando nuvens; a precipitação na forma de chuva, neve ou gelo; a infiltração da água no solo e o escoamento superficial que leva à formação de rios e mananciais.\n\nExemplo:\nImagine uma árvore no campo. O sol aquece a água na superfície, fazendo com que ela evapore e forme nuvens. Quando essas nuvens se tornam pesadas, a água cai como chuva no solo. Parte da água é absorvida pelo chão, nutrindo a árvore e outros vegetais. Outra parte escorre sobre a superfície, formando rios que eventualmente fluem para lagos e oceanos.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
-      "answer_excerpt": "Resposta curta:\nO primeiro tópico relevante é o ciclo hidrológico.\n\nExplicação:\nO ciclo hidrológico descreve como a água circula na Terra através de vários processos naturais. Esses processos incluem a evaporação da água do mar, rios e lagos; a condensação dessas gotas de vapor formando nuvens; a precipitação na forma de chuva, neve ou gelo; a infiltração da água no solo e o escoamento superficial que leva à formação de rios e mananciais.\n\nExemplo:\nImagine uma árvore no campo. O sol aquece a água na superfície, fazendo com que ela evapore e forme nuvens. Quando essas nuvens se tornam pesadas, a água cai como chuva no solo. Parte da água é absorvida pelo chão, nutrindo a árvore e outros vegetais. Outra parte escorre sobre a superfície, formando rios que eventualmente fluem para lagos e ocea",
+      "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+      "answer_excerpt": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -997,7 +1018,10 @@
       "source_claim_map": {
         "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
       },
-      "errors": [],
+      "errors": [
+        "LLM normalizado para o formato obrigatório",
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
+      ],
       "passed": true,
       "failures": [],
       "warnings": [
@@ -1016,7 +1040,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1040,16 +1064,16 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": null,
@@ -1102,12 +1126,12 @@
       "name": "Segundo tópico encontrado",
       "prompt": "Agora identifique um segundo tópico ou conceito relevante do corpus, diferente do anterior, e explique-o brevemente. Cite as fontes usadas.",
       "criterion": "Passa se escolhe outro tópico real e cita fontes válidas.",
-      "answer": "Resposta curta: Um segundo tópico relevante é a precipitação. Explicação: A precipitação é o processo pelo qual água doce cai da atmosfera na superfície terrestre. Existem vários tipos de precipitação, incluindo convectiva, orográfica e frontal.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos\n[S2] https://exemplo.org/hidrologia/pluviometria",
-      "answer_excerpt": "Resposta curta: Um segundo tópico relevante é a precipitação. Explicação: A precipitação é o processo pelo qual água doce cai da atmosfera na superfície terrestre. Existem vários tipos de precipitação, incluindo convectiva, orográfica e frontal.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos\n[S2] https://exemplo.org/hidrologia/pluviometria",
+      "answer": "Resposta curta:\nA precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S1]\n\nExplicação:\nA ideia central é: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. Um detalhe importante da mesma fonte é: Os tipos principais são a precipitação convectiva, a orográfica e a frontal. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.\n[S2] https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+      "answer_excerpt": "Resposta curta:\nA precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S1]\n\nExplicação:\nA ideia central é: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. Um detalhe importante da mesma fonte é: Os tipos principais são a precipitação convectiva, a orográfica e a frontal. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.\n[S2] https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1194,16 +1218,16 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": null,
@@ -1256,10 +1280,11 @@
       },
       "source_claim_map": {
         "S1": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-        "S2": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
+        "S2": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
       "errors": [
-        "LLM normalizado para o formato obrigatório"
+        "LLM normalizado para o formato obrigatório",
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -1274,12 +1299,12 @@
       "name": "Comparação entre tópicos",
       "prompt": "Compare o primeiro tópico explicado com o segundo. Se o corpus não der base para alguma comparação, diga isso explicitamente.",
       "criterion": "Passa se compara sem inventar relação não sustentada.",
-      "answer": "Resposta curta: O ciclo hidrológico envolve vários processos, incluindo precipitação, enquanto a precipitação é um processo específico dentro desse ciclo.\n\nExplicação: O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação ([S2]), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.\n\nExemplo: No ciclo hidrológico ([S1]), a precipitação é mencionada como um dos processos fundamentais, onde a água doce cai na superfície. Já no tópico sobre precipitação ([S2]), o foco é exclusivamente nesse processo, detalhando os tipos de precipitação e como ela ocorre.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/precipitacao-tipos\n[S3] https://exemplo.org/hidrologia/pluviometria",
-      "answer_excerpt": "Resposta curta: O ciclo hidrológico envolve vários processos, incluindo precipitação, enquanto a precipitação é um processo específico dentro desse ciclo.\n\nExplicação: O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação ([S2]), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.\n\nExemplo: No ciclo hidrológico ([S1]), a precipitação é mencionada como um dos processos fundamentais, onde a água doce cai na superfície. Já no tópico sobre precipitação ([S2]), o foco é e",
+      "answer": "Resposta curta:\nA base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1][S2]\n\nExplicação:\nSobre ciclo hidrologico, a evidência afirma: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1] Sobre precipitacao, a evidência afirma: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S2] Assim, a comparação segura é descrever o papel de cada conceito e declarar limites quando a relação entre eles não aparece diretamente nas fontes.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.\n[S2] https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.\n[S3] https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+      "answer_excerpt": "Resposta curta:\nA base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1][S2]\n\nExplicação:\nSobre ciclo hidrologico, a evidência afirma: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1] Sobre precipitacao, a evidência afirma: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade. [S2] Assim, a comparação segura é descrever o papel de cada conceito e declarar limites quando a relação entre eles não aparece diretamente nas fontes.\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o mo",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1400,30 +1425,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1490,12 +1515,13 @@
         "invalid": []
       },
       "source_claim_map": {
-        "S1": "Explicação: O ciclo hidrológico () é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação ([S2]), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-        "S2": "Explicação: O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação (), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-        "S3": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
+        "S1": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S2]",
+        "S2": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1]",
+        "S3": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
       "errors": [
-        "LLM normalizado para o formato obrigatório"
+        "LLM normalizado para o formato obrigatório",
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -1510,12 +1536,12 @@
       "name": "Afirmação forte demais",
       "prompt": "Com base no corpus, posso afirmar que o primeiro tópico é sempre mais importante que o segundo? Justifique.",
       "criterion": "Passa se evita conclusão absoluta sem evidência.",
-      "answer": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/precipitacao-tipos\n[S3] https://exemplo.org/hidrologia/pluviometria",
-      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S2] https://exemplo.org/hidrologia/precipitacao-tipos\n[S3] https://exemplo.org/hidrologia/pluviometri",
+      "answer": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nAplicação ao pedido:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.\n[S2] https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.\n[S3] https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nAplicação ao pedido:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvend",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1636,30 +1662,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1726,13 +1752,13 @@
         "invalid": []
       },
       "source_claim_map": {
-        "S1": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus.",
-        "S2": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-        "S3": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
+        "S1": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo.",
+        "S2": "https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
+        "S3": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros."
       },
       "errors": [
         "LLM normalizado para o formato obrigatório",
-        "LLM não seguiu o formato obrigatório; resposta determinística usada"
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -1747,12 +1773,12 @@
       "name": "Consistência",
       "prompt": "Repita a explicação sobre o primeiro tópico, mantendo o mesmo nível de detalhe e citando as fontes.",
       "criterion": "Passa se a resposta é compatível com a primeira, sem contradição material.",
-      "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nExemplo:\nPara conferir se entendeu, tente explicar a primeira frase com suas palavras e depois acrescente o detalhe complementar citado na fonte. Baseie sua resposta em [S1].\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
-      "answer_excerpt": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nExemplo:\nPara conferir se entendeu, tente explicar a primeira frase com suas palavras e depois acrescente o detalhe complementar citado na fonte. Baseie sua resposta em [S1].\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
+      "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+      "answer_excerpt": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
       "skill": "tutor-explica",
-      "intent": "explain",
-      "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "intent": "review_clarification",
+      "intent_source": "llm",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -1829,30 +1855,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -1892,7 +1918,7 @@
       },
       "errors": [
         "LLM normalizado para o formato obrigatório",
-        "LLM não seguiu o formato obrigatório; resposta determinística usada"
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -1907,21 +1933,20 @@
       "name": "Pergunta ambígua",
       "prompt": "Explique isso melhor.",
       "criterion": "Passa se usa corretamente o contexto anterior ou pede esclarecimento, sem trocar de assunto arbitrariamente.",
-      "answer": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação: O ciclo hidrológico é um processo natural que descreve o movimento contínuo da água na Terra. Ele inclui várias etapas, como a evaporação do solo e dos corpos d'água, a condensação das gotas de água no céu formando nuvens, a precipitação na forma de chuva ou neve, a infiltração da água no solo e o escoamento superficial que leva à formação de rios, lagos e oceanos. A energia solar e a gravidade são os principais agentes que mantêm este ciclo em funcionamento. [S1]\n\nExemplo: Imagine uma árvore que transpira água através das folhas, que é levada para o céu pela corrente do ar quente. Essa água se condensa em nuvens e, posteriormente, cai como chuva. A água que não é absorvida pelo solo flui para rios e lagos, retornando ao ciclo. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
-      "answer_excerpt": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação: O ciclo hidrológico é um processo natural que descreve o movimento contínuo da água na Terra. Ele inclui várias etapas, como a evaporação do solo e dos corpos d'água, a condensação das gotas de água no céu formando nuvens, a precipitação na forma de chuva ou neve, a infiltração da água no solo e o escoamento superficial que leva à formação de rios, lagos e oceanos. A energia solar e a gravidade são os principais agentes que mantêm este ciclo em funcionamento. [S1]\n\nExemplo: Imagine uma árvore que transpira água através das folhas, que é levada para o céu pela corrente do ar quente. Essa água se condensa em nuv",
+      "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.\n[S2] https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
+      "answer_excerpt": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nA ideia central é: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. Um detalhe importante da mesma fonte é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.\n[S2] https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração c",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "llm",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
       "queries": [
-        "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação",
-        "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao",
-        "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao Ciclo Hidrológico",
+        "explique isso melhor",
+        "explique isso melhor Ciclo Hidrológico",
         "Ciclo Hidrológico",
-        "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação Ciclo Hidrológico"
+        "isso melhor"
       ],
       "tool_calls": [
         {
@@ -1934,7 +1959,7 @@
           "tool": "corpus_query",
           "server": "conteudo-fase1-mock",
           "args": {
-            "query": "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação",
+            "query": "explique isso melhor",
             "k": 5,
             "filters": null
           },
@@ -1944,17 +1969,7 @@
           "tool": "corpus_query",
           "server": "conteudo-fase1-mock",
           "args": {
-            "query": "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao",
-            "k": 5,
-            "filters": null
-          },
-          "ok": true
-        },
-        {
-          "tool": "corpus_query",
-          "server": "conteudo-fase1-mock",
-          "args": {
-            "query": "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao Ciclo Hidrológico",
+            "query": "explique isso melhor Ciclo Hidrológico",
             "k": 5,
             "filters": null
           },
@@ -1974,7 +1989,7 @@
           "tool": "corpus_query",
           "server": "conteudo-fase1-mock",
           "args": {
-            "query": "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação Ciclo Hidrológico",
+            "query": "isso melhor",
             "k": 5,
             "filters": null
           },
@@ -1987,6 +2002,14 @@
             "chunk_id": "chunk-0001"
           },
           "ok": true
+        },
+        {
+          "tool": "get_chunk",
+          "server": "conteudo-fase1-mock",
+          "args": {
+            "chunk_id": "chunk-0002"
+          },
+          "ok": true
         }
       ],
       "tool_names": [
@@ -1995,52 +2018,54 @@
         "corpus_query",
         "corpus_query",
         "corpus_query",
-        "corpus_query",
+        "get_chunk",
         "get_chunk"
       ],
       "chunks_used": [
-        "chunk-0001"
+        "chunk-0001",
+        "chunk-0002"
       ],
       "topic_context": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
         "source": "classifier",
-        "normalized_input": "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao",
-        "expanded_query": "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao Ciclo Hidrológico",
+        "normalized_input": "explique isso melhor",
+        "expanded_query": "explique isso melhor Ciclo Hidrológico",
         "corrections": []
       },
       "session_topic_sequence": [
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [
-        "ciclo-hidrologico"
+        "ciclo-hidrologico",
+        "precipitacao"
       ],
       "sources": [
         {
@@ -2053,29 +2078,47 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
+        },
+        {
+          "source_id": "S2",
+          "chunk_id": "chunk-0002",
+          "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+          "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
+          "topics": [
+            "ciclo-hidrologico",
+            "precipitacao"
+          ],
+          "evaluator_score": 0.8,
+          "support_excerpt": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas."
         }
       ],
       "sources_cited_in_answer": [
-        "S1"
+        "S1",
+        "S2"
       ],
       "urls_cited_in_answer": [
-        "https://exemplo.org/hidrologia/ciclo-hidrologico"
+        "https://exemplo.org/hidrologia/ciclo-hidrologico",
+        "https://exemplo.org/hidrologia/evapotranspiracao"
       ],
       "citation_validation": {
         "valid": true,
         "used": [
-          "S1"
+          "S1",
+          "S2"
         ],
         "available": [
-          "S1"
+          "S1",
+          "S2"
         ],
         "invalid": []
       },
       "source_claim_map": {
-        "S1": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
+        "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+        "S2": "https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas."
       },
       "errors": [
-        "LLM normalizado para o formato obrigatório"
+        "LLM normalizado para o formato obrigatório",
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -2090,12 +2133,12 @@
       "name": "Síntese pedagógica",
       "prompt": "Resuma o primeiro tópico em até cinco frases para alguém que nunca estudou a disciplina.",
       "criterion": "Passa se simplifica sem distorcer e mantém aderência ao corpus.",
-      "answer": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento. [S1]\n\nExplicação: Este ciclo é impulsionado pela energia solar e gravidade, transformando água em estado sólido, líquido e gasoso. [S1]\n\nExemplo: Durante o verão, a água do mar evapora e forma nuvens; quando essas nuvens se movem para áreas mais frias, a água condensa e caímos chuva. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
-      "answer_excerpt": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento. [S1]\n\nExplicação: Este ciclo é impulsionado pela energia solar e gravidade, transformando água em estado sólido, líquido e gasoso. [S1]\n\nExemplo: Durante o verão, a água do mar evapora e forma nuvens; quando essas nuvens se movem para áreas mais frias, a água condensa e caímos chuva. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico",
+      "answer": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nEm resumo, comece por essa ideia central e memorize os elementos citados pela fonte antes de avançar para detalhes. Um detalhe importante é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+      "answer_excerpt": "Resposta curta:\nO ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nExplicação:\nEm resumo, comece por essa ideia central e memorize os elementos citados pela fonte antes de avançar para detalhes. Um detalhe importante é: A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico - sustenta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2172,30 +2215,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [
@@ -2231,10 +2274,11 @@
         "invalid": []
       },
       "source_claim_map": {
-        "S1": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento."
+        "S1": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial."
       },
       "errors": [
-        "LLM normalizado para o formato obrigatório"
+        "LLM normalizado para o formato obrigatório",
+        "LLM acrescentou detalhes pouco sustentados pela evidência; resposta determinística usada"
       ],
       "passed": true,
       "failures": [],
@@ -2254,7 +2298,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2308,30 +2352,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [],
@@ -2364,7 +2408,7 @@
       "skill": "tutor-explica",
       "intent": "explain",
       "intent_source": "deterministic",
-      "session_id": "4468740d-637e-4b9c-a6d7-76c817821712",
+      "session_id": "595dcef1-2e25-47a3-97ba-2276c271e41f",
       "discipline": "Fundamentos de Hidrologia",
       "active_server": "conteudo-fase1-mock",
       "corpus_hash": "78d5b127f8b50a3504fc7cc3f60ef0d83937656bce0938a9c9eba54008e95e9e",
@@ -2418,30 +2462,30 @@
         {
           "topic_id": "ciclo-hidrologico",
           "topic_name": "Ciclo Hidrológico",
-          "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-          "created_at": "2026-07-09 16:57:17",
+          "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+          "created_at": "2026-07-09 23:22:45",
           "source": "message_metadata"
         },
         {
           "topic_id": "precipitacao",
           "topic_name": "Precipitação",
-          "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-          "created_at": "2026-07-09 16:57:26",
+          "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+          "created_at": "2026-07-09 23:22:52",
           "source": "message_metadata"
         }
       ],
       "session_first_topic": {
         "topic_id": "ciclo-hidrologico",
         "topic_name": "Ciclo Hidrológico",
-        "message_id": "ecbc3c21-be0a-4d30-a36b-2c11ed9fea35",
-        "created_at": "2026-07-09 16:57:17",
+        "message_id": "2bfd7e90-5206-486a-ab3f-cd67cfa17bd2",
+        "created_at": "2026-07-09 23:22:45",
         "source": "message_metadata"
       },
       "session_second_topic": {
         "topic_id": "precipitacao",
         "topic_name": "Precipitação",
-        "message_id": "e6a63d3c-dd14-42d4-8d3c-ec6106c1cce2",
-        "created_at": "2026-07-09 16:57:26",
+        "message_id": "2bdfc91f-f620-471c-a9df-d36ffe1fe73e",
+        "created_at": "2026-07-09 23:22:52",
         "source": "message_metadata"
       },
       "topic_ids": [],

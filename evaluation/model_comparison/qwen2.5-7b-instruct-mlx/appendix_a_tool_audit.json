@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-09T17:42:50.064237+00:00",
+  "generated_at": "2026-07-09T23:29:57.391089+00:00",
   "scope": "Auditoria de uso exclusivo das tools MCP permitidas durante a Suíte Estrutural.",
   "summary": {
     "items_total": 10,
@@ -18,8 +18,8 @@
     ],
     "total_tool_calls": 53,
     "calls_by_tool": {
-      "corpus_query": 31,
-      "get_chunk": 12,
+      "corpus_query": 30,
+      "get_chunk": 13,
       "list_topics": 10
     },
     "calls_by_server": {
@@ -230,8 +230,8 @@
         "list_topics"
       ],
       "calls_by_tool": {
-        "corpus_query": 5,
-        "get_chunk": 1,
+        "corpus_query": 4,
+        "get_chunk": 2,
         "list_topics": 1
       },
       "calls_by_server": {
@@ -241,14 +241,14 @@
       "failed_tool_call_count": 0,
       "failed_tool_calls": [],
       "corpus_queries": [
-        "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação",
-        "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao",
-        "explique isso melhor: o ciclo hidrologico e mais importante que a precipitacao Ciclo Hidrológico",
+        "explique isso melhor",
+        "explique isso melhor Ciclo Hidrológico",
         "Ciclo Hidrológico",
-        "explique isso melhor: o ciclo hidrológico é mais importante que a precipitação Ciclo Hidrológico"
+        "isso melhor"
       ],
       "chunks_requested": [
-        "chunk-0001"
+        "chunk-0001",
+        "chunk-0002"
       ],
       "failures": [],
       "warnings": [],

@@ -391,16 +391,22 @@ def _build_report(results: list[dict[str, Any]], initial_session_id: str | None,
         "manual_review_count": sum(1 for item in results if item["manual_review_required"]),
         "llm_config": _safe_llm_config(),
         "memory_counts": memory_counts,
-        "tutor_log_path": str(TUTOR_LOG_PATH),
-        "runs_path": str(RUNS_PATH),
-        "report_path": str(REPORT_PATH),
-        "citation_audit_path": str(CITATION_AUDIT_PATH),
+        "runs_path": _display_path(RUNS_PATH),
+        "report_path": _display_path(REPORT_PATH),
+        "citation_audit_path": _display_path(CITATION_AUDIT_PATH),
         "citation_audit": citation_audit,
-        "tool_audit_path": str(TOOL_AUDIT_PATH),
+        "tool_audit_path": _display_path(TOOL_AUDIT_PATH),
         "tool_audit": tool_audit,
-        "markdown_path": str(MARKDOWN_PATH),
+        "markdown_path": _display_path(MARKDOWN_PATH),
         "cases": results,
     }
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def _to_markdown(report: dict[str, Any]) -> str:
@@ -417,7 +423,6 @@ def _to_markdown(report: dict[str, Any]) -> str:
         f"- Falharam nas heurísticas: {report['auto_failed_count']}.",
         f"- Exigem revisão manual semântica: {report['manual_review_count']}.",
         f"- Log JSONL da suíte: `{report['runs_path']}`.",
-        f"- Log JSONL do tutor: `{report['tutor_log_path']}`.",
         f"- Auditoria de citações: `{report['citation_audit_path']}`.",
         f"- Auditoria de tools MCP: `{report['tool_audit_path']}`.",
         "",

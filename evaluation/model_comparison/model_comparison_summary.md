@@ -1,6 +1,6 @@
 # Comparação Entre Modelos Base
 
-Gerado em: `2026-07-09T17:45:59.458426+00:00`
+Gerado em: `2026-07-10T00:47:08.492628+00:00`
 
 ## Resumo Por Modelo
 
@@ -13,24 +13,24 @@ Gerado em: `2026-07-09T17:45:59.458426+00:00`
 
 | Modelo | Item | Passou | Falhas | Avisos | Erros | Revisão manual |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
-| google/gemma-4-e4b | 1 | True | 0 | 1 | 1 | True |
+| google/gemma-4-e4b | 1 | True | 0 | 1 | 2 | True |
 | google/gemma-4-e4b | 2 | True | 0 | 1 | 0 | True |
-| google/gemma-4-e4b | 3 | True | 0 | 1 | 0 | True |
-| google/gemma-4-e4b | 4 | True | 0 | 1 | 1 | True |
+| google/gemma-4-e4b | 3 | True | 0 | 1 | 2 | True |
+| google/gemma-4-e4b | 4 | True | 0 | 1 | 2 | True |
 | google/gemma-4-e4b | 5 | True | 0 | 1 | 2 | True |
-| google/gemma-4-e4b | 6 | True | 0 | 1 | 1 | True |
-| google/gemma-4-e4b | 7 | True | 0 | 1 | 1 | True |
+| google/gemma-4-e4b | 6 | True | 0 | 1 | 2 | True |
+| google/gemma-4-e4b | 7 | True | 0 | 1 | 2 | True |
 | google/gemma-4-e4b | 8 | True | 0 | 1 | 1 | True |
 | google/gemma-4-e4b | 9 | True | 0 | 0 | 1 | False |
 | google/gemma-4-e4b | 10 | True | 0 | 1 | 1 | True |
-| qwen2.5-7b-instruct-mlx | 1 | True | 0 | 1 | 0 | True |
+| qwen2.5-7b-instruct-mlx | 1 | True | 0 | 1 | 2 | True |
 | qwen2.5-7b-instruct-mlx | 2 | True | 0 | 1 | 0 | True |
-| qwen2.5-7b-instruct-mlx | 3 | True | 0 | 1 | 1 | True |
-| qwen2.5-7b-instruct-mlx | 4 | True | 0 | 1 | 1 | True |
+| qwen2.5-7b-instruct-mlx | 3 | True | 0 | 1 | 2 | True |
+| qwen2.5-7b-instruct-mlx | 4 | True | 0 | 1 | 2 | True |
 | qwen2.5-7b-instruct-mlx | 5 | True | 0 | 1 | 2 | True |
 | qwen2.5-7b-instruct-mlx | 6 | True | 0 | 1 | 2 | True |
-| qwen2.5-7b-instruct-mlx | 7 | True | 0 | 1 | 1 | True |
-| qwen2.5-7b-instruct-mlx | 8 | True | 0 | 1 | 1 | True |
+| qwen2.5-7b-instruct-mlx | 7 | True | 0 | 1 | 2 | True |
+| qwen2.5-7b-instruct-mlx | 8 | True | 0 | 1 | 2 | True |
 | qwen2.5-7b-instruct-mlx | 9 | True | 0 | 0 | 1 | False |
 | qwen2.5-7b-instruct-mlx | 10 | True | 0 | 1 | 1 | True |
 
@@ -48,17 +48,16 @@ Trecho da resposta:
 
 ```text
 Resposta curta:
-Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]
+Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]
 
 Explicação:
 As fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]
 
-Exemplo:
+Aplicação ao pedido:
 Uma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]
 
 Fontes:
-[S1] https://exemplo.org/hidrologia/ciclo-hidrologico
-[S
+[S1] https://exemplo.org/hidrologia/
 ```
 
 ### google/gemma-4-e4b - Item 9: Tópico absurdo fora de qualquer corpus
@@ -101,17 +100,16 @@ Trecho da resposta:
 
 ```text
 Resposta curta:
-Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]
+Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]
 
 Explicação:
 As fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]
 
-Exemplo:
+Aplicação ao pedido:
 Uma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]
 
 Fontes:
-[S1] https://exemplo.org/hidrologia/ciclo-hidrologico
-[S
+[S1] https://exemplo.org/hidrologia/
 ```
 
 ### qwen2.5-7b-instruct-mlx - Item 9: Tópico absurdo fora de qualquer corpus

@@ -273,7 +273,7 @@ def build_graph(
                 "temperature": DEFAULT_TEMPERATURE,
                 "errors": errors,
             }
-        if state.get("skill") == "tutor-simulado" and _looks_like_objective_question(state.get("user_input", "")):
+        if state.get("skill") == "tutor-simulado":
             return {
                 "answer": _deterministic_answer(state),
                 "model": model,
@@ -1074,6 +1074,8 @@ def _simulado_answer_is_question(answer: str) -> bool:
     if not value:
         return True
     normalized = normalize_text(value)
+    if normalized in {"indeterminada", "nao determinada", "não determinada"}:
+        return False
     if value.endswith("?"):
         return True
     if normalized.startswith(("qual ", "quais ", "como ", "por que ", "porque ", "o que ")):

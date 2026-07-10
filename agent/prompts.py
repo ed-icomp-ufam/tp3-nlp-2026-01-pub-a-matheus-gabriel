@@ -168,9 +168,13 @@ def build_simulado_prompt(
             "content": (
                 "Responda em modo prova. Não dê dica antes da resposta. "
                 "Use somente evidências MCP e cite apenas fontes disponíveis. "
+                "Não mencione MCP, chunk, corpus ou ferramentas internas ao aluno. "
+                "Escolha uma alternativa somente se ela for claramente sustentada pela evidência. "
+                "Se nenhuma alternativa for sustentada, ou se houver empate/ambiguidade, use Alternativa: indeterminada. "
+                "A justificativa deve ser curta, sem aula, sem dicas e sem explicar todas as alternativas erradas. "
                 "Não use Markdown. Para objetiva, use exatamente: Alternativa:, "
                 "Justificativa curta:, Fontes:. Para discursiva, use exatamente: "
-                "Resposta:, Fontes:. Toda resposta deve citar pelo menos [S1]."
+                "Resposta:, Fontes:. Toda resposta deve citar pelo menos [S1] no corpo da justificativa ou resposta."
             ),
         },
         {
@@ -398,10 +402,19 @@ def deterministic_simulado_answer(user_input: str, evidence: list[dict[str, Any]
             f"{first_sentence(evidence[0].get('text', ''))} [{source_id}]\n\n"
             f"Fontes:\n{citation_lines(evidence[:1])}"
         )
+    answer = _simulado_discursive_answer_text(evidence[0])
     return (
-        f"Resposta:\n{first_sentence(evidence[0].get('text', ''))} [{source_id}]\n\n"
+        f"Resposta:\n{answer} [{source_id}]\n\n"
         f"Fontes:\n{citation_lines(evidence[:1])}"
     )
+
+
+def _simulado_discursive_answer_text(evidence: dict[str, Any]) -> str:
+    first = first_sentence(evidence.get("text", ""))
+    second = _second_sentence(evidence.get("text", ""), max_chars=180)
+    if second:
+        return f"{first} {second}"
+    return first
 
 
 def _select_objective_alternative(user_input: str, evidence: list[dict[str, Any]]) -> tuple[str, str]:
@@ -409,18 +422,19 @@ def _select_objective_alternative(user_input: str, evidence: list[dict[str, Any]
     if not options:
         return "indeterminada", ""
     evidence_terms = _simulado_terms(" ".join(str(item.get("text", "")) for item in evidence[:3]))
-    best_label = ""
-    best_text = ""
-    best_score = float("-inf")
+    scored: list[tuple[int, int, str, str]] = []
     for label, text in options:
         terms = _simulado_terms(text)
         overlap = len(terms & evidence_terms)
-        score = overlap - _objective_penalty(text)
-        if score > best_score:
-            best_label = label
-            best_text = text
-            best_score = score
-    return best_label or "indeterminada", best_text
+        penalty = _objective_penalty(text)
+        score = overlap - penalty
+        scored.append((score, overlap, label, text))
+    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    best_score, best_overlap, best_label, best_text = scored[0]
+    tied = len(scored) > 1 and scored[1][0] == best_score
+    if best_score <= 0 or best_overlap == 0 or tied:
+        return "indeterminada", ""
+    return best_label, best_text
 
 
 def _parse_objective_options(text: str) -> list[tuple[str, str]]:
@@ -469,7 +483,18 @@ def _simulado_terms(text: str) -> set[str]:
 
 def _objective_penalty(text: str) -> int:
     normalized = _normalize_for_match(text)
-    markers = ("apenas", "irrelevante", "nao ", " nunca", " impede completamente", " completamente")
+    markers = (
+        "apenas",
+        "irrelevante",
+        "nao ",
+        " nunca",
+        "sem relacao",
+        "nao tem relacao",
+        "nenhuma relacao",
+        "fora do tema",
+        "impede completamente",
+        " completamente",
+    )
     return sum(2 for marker in markers if marker in normalized)
 
 

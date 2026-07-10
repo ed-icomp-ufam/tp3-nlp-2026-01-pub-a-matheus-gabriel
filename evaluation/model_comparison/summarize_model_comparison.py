@@ -35,9 +35,16 @@ def load_reports(input_dir: Path) -> list[dict[str, Any]]:
     for path in sorted(input_dir.glob("*/appendix_a_report.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         data["_comparison_slug"] = path.parent.name
-        data["_comparison_path"] = str(path)
+        data["_comparison_path"] = _display_path(path)
         reports.append(data)
     return reports
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def build_summary(reports: list[dict[str, Any]]) -> dict[str, Any]:

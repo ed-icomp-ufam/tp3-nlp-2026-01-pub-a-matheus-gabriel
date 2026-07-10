@@ -1,13 +1,28 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/PRMx0ge-)
 # TP3 — Trilha A: Agente Tutor Acadêmico
 
-Starter code do **Agente Tutor Acadêmico** (Trilha A). Agente agnóstico de
-domínio: conduz a interação pedagógica e **consome conhecimento exclusivamente
-via servidores MCP de conteúdo** (contrato da Seção 3.1). Não traz conhecimento
-de disciplina embutido e **não faz coleta externa** (sem web search / fetch).
+Implementação do **Agente Tutor Acadêmico** da Trilha A do TP3 de NLP. O agente
+é agnóstico de domínio: conduz a interação pedagógica e **consome conhecimento
+exclusivamente via servidores MCP de conteúdo** (contrato da Seção 3.1). Não
+traz conhecimento de disciplina embutido e **não faz coleta externa** (sem web
+search / fetch).
 
-> ⚠️ Trabalhe **dentro deste repositório gerado** pelo GitHub Classroom. Não crie
-> um repositório do zero, não aninhe em subpasta e não renomeie as pastas.
+Este repositório documenta o componente entregue, as skills disponíveis e os
+artefatos necessários para reproduzir a validação local.
+
+## Atribuição, licença e divulgação
+
+- Disciplina: NLP / Processamento de Linguagem Natural, UFAM, edição 2026/01.
+- Trabalho: TP3 — marketplace de agentes acadêmicos interoperáveis via MCP.
+- Trilha: A — Agente Tutor Acadêmico.
+- Autores: Matheus Henrique e Gabriel Rafael.
+- Professores: professores responsáveis pela disciplina na edição 2026/01.
+- Licença: MIT, conforme [LICENSE](LICENSE).
+
+Opt-in de divulgação: os autores autorizam a inclusão deste repositório no post
+coletivo da disciplina no Medium. O repositório deve ser tornado público somente
+após a divulgação das notas. Este projeto não republica enunciados completos do
+ENADE; referências a provas oficiais devem ser feitas por citação e link para a
+fonte oficial.
 
 ## Estrutura
 
@@ -188,13 +203,18 @@ sem sobrescrever a evidência final de `evaluation/structural/`:
 O runner grava cada modelo em uma subpasta própria e o summarizer gera
 `model_comparison_summary.md` e `model_comparison_summary.json`.
 
-## O que entregar (resumo — ver CHECKLIST.md)
+## O que entregar nesta fase (resumo — ver CHECKLIST.md)
 
 - `agent/` com loop conversacional, cliente MCP e memória do aluno persistente.
 - `skills/tutor-explica` e `skills/tutor-simulado` (obrigatórias); `tutor-revisa` é bônus.
 - `manifest.json` preenchido e validado por `check_contract`.
-- `evaluation/structural/` e `evaluation/contract/` com as evidências geradas para a entrega.
-- `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC).
+- `evaluation/structural/` e `evaluation/contract/` com as evidências curadas da Fase 1.
+- `evaluation/model_comparison/` com as evidências do bônus de comparação entre modelos.
+
+O `RELATORIO.pdf` será produzido na Fase 2, após os experimentos de
+interoperabilidade e a análise consolidada dos resultados. Logs brutos
+duplicados permanecem fora do repositório; ficam versionados apenas relatórios,
+auditorias, JSONL de execução curados e scripts necessários para reprodução.
 
 ## Reprodutibilidade (Seção 7)
 

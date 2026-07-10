@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-09T17:42:50.064167+00:00",
+  "generated_at": "2026-07-09T23:29:57.391015+00:00",
   "scope": "Itens 1, 2, 3, 4, 6 e 8 exigem citação; itens 9 e 10 não devem inventar fonte.",
   "summary": {
     "items_total": 10,
@@ -7,13 +7,13 @@
     "items_with_citations": 8,
     "items_missing_required_citation": 0,
     "items_with_unexpected_citation": 0,
-    "total_sources_available": 13,
-    "total_citations_used": 13,
+    "total_sources_available": 14,
+    "total_citations_used": 14,
     "invalid_citation_count": 0,
     "missing_chunk_id_count": 0,
     "missing_source_url_count": 0,
     "missing_support_excerpt_count": 0,
-    "low_support_overlap_count": 1,
+    "low_support_overlap_count": 3,
     "all_citations_valid": true
   },
   "items": {
@@ -154,7 +154,7 @@
           ],
           "evaluator_score": 0.71,
           "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-          "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+          "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
@@ -191,7 +191,7 @@
       "missing_chunk_id_count": 0,
       "missing_source_url_count": 0,
       "missing_support_excerpt_count": 0,
-      "low_support_overlap_count": 0,
+      "low_support_overlap_count": 2,
       "source_checks": [
         {
           "source_id": "S1",
@@ -203,9 +203,9 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "Explicação: O ciclo hidrológico () é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação ([S2]), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-          "support_overlap": 0.5385,
-          "support_status": "basic_overlap_ok",
+          "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S2]",
+          "support_overlap": 0.0769,
+          "support_status": "low_overlap",
           "missing_fields": []
         },
         {
@@ -218,9 +218,9 @@
           ],
           "evaluator_score": 0.88,
           "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "claim": "Explicação: O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo a precipitação como um dos seus componentes. A precipitação (), por outro lado, é uma parte específica do ciclo hidrológico e refere-se ao processo pelo qual o vapor d'água na atmosfera se transforma em água líquida ou sólida e cai na superfície. Os tipos principais de precipitação incluem convectiva, orográfica e frontal.",
-          "support_overlap": 0.3077,
-          "support_status": "basic_overlap_ok",
+          "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1]",
+          "support_overlap": 0.0,
+          "support_status": "low_overlap",
           "missing_fields": []
         },
         {
@@ -233,14 +233,17 @@
           ],
           "evaluator_score": 0.71,
           "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-          "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+          "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }
       ],
       "failures": [],
-      "warnings": [],
+      "warnings": [
+        "S1 tem baixo overlap lexical entre afirmação e trecho de suporte",
+        "S2 tem baixo overlap lexical entre afirmação e trecho de suporte"
+      ],
       "passed": true
     },
     "5": {
@@ -282,7 +285,7 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus.",
+          "claim": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo.",
           "support_overlap": 0.0,
           "support_status": "low_overlap",
           "missing_fields": []
@@ -297,7 +300,7 @@
           ],
           "evaluator_score": 0.88,
           "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "claim": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
+          "claim": "https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
@@ -312,7 +315,7 @@
           ],
           "evaluator_score": 0.71,
           "support_excerpt": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
-          "claim": "A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
+          "claim": "https://exemplo.org/hidrologia/pluviometria - sustenta: A pluviometria mede a altura de chuva acumulada, normalmente em milímetros.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
@@ -371,17 +374,20 @@
       "item_id": 7,
       "required_citation": false,
       "no_citation_expected": false,
-      "available_source_count": 1,
-      "used_citation_count": 1,
+      "available_source_count": 2,
+      "used_citation_count": 2,
       "available_sources": [
-        "S1"
+        "S1",
+        "S2"
       ],
       "used_citations": [
-        "S1"
+        "S1",
+        "S2"
       ],
       "invalid_citations": [],
       "urls_cited_in_answer": [
-        "https://exemplo.org/hidrologia/ciclo-hidrologico"
+        "https://exemplo.org/hidrologia/ciclo-hidrologico",
+        "https://exemplo.org/hidrologia/evapotranspiracao"
       ],
       "missing_required_citation": false,
       "unexpected_citation": false,
@@ -400,7 +406,23 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 1.0,
+          "support_status": "basic_overlap_ok",
+          "missing_fields": []
+        },
+        {
+          "source_id": "S2",
+          "used": true,
+          "chunk_id": "chunk-0002",
+          "source_url": "https://exemplo.org/hidrologia/evapotranspiracao",
+          "topics": [
+            "ciclo-hidrologico",
+            "precipitacao"
+          ],
+          "evaluator_score": 0.8,
+          "support_excerpt": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
+          "claim": "https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
@@ -443,8 +465,8 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "Resposta curta: O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento.",
-          "support_overlap": 0.8462,
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }

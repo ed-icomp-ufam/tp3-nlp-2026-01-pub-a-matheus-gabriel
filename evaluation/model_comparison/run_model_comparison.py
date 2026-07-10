@@ -61,12 +61,12 @@ def run_suite(
             "TUTOR_USE_LLM": "1",
             "TUTOR_USE_INTENT_LLM": "1",
             "LLM_PROVIDER": provider,
-            "APPENDIX_A_RUNS_PATH": str(model_dir / "appendix_a_runs.jsonl"),
-            "APPENDIX_A_REPORT_PATH": str(model_dir / "appendix_a_report.json"),
-            "APPENDIX_A_MARKDOWN_REPORT": str(model_dir / "appendix_a_report.md"),
-            "APPENDIX_A_TUTOR_LOG_PATH": str(model_dir / "appendix_a_tutor_runs.jsonl"),
-            "APPENDIX_A_CITATION_AUDIT_PATH": str(model_dir / "appendix_a_citation_audit.json"),
-            "APPENDIX_A_TOOL_AUDIT_PATH": str(model_dir / "appendix_a_tool_audit.json"),
+            "APPENDIX_A_RUNS_PATH": _suite_output_path(model_dir / "appendix_a_runs.jsonl"),
+            "APPENDIX_A_REPORT_PATH": _suite_output_path(model_dir / "appendix_a_report.json"),
+            "APPENDIX_A_MARKDOWN_REPORT": _suite_output_path(model_dir / "appendix_a_report.md"),
+            "APPENDIX_A_TUTOR_LOG_PATH": _suite_output_path(model_dir / "appendix_a_tutor_runs.jsonl"),
+            "APPENDIX_A_CITATION_AUDIT_PATH": _suite_output_path(model_dir / "appendix_a_citation_audit.json"),
+            "APPENDIX_A_TOOL_AUDIT_PATH": _suite_output_path(model_dir / "appendix_a_tool_audit.json"),
         }
     )
     provider_upper = provider.upper()
@@ -90,6 +90,13 @@ def slugify(model: str) -> str:
         .replace(" ", "-")
         .lower()
     )
+
+
+def _suite_output_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 if __name__ == "__main__":

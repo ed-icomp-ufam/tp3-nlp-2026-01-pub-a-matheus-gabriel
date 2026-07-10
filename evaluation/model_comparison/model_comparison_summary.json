@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-07-09T17:45:59.458426+00:00",
+  "generated_at": "2026-07-10T00:47:08.492628+00:00",
   "suite": "Comparação entre modelos base - Suíte Estrutural Apêndice A",
   "models": [
     {
       "slug": "google-gemma-4-e4b",
-      "report_path": "/Users/matheus/Documents/trabalho_nlp_3/trabalho-pr-tico-3-nlp-2026-01-trilha-a-matheus-henrique-e-gabriel-rafael/evaluation/model_comparison/google-gemma-4-e4b/appendix_a_report.json",
+      "report_path": "evaluation/model_comparison/google-gemma-4-e4b/appendix_a_report.json",
       "model": "google/gemma-4-e4b",
       "provider": "lmstudio",
       "temperature": 0,
@@ -25,7 +25,7 @@
     },
     {
       "slug": "qwen2.5-7b-instruct-mlx",
-      "report_path": "/Users/matheus/Documents/trabalho_nlp_3/trabalho-pr-tico-3-nlp-2026-01-trilha-a-matheus-henrique-e-gabriel-rafael/evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_report.json",
+      "report_path": "evaluation/model_comparison/qwen2.5-7b-instruct-mlx/appendix_a_report.json",
       "model": "qwen2.5-7b-instruct-mlx",
       "provider": "lmstudio",
       "temperature": 0,
@@ -55,7 +55,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 1
     },
     {
@@ -79,7 +79,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 0,
+      "error_count": 2,
       "citations_used": 2
     },
     {
@@ -91,7 +91,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 3
     },
     {
@@ -115,7 +115,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "llm",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 1
     },
     {
@@ -127,8 +127,8 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "llm",
-      "error_count": 1,
-      "citations_used": 2
+      "error_count": 2,
+      "citations_used": 3
     },
     {
       "model": "google/gemma-4-e4b",
@@ -175,7 +175,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 0,
+      "error_count": 2,
       "citations_used": 1
     },
     {
@@ -199,7 +199,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 2
     },
     {
@@ -211,7 +211,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 3
     },
     {
@@ -234,7 +234,7 @@
       "failure_count": 0,
       "warning_count": 1,
       "manual_review_required": true,
-      "intent_source": "deterministic",
+      "intent_source": "llm",
       "error_count": 2,
       "citations_used": 1
     },
@@ -247,8 +247,8 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "llm",
-      "error_count": 1,
-      "citations_used": 1
+      "error_count": 2,
+      "citations_used": 2
     },
     {
       "model": "qwen2.5-7b-instruct-mlx",
@@ -259,7 +259,7 @@
       "warning_count": 1,
       "manual_review_required": true,
       "intent_source": "deterministic",
-      "error_count": 1,
+      "error_count": 2,
       "citations_used": 1
     },
     {
@@ -297,7 +297,7 @@
       "warnings": [
         "verificar se a justificativa está sustentada pelo corpus"
       ],
-      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S"
+      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nAplicação ao pedido:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/"
     },
     {
       "model": "google/gemma-4-e4b",
@@ -328,7 +328,7 @@
       "warnings": [
         "verificar se a justificativa está sustentada pelo corpus"
       ],
-      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa no corpus. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nExemplo:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/ciclo-hidrologico\n[S"
+      "answer_excerpt": "Resposta curta:\nNão é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo. [S1]\n\nExplicação:\nAs fontes recuperadas podem sustentar características dos tópicos, mas não estabelecem uma hierarquia universal entre eles. Com a base disponível, a resposta correta é reconhecer essa limitação e evitar a palavra sempre como conclusão. [S1]\n\nAplicação ao pedido:\nUma justificativa segura fica restrita ao que a fonte afirma, como: O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial. [S1]\n\nFontes:\n[S1] https://exemplo.org/hidrologia/"
     },
     {
       "model": "qwen2.5-7b-instruct-mlx",

@@ -1,6 +1,6 @@
 {
   "contract_version": "1.0",
-  "target": "/Users/matheus/Documents/trabalho_nlp_3/trabalho-pr-tico-3-nlp-2026-01-trilha-a-matheus-henrique-e-gabriel-rafael/.venv/bin/python -m agente_conteudo_mock",
+  "target": ".venv/bin/python -m agente_conteudo_mock",
   "summary": {
     "total": 12,
     "passed": 12,

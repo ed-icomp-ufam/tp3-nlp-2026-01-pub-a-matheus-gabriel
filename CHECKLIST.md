@@ -37,8 +37,11 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 ## Entregáveis gerais
 - [x] `README.md` com setup, execução e reprodução — _onde: README.md_
 - [x] `requirements.txt` com versões fixadas — _onde: requirements.txt; validado com pip install -r requirements.txt e pip check_
-- [ ] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde:_
+- [ ] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde: entrega da Fase 2, após análise de interoperabilidade_
 
 ## Bônus de divulgação (Seção 5) — opcional
-- [ ] **opt-in**: autorizo a inclusão do meu repositório no post coletivo da disciplina no Medium — **( ) sim   ( ) não**
-  - Requisitos se "sim": repositório público só após as notas; licença permissiva (MIT/Apache-2.0); atribuição explícita; sem republicar enunciados completos do ENADE.
+- [x] **opt-in**: autorizo a inclusão do meu repositório no post coletivo da disciplina no Medium — **(x) sim   ( ) não**
+  - [x] Repositório público só após as notas — _onde: README.md, seção "Atribuição, licença e divulgação"_
+  - [x] Licença permissiva — _onde: LICENSE (MIT)_
+  - [x] Atribuição explícita — _onde: README.md, seção "Atribuição, licença e divulgação"_
+  - [x] Sem republicar enunciados completos do ENADE — _onde: README.md declara a restrição; `rg -n "ENADE|Exame Nacional" .` não encontrou enunciados oficiais completos_
