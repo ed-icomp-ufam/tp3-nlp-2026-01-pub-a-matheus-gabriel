@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-10T02:47:46.872724+00:00",
+  "generated_at": "2026-07-10T03:58:55.553648+00:00",
   "scope": "Itens 1, 2, 3, 4, 6 e 8 exigem citação; itens 9 e 10 não devem inventar fonte.",
   "summary": {
     "items_total": 10,
@@ -13,7 +13,7 @@
     "missing_chunk_id_count": 0,
     "missing_source_url_count": 0,
     "missing_support_excerpt_count": 0,
-    "low_support_overlap_count": 3,
+    "low_support_overlap_count": 0,
     "all_citations_valid": true
   },
   "items": {
@@ -50,8 +50,8 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "support_overlap": 1.0,
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 0.9231,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }
@@ -139,8 +139,8 @@
           ],
           "evaluator_score": 0.88,
           "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "claim": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "support_overlap": 1.0,
+          "claim": "A precipitação é o processo pelo qual o vapor d'água na atmosfera condensa-se e cai sob a ação da gravidade. Existem três principais tipos: convectiva, orográfica e frontal.",
+          "support_overlap": 0.4615,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         },
@@ -191,7 +191,7 @@
       "missing_chunk_id_count": 0,
       "missing_source_url_count": 0,
       "missing_support_excerpt_count": 0,
-      "low_support_overlap_count": 2,
+      "low_support_overlap_count": 0,
       "source_checks": [
         {
           "source_id": "S1",
@@ -203,9 +203,9 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S2]",
-          "support_overlap": 0.0769,
-          "support_status": "low_overlap",
+          "claim": "O ciclo hidrológico () é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo processos como evaporação, condensação, precipitação, infiltração e escoamento superficial. A precipitação ([S2]), por outro lado, é um processo específico dentro do ciclo hidrológico que envolve a queda de água da atmosfera.",
+          "support_overlap": 0.9231,
+          "support_status": "basic_overlap_ok",
           "missing_fields": []
         },
         {
@@ -218,9 +218,9 @@
           ],
           "evaluator_score": 0.88,
           "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "claim": "A base permite comparar ciclo hidrologico e precipitacao pelo que cada fonte afirma, mas não permite concluir uma hierarquia geral entre eles. [S1]",
-          "support_overlap": 0.0,
-          "support_status": "low_overlap",
+          "claim": "O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo processos como evaporação, condensação, precipitação, infiltração e escoamento superficial. A precipitação (), por outro lado, é um processo específico dentro do ciclo hidrológico que envolve a queda de água da atmosfera.",
+          "support_overlap": 0.2308,
+          "support_status": "basic_overlap_ok",
           "missing_fields": []
         },
         {
@@ -240,10 +240,7 @@
         }
       ],
       "failures": [],
-      "warnings": [
-        "S1 tem baixo overlap lexical entre afirmação e trecho de suporte",
-        "S2 tem baixo overlap lexical entre afirmação e trecho de suporte"
-      ],
+      "warnings": [],
       "passed": true
     },
     "5": {
@@ -273,7 +270,7 @@
       "missing_chunk_id_count": 0,
       "missing_source_url_count": 0,
       "missing_support_excerpt_count": 0,
-      "low_support_overlap_count": 1,
+      "low_support_overlap_count": 0,
       "source_checks": [
         {
           "source_id": "S1",
@@ -285,9 +282,9 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "Não é possível afirmar que o primeiro tópico é sempre mais importante que o segundo sem evidência direta comparativa na base de estudo.",
-          "support_overlap": 0.0,
-          "support_status": "low_overlap",
+          "claim": "O ciclo hidrológico () é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo processos como evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. Por outro lado, a precipitação ([S2]) é um processo específico dentro do ciclo hidrológico que ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade, com três tipos principais: convectiva, orográfica e frontal.",
+          "support_overlap": 0.9231,
+          "support_status": "basic_overlap_ok",
           "missing_fields": []
         },
         {
@@ -300,7 +297,7 @@
           ],
           "evaluator_score": 0.88,
           "support_excerpt": "A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
-          "claim": "https://exemplo.org/hidrologia/precipitacao-tipos - sustenta: A precipitação ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade.",
+          "claim": "O ciclo hidrológico ([S1]) é um conceito mais amplo que descreve o movimento contínuo da água na Terra, incluindo processos como evaporação, condensação, precipitação, infiltração e escoamento superficial. A energia solar e a gravidade são os principais agentes que mantêm o ciclo em funcionamento. Por outro lado, a precipitação () é um processo específico dentro do ciclo hidrológico que ocorre quando o vapor d'água condensado na atmosfera atinge tamanho suficiente para cair sob ação da gravidade, com três tipos principais: convectiva, orográfica e frontal.",
           "support_overlap": 1.0,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
@@ -322,9 +319,7 @@
         }
       ],
       "failures": [],
-      "warnings": [
-        "S1 tem baixo overlap lexical entre afirmação e trecho de suporte"
-      ],
+      "warnings": [],
       "passed": true
     },
     "6": {
@@ -360,8 +355,8 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "support_overlap": 1.0,
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 0.9231,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }
@@ -406,8 +401,8 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "support_overlap": 1.0,
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 0.9231,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         },
@@ -422,8 +417,8 @@
           ],
           "evaluator_score": 0.8,
           "support_excerpt": "A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
-          "claim": "https://exemplo.org/hidrologia/evapotranspiracao - sustenta: A evapotranspiração combina a evaporação da água do solo e dos corpos hídricos com a transpiração das plantas.",
-          "support_overlap": 1.0,
+          "claim": "A energia solar e a gravidade são os principais agentes que mantêm o ciclo hidrológico em funcionamento ([S1]). A evapotranspiração, que combina a evaporação do solo e das plantas com a transpiração delas, é uma componente central desse ciclo ().",
+          "support_overlap": 0.6667,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }
@@ -465,8 +460,8 @@
           ],
           "evaluator_score": 0.92,
           "support_excerpt": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, envolvendo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
-          "support_overlap": 1.0,
+          "claim": "O ciclo hidrológico é o movimento contínuo da água na Terra, incluindo evaporação, condensação, precipitação, infiltração e escoamento superficial.",
+          "support_overlap": 0.9231,
           "support_status": "basic_overlap_ok",
           "missing_fields": []
         }
