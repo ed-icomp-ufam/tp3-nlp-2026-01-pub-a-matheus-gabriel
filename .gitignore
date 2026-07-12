@@ -44,6 +44,15 @@ evaluation/**/*_report.md
 evaluation/**/report.json
 docs/reports/
 
+# === Fase 2: configs de interoperabilidade ===
+!evaluation/interop/
+!evaluation/interop/__init__.py
+!evaluation/interop/smoke_test.py
+!evaluation/interop/config/
+!evaluation/interop/config/*.example.json
+evaluation/interop/config/local/
+evaluation/interop/config/local/**
+
 # === Pacote final de evidências da Fase 1 ===
 !evaluation/contract/check_contract_result.json
 !evaluation/contract/check_contract_summary.md

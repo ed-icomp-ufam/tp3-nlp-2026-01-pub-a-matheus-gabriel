@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 from typing import Any
 
-from langchain_mcp_adapters.client import MultiServerMCPClient
-from langchain_mcp_adapters.tools import load_mcp_tools
+try:
+    from langchain_mcp_adapters.client import MultiServerMCPClient
+    from langchain_mcp_adapters.tools import load_mcp_tools
+except ModuleNotFoundError:
+    MultiServerMCPClient = None  # type: ignore[assignment]
+    load_mcp_tools = None  # type: ignore[assignment]
 
 
 ALLOWED_TOOLS = frozenset({"list_topics", "corpus_query", "get_chunk"})
@@ -29,7 +34,7 @@ class ContentMCPClient:
     """Facade exposing only the content-contract MCP tools."""
 
     def __init__(self, config_path: str | Path = "agent/mcp_config.json") -> None:
-        self.config_path = Path(config_path)
+        self.config_path = Path(os.getenv("TUTOR_MCP_CONFIG") or config_path)
         self.config: dict[str, Any] = {}
         self.active_server = ""
         self._client: MultiServerMCPClient | None = None
@@ -37,6 +42,10 @@ class ContentMCPClient:
         self.tool_calls: list[dict[str, Any]] = []
 
     async def connect(self) -> None:
+        if MultiServerMCPClient is None or load_mcp_tools is None:
+            raise RuntimeError(
+                "Dependencias MCP ausentes. Instale requirements.txt antes de conectar a servidores MCP."
+            )
         self.config = self._load_config()
         self.active_server = self._active_server_name(self.config)
         connections = {
@@ -50,7 +59,7 @@ class ContentMCPClient:
         missing = ALLOWED_TOOLS - self._tool_names
         if missing:
             raise MCPContractError(
-                f"Servidor MCP não expõe tools obrigatórias: {sorted(missing)}",
+                f"Servidor MCP nao expoe tools obrigatorias: {sorted(missing)}",
                 tool="connect",
                 server=self.active_server,
                 detail={"available_tools": sorted(self._tool_names)},
@@ -58,6 +67,10 @@ class ContentMCPClient:
 
     def clear_tool_calls(self) -> None:
         self.tool_calls.clear()
+
+    @property
+    def available_tools(self) -> list[str]:
+        return sorted(self._tool_names)
 
     async def list_topics(self) -> dict[str, Any]:
         return await self._call_allowed_tool("list_topics", {})
@@ -79,36 +92,71 @@ class ContentMCPClient:
             fallback = path.with_name("mcp_config.example.json")
             if fallback.exists():
                 path = fallback
-        data = json.loads(path.read_text(encoding="utf-8"))
+        if not path.exists():
+            raise FileNotFoundError(f"Configuracao MCP nao encontrada: {path}")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Configuracao MCP nao e JSON valido: {path}") from exc
+        if not isinstance(data, dict):
+            raise ValueError(f"Configuracao MCP deve ser um objeto JSON: {path}")
         if data.get("contract_version") != "1.0":
-            raise ValueError("agent/mcp_config.json deve declarar contract_version 1.0")
-        if not data.get("servers"):
-            raise ValueError("agent/mcp_config.json não define servidores MCP")
+            raise ValueError(f"{path} deve declarar contract_version 1.0")
+        servers = data.get("servers")
+        if not servers:
+            raise ValueError(f"{path} nao define servidores MCP")
+        if not isinstance(servers, list):
+            raise ValueError(f"{path} deve definir servers como lista")
+        self.config_path = path
         return data
 
     def _active_server_name(self, config: dict[str, Any]) -> str:
-        names = [server["name"] for server in config.get("servers", [])]
-        active = config.get("active_server") or names[0]
+        names = [server.get("name") for server in config.get("servers", []) if isinstance(server, dict)]
+        active = config.get("active_server")
+        if not active:
+            raise ValueError("Configuracao MCP deve definir active_server")
         if active not in names:
-            raise ValueError(f"active_server '{active}' não está em servers")
+            raise ValueError(f"active_server '{active}' nao esta em servers")
         return active
 
     def _server_connection(self, server: dict[str, Any]) -> dict[str, Any]:
+        name = server.get("name", "<sem nome>")
         if server.get("transport") != "stdio":
-            raise ValueError("A Trilha A espera transporte MCP stdio")
-        command = server["command"]
+            raise ValueError(f"Servidor MCP '{name}' usa transporte nao suportado: {server.get('transport')!r}. Use 'stdio'.")
+        command = server.get("command")
+        if not command:
+            raise ValueError(f"Servidor MCP '{name}' nao define command")
+        args = server.get("args", [])
+        if not isinstance(args, list):
+            raise ValueError(f"Servidor MCP '{name}' deve definir args como lista")
         if command == "python" and shutil.which(command) is None:
             command = sys.executable
         cwd = server.get("cwd")
         if cwd:
-            repo_root = self.config_path.resolve().parent.parent
-            cwd = str((repo_root / cwd).resolve()) if not Path(cwd).is_absolute() else cwd
+            base_dir = self._relative_cwd_base()
+            cwd = str((base_dir / cwd).resolve()) if not Path(cwd).is_absolute() else cwd
+            if not Path(cwd).exists():
+                raise FileNotFoundError(f"cwd do servidor MCP '{name}' nao existe: {cwd}")
+        env = server.get("env", {})
+        if env is None:
+            env = {}
+        if not isinstance(env, dict):
+            raise ValueError(f"Servidor MCP '{name}' deve definir env como objeto")
+        merged_env = dict(os.environ)
+        merged_env.update({str(key): str(value) for key, value in env.items()})
         return {
             "transport": "stdio",
             "command": command,
-            "args": server.get("args", []),
+            "args": args,
             "cwd": cwd,
+            "env": merged_env,
         }
+
+    def _relative_cwd_base(self) -> Path:
+        resolved = self.config_path.resolve()
+        if resolved.parent.name == "agent":
+            return resolved.parent.parent
+        return resolved.parent
 
     async def _call_allowed_tool(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         if name not in ALLOWED_TOOLS:
@@ -121,10 +169,11 @@ class ContentMCPClient:
             await self.connect()
         assert self._client is not None
         async with self._client.session(self.active_server) as session:
+            assert load_mcp_tools is not None
             tools = {tool.name: tool for tool in await load_mcp_tools(session)}
             if name not in tools:
                 raise MCPContractError(
-                    f"Tool MCP não disponível no servidor ativo: {name}",
+                    f"Tool MCP nao disponivel no servidor ativo: {name}",
                     tool=name,
                     server=self.active_server,
                     detail={"available_tools": sorted(tools)},
@@ -156,14 +205,14 @@ class ContentMCPClient:
                 payload = json.loads(payload)
             except json.JSONDecodeError as exc:
                 raise MCPContractError(
-                    "Resposta MCP não é JSON válido",
+                    "Resposta MCP nao e JSON valido",
                     tool=tool,
                     server=self.active_server,
                     detail={"raw": payload[:500]},
                 ) from exc
         if not isinstance(payload, dict) or "ok" not in payload:
             raise MCPContractError(
-                "Resposta MCP não segue envelope {ok,data/error}",
+                "Resposta MCP nao segue envelope {ok,data/error}",
                 tool=tool,
                 server=self.active_server,
                 detail=payload,
@@ -172,7 +221,7 @@ class ContentMCPClient:
             data = payload.get("data")
             if not isinstance(data, dict):
                 raise MCPContractError(
-                    "Envelope MCP de sucesso não contém data como objeto",
+                    "Envelope MCP de sucesso nao contem data como objeto",
                     tool=tool,
                     server=self.active_server,
                     detail=payload,

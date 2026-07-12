@@ -1,0 +1,14 @@
+{
+  "contract_version": "1.0",
+  "active_server": "b_p8_jaco",
+  "servers": [
+    {
+      "name": "b_p8_jaco",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "mcp_content"],
+      "cwd": "../../../../trabalho-pr-tico-3-nlp-2026-01-trilha-b-jaco-miranda-main/trabalho-pr-tico-3-nlp-2026-01-trilha-b-jaco-miranda-main",
+      "env": {}
+    }
+  ]
+}

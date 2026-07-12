@@ -129,6 +129,73 @@ python -m agent
 O agente deve **descobrir os tópicos** via `list_topics` e se ajustar à
 disciplina retornada — sem hard-coding de disciplina ou de servidor.
 
+## Fase 2: configuracao externa e smoke MCP
+
+A Fase 2 usa configuracoes MCP externas para trocar o servidor de conteudo sem
+sobrescrever `agent/mcp_config.json`. O tutor procura a variavel
+`TUTOR_MCP_CONFIG`; se ela nao estiver definida, o comportamento da Fase 1 e
+preservado (`agent/mcp_config.json` e fallback para `agent/mcp_config.example.json`).
+
+Exemplos versionados:
+
+```text
+evaluation/interop/config/b_p7_gladson.example.json
+evaluation/interop/config/b_p8_jaco.example.json
+```
+
+Crie uma copia local com caminhos da sua maquina dentro de
+`evaluation/interop/config/local/`. Essa pasta e ignorada pelo Git.
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force evaluation/interop/config/local
+Copy-Item evaluation/interop/config/b_p7_gladson.example.json evaluation/interop/config/local/b_p7_gladson.json
+Copy-Item evaluation/interop/config/b_p8_jaco.example.json evaluation/interop/config/local/b_p8_jaco.json
+```
+
+Edite os campos `command`, `args`, `cwd` e `env` somente por configuracao. Nao
+inclua chaves de API. O transporte suportado nesta etapa e apenas `stdio`; os
+servidores MCP sao iniciados automaticamente pelo cliente, entao nao e necessario
+subir o servidor em outro terminal.
+
+Para apontar o tutor para uma configuracao externa:
+
+```powershell
+$env:TUTOR_MCP_CONFIG = "evaluation/interop/config/local/b_p7_gladson.json"
+python -m agent
+```
+
+Smoke test generico, sem LLM e sem Suite Estrutural:
+
+```powershell
+python -m evaluation.interop.smoke_test `
+  --config "evaluation/interop/config/local/b_p7_gladson.json" `
+  --partner-id "b_p7" `
+  --query "balanco patrimonial ativo circulante" `
+  --output "evaluation/interop/b_p7/smoke_test"
+```
+
+Para o B-P8:
+
+```powershell
+python -m evaluation.interop.smoke_test `
+  --config "evaluation/interop/config/local/b_p8_jaco.json" `
+  --partner-id "b_p8" `
+  --query "limite continuidade derivada" `
+  --output "evaluation/interop/b_p8/smoke_test"
+```
+
+O smoke grava:
+
+- `result.json`
+- `calls.jsonl`
+- `summary.md`
+
+Por seguranca, o runner nao sobrescreve artefatos existentes. Use `--force`
+apenas para repetir um smoke local e descartavel. Nao execute smokes reais antes
+de preparar os ambientes dos parceiros.
+
 ## Validação da Fase 1
 
 ### Regressão unitária de roteamento

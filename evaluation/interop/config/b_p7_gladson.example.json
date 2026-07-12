@@ -1,0 +1,18 @@
+{
+  "contract_version": "1.0",
+  "active_server": "b_p7_gladson",
+  "servers": [
+    {
+      "name": "b_p7_gladson",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "mcp_content"],
+      "cwd": "../../../../b-p7-gladson-souza-de-araujo",
+      "env": {
+        "INDEX_PATH": "data/index",
+        "CORPUS_META_PATH": "data/corpus_meta.json",
+        "CHUNKS_META_PATH": "data/chunks_meta.json"
+      }
+    }
+  ]
+}
