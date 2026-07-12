@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -168,6 +169,12 @@ class ContentMCPClient:
         if self._client is None:
             await self.connect()
         assert self._client is not None
+        started = time.perf_counter()
+        record = {
+            "tool": name,
+            "server": self.active_server,
+            "args": self._safe_args(args),
+        }
         async with self._client.session(self.active_server) as session:
             assert load_mcp_tools is not None
             tools = {tool.name: tool for tool in await load_mcp_tools(session)}
@@ -179,11 +186,6 @@ class ContentMCPClient:
                     detail={"available_tools": sorted(tools)},
                 )
             result = await tools[name].ainvoke(args)
-        record = {
-            "tool": name,
-            "server": self.active_server,
-            "args": self._safe_args(args),
-        }
         try:
             data = self._decode_envelope(result, tool=name)
             record["ok"] = True
@@ -193,6 +195,7 @@ class ContentMCPClient:
             record["error"] = exc.detail
             raise
         finally:
+            record["latency_ms"] = int((time.perf_counter() - started) * 1000)
             self.tool_calls.append(record)
 
     def _decode_envelope(self, result: Any, *, tool: str) -> dict[str, Any]:

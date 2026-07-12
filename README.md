@@ -196,6 +196,33 @@ Por seguranca, o runner nao sobrescreve artefatos existentes. Use `--force`
 apenas para repetir um smoke local e descartavel. Nao execute smokes reais antes
 de preparar os ambientes dos parceiros.
 
+### Suite Estrutural Fase 2 - B-P7
+
+Depois que o smoke real do B-P7 estiver aprovado, execute a Suite Estrutural em
+uma memoria e logs separados da Fase 1:
+
+```powershell
+python -m evaluation.interop.run_structural `
+  --config "evaluation/interop/config/local/b_p7_gladson.json" `
+  --partner-id "b_p7" `
+  --student-id "interop_b_p7_structural" `
+  --output "evaluation/interop/b_p7/structural" `
+  --memory "evaluation/interop/b_p7/structural/memory.sqlite" `
+  --log-path "evaluation/interop/b_p7/structural/tutor_runs.jsonl"
+```
+
+O runner usa os 10 itens oficiais do Apendice A, na ordem, dentro da mesma
+sessao conversacional e com a skill `tutor-explica`. Ele grava:
+
+- `run.json`
+- `responses.jsonl`
+- `mcp_calls.jsonl`
+- `evaluation_template.csv`
+- `summary.md`
+
+O arquivo `evaluation_template.csv` fica sem notas automaticas; a avaliacao
+manual deve ser preenchida depois por avaliadores humanos.
+
 ## Validação da Fase 1
 
 ### Regressão unitária de roteamento
