@@ -1,0 +1,2 @@
+question_id,metric,precision,recall,f1,notes
+enade_2021_mat_d4,BERTScore,0.513701,0.486785,0.499881,"Comparação com o padrão oficial; a resposta não resolveu os itens a/b."

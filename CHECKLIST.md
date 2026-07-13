@@ -22,12 +22,12 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] (bônus) `skills/tutor-revisa/SKILL.md` funcional — _onde: agent/graph.py implementa fluxo tutor-revisa; agent/memory.py atualiza topic_mastery/frequent_doubts; skills/tutor-revisa/SKILL.md documenta a skill_
 
 ## Avaliação
-- [x] **Fase 1** — Suíte Estrutural (skill `tutor-explica`) contra o mock → `evaluation/structural/` — _onde: evaluation/structural/appendix_a_report.md; evaluation/structural/appendix_a_report.json; evaluation/structural/appendix_a_runs.jsonl; auditorias em appendix_a_citation_audit.json e appendix_a_tool_audit.json_
+- [x] **Fase 1** — Suíte Estrutural (skill `tutor-explica`) contra o mock → `evaluation/structural/` — _onde: evaluation/structural/appendix_a_report.md; evaluation/structural/appendix_a_report.json; evaluation/structural/appendix_a_runs.jsonl; auditorias em appendix_a_citation_audit.json e appendix_a_tool_audit.json; mapa em evaluation/mock_integration/README.md_
 - [x] Regressão unitária de roteamento determinístico, sem LLM — _onde: evaluation/fixtures/routing_cases.json; evaluation/structural/test_intent_routing_cases.py_
-- [ ] **Fase 2** — Suíte de Conteúdo ENADE (skill `tutor-simulado`) com os 2 agentes sorteados — _onde:_
-- [ ] **Fase 2** — Suíte Estrutural (skill `tutor-explica`) em cada conexão — _onde:_
-- [ ] Relatório de interoperabilidade em `evaluation/interop/` (logs, tabelas, análise) — _onde:_
-- [ ] Análise de erros (3–5 casos) no relatório — _onde:_
+- [x] **Fase 2** — Suíte de Conteúdo ENADE (skill `tutor-simulado`) com os 2 agentes sorteados — _onde: evaluation/interop/b_p7/content/; evaluation/interop/b_p8/content/; mapa em evaluation/content/README.md_
+- [x] **Fase 2** — Suíte Estrutural (skill `tutor-explica`) em cada conexão — _onde: evaluation/interop/b_p7/structural/; evaluation/interop/b_p8/structural/_
+- [x] Relatório de interoperabilidade em `evaluation/interop/` (logs, tabelas, análise) — _onde: evaluation/interop/README.md; resumos e planilhas em evaluation/interop/b_p7/ e evaluation/interop/b_p8/; análise comparativa em docs/fase2_compilacao_geral.md_
+- [x] Análise de erros (3–5 casos) no relatório — _onde: RELATORIO.pdf, Seção 5; fonte em relatorio/relatorio.tex_
 
 ## Reprodutibilidade (Seção 7)
 - [x] Decodificação determinística (`temperature=0`, greedy) — _onde: agent/llm.py::build_chat_model usa temperature=0_
@@ -37,11 +37,15 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 ## Entregáveis gerais
 - [x] `README.md` com setup, execução e reprodução — _onde: README.md_
 - [x] `requirements.txt` com versões fixadas — _onde: requirements.txt; validado com pip install -r requirements.txt e pip check_
-- [ ] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde: entrega da Fase 2, após análise de interoperabilidade_
+- [x] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde: RELATORIO.pdf; fonte e figuras reproduzíveis em relatorio/_
+
+## Bônus técnicos
+- [x] Comparação entre dois modelos base — _onde: evaluation/model_comparison/model_comparison_summary.md; resultados por modelo em evaluation/model_comparison/_
+- [x] Mais de dois pares de interoperabilidade — _onde: terceira conexão com B-G1 em evaluation/interop/calculo2_b_g1/_
 
 ## Bônus de divulgação (Seção 5) — opcional
 - [x] **opt-in**: autorizo a inclusão do meu repositório no post coletivo da disciplina no Medium — **(x) sim   ( ) não**
   - [x] Repositório público só após as notas — _onde: README.md, seção "Atribuição, licença e divulgação"_
   - [x] Licença permissiva — _onde: LICENSE (MIT)_
   - [x] Atribuição explícita — _onde: README.md, seção "Atribuição, licença e divulgação"_
-  - [x] Sem republicar enunciados completos do ENADE — _onde: README.md declara a restrição; `rg -n "ENADE|Exame Nacional" .` não encontrou enunciados oficiais completos_
+  - [x] Sem republicar enunciados completos do ENADE — _onde: README.md declara a restrição; catálogos versionados contêm apenas edição, número, gabarito e links oficiais; estados locais e enunciados são ignorados pelo .gitignore_

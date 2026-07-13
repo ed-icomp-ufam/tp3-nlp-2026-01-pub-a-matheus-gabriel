@@ -1,0 +1,3 @@
+question_id,evaluator,utility,coherence,answer_fidelity,tone_adequacy,notes
+enade_2021_mat_d4,avaliacao_assistida_ia_passagem_1,1,2,1,1,"Tratou a discursiva como objetiva e não resolveu os itens a/b."
+enade_2021_mat_d4,avaliacao_assistida_ia_passagem_2,1,1,1,1,"Não apresentou resposta discursiva para os itens a/b."

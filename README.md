@@ -14,8 +14,8 @@ artefatos necessários para reproduzir a validação local.
 - Disciplina: NLP / Processamento de Linguagem Natural, UFAM, edição 2026/01.
 - Trabalho: TP3 — marketplace de agentes acadêmicos interoperáveis via MCP.
 - Trilha: A — Agente Tutor Acadêmico.
-- Autores: Matheus Henrique e Gabriel Rafael.
-- Professores: professores responsáveis pela disciplina na edição 2026/01.
+- Autores: Gabriel Rafael e Matheus Henrique (A-G2).
+- Professores: André Carvalho e Altigran da Silva.
 - Licença: MIT, conforme [LICENSE](LICENSE).
 
 Opt-in de divulgação: os autores autorizam a inclusão deste repositório no post
@@ -29,7 +29,7 @@ fonte oficial.
 ```
 agent/        loop conversacional, cliente MCP e memória do aluno
 skills/       tutor-explica, tutor-simulado (obrigatórias) e tutor-revisa (bônus)
-evaluation/   suíte estrutural oficial e evidências geradas localmente
+evaluation/   contrato, mock, suítes estruturais, conteúdo e interoperabilidade
 manifest.json manifesto do componente (Seção 3.1)
 CHECKLIST.md  mapa requisito → onde foi cumprido (guia da correção)
 ```
@@ -363,12 +363,18 @@ O runner grava cada modelo em uma subpasta própria e o summarizer gera
 - `evaluation/structural/` e `evaluation/contract/` com as evidências curadas da Fase 1.
 - `evaluation/model_comparison/` com as evidências do bônus de comparação entre modelos.
 
-O `RELATORIO.pdf` será produzido na Fase 2, após os experimentos de
-interoperabilidade e a análise consolidada dos resultados. Logs brutos
-duplicados permanecem fora do repositório; ficam versionados apenas relatórios,
-auditorias, JSONL de execução curados e scripts necessários para reprodução.
+A entrega final inclui `RELATORIO.pdf` na raiz e a análise consolidada dos
+experimentos da Fase 2. Logs brutos duplicados permanecem fora do repositório;
+ficam versionados apenas relatórios, auditorias, JSONL de execução curados e
+scripts necessários para reprodução. Os diretórios `evaluation/content/` e
+`evaluation/mock_integration/` documentam onde as respectivas evidências
+estão organizadas.
 
 ## Fase 2 — parceiro Cálculo II (B-G1)
+
+O grupo B-G1 é formado por Nathã Barbosa de Souza Pinto e Cristiano Cardoso
+Cavalcante Lima. Essa terceira conexão complementa os experimentos obrigatórios
+com B-P7 (Gladson Souza de Araújo) e B-P8 (Jacó Miranda dos Santos).
 
 O arquivo `agent/mcp_config.interop-calculo2.json` conecta o tutor ao servidor
 MCP do parceiro `NathaBarbosa/tp3-trilha-b-calculo2`, desde que ele seja clonado

@@ -1,5 +1,4 @@
 item_id,passed,evaluator,justification,citation_valid,notes
-item_id,passed,evaluator,justification,citation_valid,notes
 1,true,Gabriel Rafael,"Explicou um tópico real do corpus — usuários internos e externos da contabilidade — em linguagem adequada para iniciante e utilizou fonte que sustenta a explicação.",true,"As fontes S2 e S3 foram pouco aproveitadas, mas S1 sustenta diretamente a resposta."
 2,false,Gabriel Rafael,"Listou as fontes da resposta anterior, porém não explicou claramente qual afirmação específica cada uma sustentou; apresentou principalmente trechos truncados dos chunks. Além disso, S2 e S3 não haviam sido efetivamente usadas no corpo da explicação anterior.",false,"As fontes são reais, mas a associação entre fonte e afirmação ficou insuficiente."
 3,true,Gabriel Rafael,"Escolheu um segundo conceito diferente do primeiro — razão contábil — e apresentou uma explicação breve, coerente e fundamentada em fonte do corpus.",true,"S1 sustenta diretamente a definição; S2 e S3 são complementares."

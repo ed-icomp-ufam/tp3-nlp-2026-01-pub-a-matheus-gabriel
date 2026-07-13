@@ -18,8 +18,8 @@
   },
   "tutor": {
     "skills": ["tutor-explica", "tutor-simulado", "tutor-revisa"],
-    "base_model": "Qwen2.5-7B-Instruct or meta/llama-3.1-8b-instruct",
-    "model_access": "OpenAI-compatible endpoint via LM Studio or NVIDIA API",
+    "base_model": "qwen2.5-7b-instruct-mlx",
+    "model_access": "OpenAI-compatible endpoint via LM Studio; NVIDIA API configuration retained as an optional fallback",
     "memory_format": "sqlite: sessions, messages, topic_mastery, frequent_doubts, answer_sources, review_state",
     "orchestration": "LangGraph",
     "content_access": {

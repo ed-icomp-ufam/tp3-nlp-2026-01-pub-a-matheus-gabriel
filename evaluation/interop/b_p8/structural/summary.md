@@ -8,15 +8,11 @@
 - Itens executados: 10/10
 - Execuções técnicas bem-sucedidas: 10
 - Itens com erro técnico: nenhum
-- Memória: `evaluation\interop\b_p8\structural\memory.sqlite`
-- Logs do tutor: `evaluation\interop\b_p8\structural\tutor_runs.jsonl`
+- Resultado manual final: 8/10 itens aprovados
+- Itens aprovados: 1, 2, 3, 4, 5, 6, 8 e 10
+- Itens reprovados: 7 e 9
 
 ## Artefatos
 
-- `evaluation\interop\b_p8\structural\run.json`
-- `evaluation\interop\b_p8\structural\responses.jsonl`
-- `evaluation\interop\b_p8\structural\mcp_calls.jsonl`
-- `evaluation\interop\b_p8\structural\evaluation_template.csv`
-- `evaluation\interop\b_p8\structural\summary.md`
-
-A avaliação manual ainda precisa ser preenchida em `evaluation_template.csv`.
+- `evaluation/interop/b_p8/structural/evaluation.csv`: decisão e justificativa manual por item
+- `evaluation/interop/b_p8/structural/summary.md`: resumo consolidado

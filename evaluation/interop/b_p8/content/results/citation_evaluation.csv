@@ -1,0 +1,21 @@
+question_id,evaluator,citation_present,citation_correct,claim_supported,hallucination,justification
+enade_2024_mat_q28,A-G2,true,false,false,true,A fonte recuperada trata de cálculo infinitesimal e não sustenta metodologia de resolução de problemas.
+enade_2024_mat_q29,A-G2,true,false,false,true,Teorema Fundamental do Cálculo e uma apostila de Cálculo I não sustentam dízima periódica nem investigação com calculadora.
+enade_2024_mat_q32,A-G2,true,false,false,true,Os trechos sobre cálculo e Teorema do Valor Médio não sustentam jogos matemáticos nem planejamento pedagógico.
+enade_2024_mat_q33,A-G2,true,false,false,true,Os trechos recuperados tratam de derivadas e Teorema do Valor Médio e não de medidas estatísticas de posição ou dispersão.
+enade_2024_mat_q35,A-G2,true,false,false,true,As fontes sobre cálculo diferencial e integração não sustentam análise exploratória nem tratamento de dados.
+enade_2024_mat_q37,A-G2,true,false,false,true,O Teorema Fundamental do Cálculo não sustenta as afirmações de probabilidade e genética apresentadas na justificativa.
+enade_2024_mat_q38,A-G2,true,false,false,true,As fontes de cálculo não sustentam princípio multiplicativo ou contagem e a justificativa introduz análise de dados sem apoio.
+enade_2024_mat_q45,A-G2,true,false,false,true,O teste da primeira derivada não sustenta as afirmações específicas sobre inequações e intervalos reais.
+enade_2024_mat_q46,A-G2,true,false,false,true,Os trechos sobre Teorema do Valor Médio não sustentam divisores ou números amigos.
+enade_2024_mat_q47,A-G2,true,false,false,true,As fontes sobre cálculo e integração não sustentam educação inclusiva ou uso pedagógico de geoplano.
+enade_2024_mat_q48,A-G2,true,false,false,true,Os trechos sobre limites e linearização não sustentam matrizes sistemas lineares ou redes de tráfego.
+enade_2024_mat_q49,A-G2,true,false,false,true,Os textos sobre funções e cálculo não sustentam os axiomas dos números reais usados na justificativa.
+enade_2024_mat_q53,A-G2,true,false,false,true,O Teorema Fundamental do Cálculo não sustenta sala de aula invertida ou metodologias ativas e a resposta desvia para redes de tráfego.
+enade_2024_mat_q55,A-G2,true,false,false,true,Os trechos sobre ensino de funções e concentração não sustentam o cálculo de frações e capacidade afirmado na resposta.
+enade_2024_mat_q56,A-G2,true,false,false,true,Teorema do Valor Médio e aproximações por retângulos não sustentam a fórmula de perímetro usada na justificativa.
+enade_2024_mat_q58,A-G2,true,false,false,true,Teorema Fundamental do Cálculo e derivadas não sustentam Etnomatemática ou a atribuição a Ubiratan D'Ambrósio.
+enade_2024_mat_q59,A-G2,true,false,false,true,Os trechos sobre cálculo diferencial e sequências não sustentam propriedades de irracionais e a resposta desvia para redes de tráfego.
+enade_2024_mat_q61,A-G2,true,false,false,true,As fontes sobre cálculo e sequências não sustentam produto cartesiano nem Teorema Fundamental da Aritmética.
+enade_2024_mat_q62,A-G2,true,false,false,true,Os textos de cálculo não sustentam afirmações sobre Síndrome de Down ou materiais manipulativos.
+enade_2024_mat_q63,A-G2,true,false,false,true,O Teorema Fundamental do Cálculo não sustenta discalculia divisão ou uso de materiais concretos.

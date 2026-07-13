@@ -7,8 +7,6 @@
 - Questões executadas: 20/20
 - Execuções técnicas bem-sucedidas: 20
 - Questões com erro técnico: nenhuma
-- Memória: `evaluation\interop\b_p7\content\results\memory.sqlite`
-- Logs do tutor: `evaluation\interop\b_p7\content\results\tutor_runs.jsonl`
 
 ## Métricas finais
 
@@ -21,3 +19,10 @@
 - Taxa de citação correta: 0%
 - Taxa de alucinação: 100%
 
+## Artefatos
+
+- `evaluation/interop/b_p7/content/questions.csv`: catálogo versionável das questões
+- `evaluation/interop/b_p7/content/results/objective_scores.csv`: resultado objetivo por questão
+- `evaluation/interop/b_p7/content/results/citation_evaluation.csv`: avaliação de citações por questão
+- `evaluation/interop/b_p7/content/results/citation_metrics_summary.md`: métricas consolidadas de citação
+- `evaluation/interop/b_p7/content/results/summary.md`: resumo final
