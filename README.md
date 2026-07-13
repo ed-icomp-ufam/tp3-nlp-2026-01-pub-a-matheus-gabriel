@@ -216,6 +216,37 @@ interoperabilidade e a análise consolidada dos resultados. Logs brutos
 duplicados permanecem fora do repositório; ficam versionados apenas relatórios,
 auditorias, JSONL de execução curados e scripts necessários para reprodução.
 
+## Fase 2 — parceiro Cálculo II (B-G1)
+
+O arquivo `agent/mcp_config.interop-calculo2.json` conecta o tutor ao servidor
+MCP do parceiro `NathaBarbosa/tp3-trilha-b-calculo2`, desde que ele seja clonado
+ao lado deste repositório:
+
+```bash
+git clone https://github.com/NathaBarbosa/tp3-trilha-b-calculo2.git ../tp3-trilha-b-calculo2
+```
+
+Selecione essa configuração sem alterar a usada na Fase 1:
+
+```bash
+export TUTOR_MCP_CONFIG="agent/mcp_config.interop-calculo2.json"
+python -m agent
+```
+
+Registre a verificação mínima do contrato e do conteúdo recuperado:
+
+```bash
+TUTOR_MCP_CONFIG="agent/mcp_config.interop-calculo2.json" \
+  .venv/bin/python evaluation/interop/run_mcp_smoke.py
+```
+
+Antes de registrar as suítes de interoperabilidade, valide que o parceiro
+entrega texto nos chunks retornados por `corpus_query` e `get_chunk`. O clone
+não versiona `data/chroma_index/` nem o conteúdo bruto; se o servidor retornar
+o marcador de índice indisponível, o parceiro deve disponibilizar ou regenerar
+o corpus congelado antes da avaliação. Não registre resultados ENADE ou da
+Suíte Estrutural como evidência final sem conteúdo recuperável.
+
 ## Reprodutibilidade (Seção 7)
 
 Decodificação determinística (`temperature=0`, *greedy*), seeds fixas, e a
