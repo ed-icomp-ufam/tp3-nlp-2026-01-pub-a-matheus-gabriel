@@ -32,7 +32,7 @@ A suíte foi executada em 12 de julho de 2026 com os 20 itens da curadoria origi
   --log-path evaluation/interop/calculo2_b_g1/content/results/tutor_runs.jsonl
 ```
 
-As 20 execuções foram tecnicamente bem-sucedidas. O tutor marcou as 19 objetivas como `indeterminada`, resultando em 0/19 acertos e 0% de acurácia. Na D4, tratou incorretamente a questão como objetiva e não resolveu os itens a/b. O BERTScore foi `P=0,513701`, `R=0,486785` e `F1=0,499881`. Duas passagens de avaliação assistida por IA registraram notas `(1, 2, 1, 1)` e `(1, 1, 1, 1)` para utilidade, coerência, fidelidade e adequação do tom. Consulte `content/results/summary.md`, `discursive_metrics.csv` e `discursive_evaluation.csv`.
+As 20 execuções foram tecnicamente bem-sucedidas. O tutor marcou as 19 objetivas como `indeterminada`, resultando em 0/19 acertos e 0% de acurácia. Na D4, tratou incorretamente a questão como objetiva e não resolveu os itens a/b. O BERTScore foi `P=0,513701`, `R=0,486785` e `F1=0,499881`. Gabriel Rafael e Matheus Henrique avaliaram a resposta independentemente e registraram notas `(1, 2, 1, 1)` e `(1, 1, 1, 1)` para utilidade, coerência, fidelidade e adequação do tom. Houve concordância exata em três das quatro dimensões (75%); a única divergência foi de um ponto em coerência. Consulte `content/results/summary.md`, `discursive_metrics.csv` e `discursive_evaluation.csv`.
 
 ## Divergência documental do parceiro
 

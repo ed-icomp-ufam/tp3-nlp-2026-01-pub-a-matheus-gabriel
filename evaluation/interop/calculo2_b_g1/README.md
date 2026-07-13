@@ -6,6 +6,7 @@
 - Repositório do parceiro: `NathaBarbosa/tp3-trilha-b-calculo2`, commit `bb8babc`.
 - Servidor MCP: `calculo2-iem021` via stdio.
 - Modelo do tutor: `qwen2.5-7b-instruct-mlx` no LM Studio, temperatura 0.
+- Executor do tutor: Matheus Henrique, em execução local.
 - Corpus usado nesta máquina: `6c909c2b29bfe55fc5ad5bf1870b9002e682e2dce02439209f49ff6404c30d65`.
 
 O hash difere do valor anunciado pelo parceiro porque o corpus foi reconstruído a partir das fontes web. O relatório deve identificar o hash acima, pois ele reproduz os chunks usados nesta execução.
@@ -36,11 +37,11 @@ O tutor A-G2 integrou-se ao servidor MCP de Cálculo II do grupo B-G1 pelo contr
 - `content/questions.csv`: catálogo versionável dos 20 itens oficiais.
 - `content/results/`: métricas objetivas, citações e análise consolidada.
 - `content/results/discursive_metrics.csv`: BERTScore da D4.
-- `content/results/discursive_evaluation.csv`: duas passagens de avaliação assistida por IA da D4.
+- `content/results/discursive_evaluation.csv`: avaliações humanas independentes da D4 pelos dois autores.
 
 ## Resultado ENADE
 
-A suíte de conteúdo foi executada com os 20 itens da curadoria: 19 questões objetivas e a D4 discursiva de 2021. Todas as chamadas foram tecnicamente bem-sucedidas. As 19 objetivas foram respondidas como `indeterminada`, produzindo acurácia de 0/19. Na D4, o tutor usou incorretamente o formato de questão objetiva e não resolveu os itens a/b. O BERTScore foi `P=0,513701`, `R=0,486785` e `F1=0,499881`; duas passagens de avaliação assistida por IA produziram médias de 1,0 em utilidade, 1,5 em coerência, 1,0 em fidelidade e 1,0 em adequação do tom.
+A suíte de conteúdo foi executada com os 20 itens da curadoria: 19 questões objetivas e a D4 discursiva de 2021. Todas as chamadas foram tecnicamente bem-sucedidas. As 19 objetivas foram respondidas como `indeterminada`, produzindo acurácia de 0/19. Na D4, o tutor usou incorretamente o formato de questão objetiva e não resolveu os itens a/b. O BERTScore foi `P=0,513701`, `R=0,486785` e `F1=0,499881`; as avaliações independentes de Gabriel Rafael e Matheus Henrique produziram médias de 1,0 em utilidade, 1,5 em coerência, 1,0 em fidelidade e 1,0 em adequação do tom. A concordância exata foi de 75% (três das quatro dimensões), com divergência de um ponto apenas em coerência.
 
 Houve citação em 100% das 20 respostas, mas nenhuma citação sustentou adequadamente a resposta específica. Como o tutor não fabricou soluções matemáticas factuais, a auditoria registrou 0% de alucinação factual.
 

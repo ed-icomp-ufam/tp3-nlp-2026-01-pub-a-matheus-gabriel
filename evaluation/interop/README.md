@@ -8,11 +8,11 @@ somente as tools obrigatórias do contrato MCP: `list_topics`, `corpus_query` e
 
 ## Parceiros avaliados
 
-| Grupo | Integrantes | Disciplina | Corpus hash da execução |
-| --- | --- | --- | --- |
-| B-P7 | Gladson Souza de Araújo | Contabilidade I | `3fb5657c4ed1f57036224553f6dea0770f6fddaf28d5bcb41b888e0802172ff6` |
-| B-P8 | Jacó Miranda dos Santos | Cálculo I | `c8b7a2d7ab81e70f36575a1977f2a9ac935be4335ea7dfe05488c927c88fe165` |
-| B-G1 (bônus) | Nathã Barbosa de Souza Pinto e Cristiano Cardoso Cavalcante Lima | Cálculo II | `6c909c2b29bfe55fc5ad5bf1870b9002e682e2dce02439209f49ff6404c30d65` |
+| Grupo | Integrantes | Disciplina | Execução do tutor | Corpus hash da execução |
+| --- | --- | --- | --- | --- |
+| B-P7 | Gladson Souza de Araújo | Contabilidade I | Gabriel Rafael; NVIDIA API; `meta/llama-3.1-8b-instruct` | `3fb5657c4ed1f57036224553f6dea0770f6fddaf28d5bcb41b888e0802172ff6` |
+| B-P8 | Jacó Miranda dos Santos | Cálculo I | Gabriel Rafael; NVIDIA API; `meta/llama-3.1-8b-instruct` | `c8b7a2d7ab81e70f36575a1977f2a9ac935be4335ea7dfe05488c927c88fe165` |
+| B-G1 (bônus) | Nathã Barbosa de Souza Pinto e Cristiano Cardoso Cavalcante Lima | Cálculo II | Matheus Henrique; LM Studio local; `qwen2.5-7b-instruct-mlx` | `6c909c2b29bfe55fc5ad5bf1870b9002e682e2dce02439209f49ff6404c30d65` |
 
 ## Contrato e conexão
 
@@ -53,14 +53,18 @@ médica. Assim, os dois registros medem critérios distintos.
 ### B-P7 — Contabilidade I
 
 - [avaliação estrutural manual](b_p7/structural/evaluation.csv)
+- [respostas estruturais sanitizadas recuperadas](b_p7/structural/responses_sanitized.jsonl)
 - [resumo ENADE](b_p7/content/results/summary.md)
+- [respostas ENADE sanitizadas recuperadas](b_p7/content/results/responses_sanitized.jsonl)
 - [resultados objetivos](b_p7/content/results/objective_scores.csv)
 - [auditoria de citações](b_p7/content/results/citation_evaluation.csv)
 
 ### B-P8 — Cálculo I
 
 - [avaliação estrutural manual](b_p8/structural/evaluation.csv)
+- [respostas estruturais sanitizadas recuperadas](b_p8/structural/responses_sanitized.jsonl)
 - [resumo ENADE](b_p8/content/results/summary.md)
+- [respostas ENADE sanitizadas recuperadas](b_p8/content/results/responses_sanitized.jsonl)
 - [resultados objetivos](b_p8/content/results/objective_scores.csv)
 - [auditoria de citações](b_p8/content/results/citation_evaluation.csv)
 
@@ -73,7 +77,13 @@ médica. Assim, os dois registros medem critérios distintos.
 - [resumo ENADE](calculo2_b_g1/content/results/summary.md)
 - [resultados objetivos](calculo2_b_g1/content/results/objective_scores.csv)
 - [métricas da discursiva](calculo2_b_g1/content/results/discursive_metrics.csv)
-- [avaliação assistida da discursiva](calculo2_b_g1/content/results/discursive_evaluation.csv)
+- [avaliação humana da discursiva](calculo2_b_g1/content/results/discursive_evaluation.csv)
 
 A análise comparativa e os casos representativos de erro estão consolidados no
 `RELATORIO.pdf` da raiz.
+
+Os logs sanitizados de B-P7 e B-P8 foram reconstruídos a partir das memórias da
+branch `agentV2.1` antes da limpeza do histórico. Eles preservam respostas,
+identificadores e fontes sem incluir os enunciados ENADE nem o texto integral dos
+chunks. Os registros exatos de chamadas MCP e latências não estavam disponíveis e
+não foram fabricados; essa ausência está declarada em cada `run_recovered.json`.

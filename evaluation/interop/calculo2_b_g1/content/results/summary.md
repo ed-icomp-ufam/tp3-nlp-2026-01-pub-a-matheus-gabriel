@@ -8,6 +8,7 @@
 - Área: Matemática - Licenciatura.
 - Corpus hash: `6c909c2b29bfe55fc5ad5bf1870b9002e682e2dce02439209f49ff6404c30d65`.
 - Modelo do tutor: `qwen2.5-7b-instruct-mlx`, temperatura 0.
+- Executor do tutor: Matheus Henrique, via LM Studio local.
 - Edições efetivamente usadas: ENADE 2021 Matemática Licenciatura e ENADE 2014 Matemática Bacharelado.
 
 O README e o manifesto do parceiro indicam 2021 e 2017, mas a curadoria aponta para 2021 e 2014. A execução seguiu os 20 itens efetivamente curados: 19 questões objetivas e a D4 discursiva de 2021.
@@ -39,13 +40,13 @@ Nas objetivas, o tutor adotou a política conservadora da skill `tutor-simulado`
 - BERTScore Precision: **0,513701**.
 - BERTScore Recall: **0,486785**.
 - BERTScore F1: **0,499881**.
-- Médias das duas passagens de avaliação assistida por IA:
+- Médias das avaliações humanas independentes de Gabriel Rafael e Matheus Henrique:
   - utilidade: **1,0/5**;
   - coerência: **1,5/5**;
   - fidelidade ao padrão de resposta: **1,0/5**;
   - adequação do tom: **1,0/5**.
 
-O tutor tratou incorretamente a D4 como uma questão objetiva e não resolveu os itens a/b. As duas linhas de avaliação são passagens assistidas por IA, com notas `(1, 2, 1, 1)` e `(1, 1, 1, 1)`; a resposta foi classificada como não atendida.
+O tutor tratou incorretamente a D4 como uma questão objetiva e não resolveu os itens a/b. Gabriel Rafael registrou notas `(1, 2, 1, 1)` e Matheus Henrique registrou `(1, 1, 1, 1)`; a resposta foi classificada como não atendida. A concordância exata foi de **3/4 dimensões (75%)**, com divergência de um ponto somente em coerência.
 
 ## Citações e alucinação
 

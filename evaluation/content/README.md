@@ -10,5 +10,7 @@ por parceiro:
   adicional.
 
 Os arquivos `questions.csv` registram somente edição, número da questão,
-gabarito, tópico e links oficiais. Enunciados completos e estados de execução
-permanecem fora do Git, conforme a política de higiene do trabalho.
+gabarito, tópico e links oficiais. Enunciados completos e estados locais de
+execução permanecem fora do Git. Para B-P7 e B-P8, os arquivos
+`responses_sanitized.jsonl` preservam as respostas, identificadores e fontes
+recuperáveis sem incluir os enunciados ENADE ou o texto integral dos chunks.

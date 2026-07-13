@@ -55,6 +55,18 @@ evaluation/interop/*/content/local/
 evaluation/interop/*/content/local/**
 evaluation/**/memory.sqlite*
 
+# Logs sanitizados recuperados da Fase 2 (sem enunciados ENADE ou texto de chunks).
+!evaluation/interop/*/structural/run_recovered.json
+!evaluation/interop/*/structural/responses_sanitized.jsonl
+!evaluation/interop/*/content/results/run_recovered.json
+!evaluation/interop/*/content/results/responses_sanitized.jsonl
+
+# Bancos e estados nunca devem ser versionados, independentemente do diretório.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
 # === Artefatos temporários de documentação ===
 tmp/
 

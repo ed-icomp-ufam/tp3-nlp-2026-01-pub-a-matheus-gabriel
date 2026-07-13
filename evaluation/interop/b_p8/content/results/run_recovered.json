@@ -1,0 +1,24 @@
+{
+  "partner_id": "b_p8",
+  "mode": "content",
+  "source_branch": "agentV2.1",
+  "source_session_id": "6d14ec60-3b54-4427-9573-38f664cedad4",
+  "student_id": "interop_b_p8_content",
+  "active_server": "b_p8_jaco",
+  "discipline": "Cálculo I",
+  "corpus_hash": "c8b7a2d7ab81e70f36575a1977f2a9ac935be4335ea7dfe05488c927c88fe165",
+  "started_at": "2026-07-12 23:24:15",
+  "executor": "Gabriel Rafael",
+  "provider": "nvidia",
+  "model": "meta/llama-3.1-8b-instruct",
+  "items_recovered": 20,
+  "contains_full_question_text": false,
+  "mcp_call_log_available": false,
+  "missing_fields": [
+    "latency_ms",
+    "exact_tool_calls",
+    "original_run_metadata"
+  ],
+  "reconstructed_from": "memory.sqlite",
+  "recovery_note": "Recuperado da memória SQLite da branch agentV2.1 antes da limpeza do histórico. Em conteúdo ENADE, os prompts foram deliberadamente omitidos; preservaram-se somente identificadores, respostas e metadados seguros das fontes."
+}

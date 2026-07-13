@@ -5,6 +5,8 @@
 - Disciplina: Contabilidade I
 - Área: Ciências Contábeis
 - Corpus hash: `3fb5657c4ed1f57036224553f6dea0770f6fddaf28d5bcb41b888e0802172ff6`
+- Executor do tutor: Gabriel Rafael
+- Provider/modelo: NVIDIA API / `meta/llama-3.1-8b-instruct`
 - Itens executados: 10/10
 - Execuções técnicas bem-sucedidas: 10
 - Itens com erro técnico: nenhum
@@ -16,3 +18,5 @@
 
 - `evaluation/interop/b_p7/structural/evaluation.csv`: decisão e justificativa manual por item
 - `evaluation/interop/b_p7/structural/summary.md`: resumo consolidado
+- `evaluation/interop/b_p7/structural/responses_sanitized.jsonl`: respostas recuperadas sem conteúdo proibido
+- `evaluation/interop/b_p7/structural/run_recovered.json`: metadados da sessão recuperada e limitações

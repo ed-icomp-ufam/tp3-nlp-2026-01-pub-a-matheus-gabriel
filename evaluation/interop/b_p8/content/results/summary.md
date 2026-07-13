@@ -4,6 +4,8 @@
 - Disciplina: Cálculo I
 - Área: Matemática
 - Corpus hash: `c8b7a2d7ab81e70f36575a1977f2a9ac935be4335ea7dfe05488c927c88fe165`
+- Executor do tutor: Gabriel Rafael
+- Provider/modelo: NVIDIA API / `meta/llama-3.1-8b-instruct`
 - Questões executadas: 20/20
 - Execuções técnicas bem-sucedidas: 20
 - Questões com erro técnico: nenhuma
@@ -22,3 +24,5 @@
 - `evaluation/interop/b_p8/content/results/objective_scores.csv`: resultado objetivo por questão
 - `evaluation/interop/b_p8/content/results/citation_evaluation.csv`: avaliação de citações por questão
 - `evaluation/interop/b_p8/content/results/summary.md`: resumo final
+- `evaluation/interop/b_p8/content/results/responses_sanitized.jsonl`: respostas recuperadas sem enunciados ENADE
+- `evaluation/interop/b_p8/content/results/run_recovered.json`: metadados da sessão recuperada e limitações

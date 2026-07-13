@@ -370,6 +370,12 @@ scripts necessários para reprodução. Os diretórios `evaluation/content/` e
 `evaluation/mock_integration/` documentam onde as respectivas evidências
 estão organizadas.
 
+Nas integrações obrigatórias B-P7 e B-P8, Gabriel Rafael executou o tutor pela
+API da NVIDIA com `meta/llama-3.1-8b-instruct`. Na integração bônus B-G1,
+Matheus Henrique executou localmente pelo LM Studio com
+`qwen2.5-7b-instruct-mlx`. Os logs sanitizados recuperados das execuções
+obrigatórias omitem deliberadamente os enunciados ENADE e o texto dos chunks.
+
 ## Fase 2 — parceiro Cálculo II (B-G1)
 
 O grupo B-G1 é formado por Nathã Barbosa de Souza Pinto e Cristiano Cardoso
