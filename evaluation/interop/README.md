@@ -55,7 +55,9 @@ médica. Assim, os dois registros medem critérios distintos.
 - [avaliação estrutural manual](b_p7/structural/evaluation.csv)
 - [respostas estruturais sanitizadas recuperadas](b_p7/structural/responses_sanitized.jsonl)
 - [resumo ENADE](b_p7/content/results/summary.md)
-- [respostas ENADE sanitizadas recuperadas](b_p7/content/results/responses_sanitized.jsonl)
+- [metadados originais da execução](b_p7/content/results/run.json)
+- [respostas ENADE originais sanitizadas](b_p7/content/results/responses.jsonl)
+- [chamadas MCP originais sanitizadas](b_p7/content/results/mcp_calls.jsonl)
 - [resultados objetivos](b_p7/content/results/objective_scores.csv)
 - [auditoria de citações](b_p7/content/results/citation_evaluation.csv)
 
@@ -64,7 +66,9 @@ médica. Assim, os dois registros medem critérios distintos.
 - [avaliação estrutural manual](b_p8/structural/evaluation.csv)
 - [respostas estruturais sanitizadas recuperadas](b_p8/structural/responses_sanitized.jsonl)
 - [resumo ENADE](b_p8/content/results/summary.md)
-- [respostas ENADE sanitizadas recuperadas](b_p8/content/results/responses_sanitized.jsonl)
+- [metadados originais da execução](b_p8/content/results/run.json)
+- [respostas ENADE originais sanitizadas](b_p8/content/results/responses.jsonl)
+- [chamadas MCP originais sanitizadas](b_p8/content/results/mcp_calls.jsonl)
 - [resultados objetivos](b_p8/content/results/objective_scores.csv)
 - [auditoria de citações](b_p8/content/results/citation_evaluation.csv)
 
@@ -82,8 +86,9 @@ médica. Assim, os dois registros medem critérios distintos.
 A análise comparativa e os casos representativos de erro estão consolidados no
 `RELATORIO.pdf` da raiz.
 
-Os logs sanitizados de B-P7 e B-P8 foram reconstruídos a partir das memórias da
-branch `agentV2.1` antes da limpeza do histórico. Eles preservam respostas,
-identificadores e fontes sem incluir os enunciados ENADE nem o texto integral dos
-chunks. Os registros exatos de chamadas MCP e latências não estavam disponíveis e
-não foram fabricados; essa ausência está declarada em cada `run_recovered.json`.
+Os logs originais de B-P7 e B-P8 foram recuperados após a limpeza inicial do
+histórico. `run.json` preserva configuração e proveniência; `responses.jsonl`
+preserva respostas, latências, identificadores e fontes; `mcp_calls.jsonl`
+preserva tools, ordem, latências e chunks retornados. Para cumprir a restrição de
+não republicar provas, foram removidos somente os prompts completos e o texto
+integral dos chunks, e as queries foram substituídas por hash e comprimento.

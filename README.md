@@ -373,8 +373,9 @@ estão organizadas.
 Nas integrações obrigatórias B-P7 e B-P8, Gabriel Rafael executou o tutor pela
 API da NVIDIA com `meta/llama-3.1-8b-instruct`. Na integração bônus B-G1,
 Matheus Henrique executou localmente pelo LM Studio com
-`qwen2.5-7b-instruct-mlx`. Os logs sanitizados recuperados das execuções
-obrigatórias omitem deliberadamente os enunciados ENADE e o texto dos chunks.
+`qwen2.5-7b-instruct-mlx`. Os logs originais recuperados das execuções
+obrigatórias foram versionados nos caminhos esperados após sanitização dos
+campos que continham enunciados ENADE ou o texto integral dos chunks.
 
 ## Fase 2 — parceiro Cálculo II (B-G1)
 

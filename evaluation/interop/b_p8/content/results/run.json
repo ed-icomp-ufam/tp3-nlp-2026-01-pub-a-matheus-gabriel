@@ -1,0 +1,207 @@
+{
+  "partner_id": "b_p8",
+  "config_path": "evaluation/interop/config/local/b_p8_jaco.json",
+  "student_id": "interop_b_p8_content",
+  "memory_path": "evaluation\\interop\\b_p8\\content\\results\\memory.sqlite",
+  "log_path": "evaluation\\interop\\b_p8\\content\\results\\tutor_runs.jsonl",
+  "output_path": "evaluation\\interop\\b_p8\\content\\results",
+  "questions_path": "evaluation/interop/b_p8/content/questions.csv",
+  "question_texts_path": "evaluation/interop/b_p8/content/local/question_texts.json",
+  "skill": "tutor-simulado",
+  "started_at": "2026-07-12T23:23:55.732802+00:00",
+  "finished_at": "2026-07-13T00:21:06.767595+00:00",
+  "commit": "f6322602297301ec1caea458cd6e80f71b6026da",
+  "active_server": "b_p8_jaco",
+  "discipline": "Cálculo I",
+  "area": "Matemática",
+  "corpus_hash": "c8b7a2d7ab81e70f36575a1977f2a9ac935be4335ea7dfe05488c927c88fe165",
+  "model": "meta/llama-3.1-8b-instruct",
+  "provider": "nvidia",
+  "temperature": 0,
+  "seed": 202601,
+  "k": 5,
+  "filters": null,
+  "questions_total": 20,
+  "questions_executed": 20,
+  "technical_success_count": 20,
+  "technical_error_questions": [],
+  "question_refs": [
+    {
+      "question_id": "enade_2024_mat_q28",
+      "enade_year": "2024",
+      "question_number": "28",
+      "question_type": "multiple_choice",
+      "topic": "resolucao de problemas; educacao matematica",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q29",
+      "enade_year": "2024",
+      "question_number": "29",
+      "question_type": "multiple_choice",
+      "topic": "dizima periodica; calculadora; investigacao matematica",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q32",
+      "enade_year": "2024",
+      "question_number": "32",
+      "question_type": "multiple_choice",
+      "topic": "jogos matematicos; multiplicacao; planejamento pedagogico",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q33",
+      "enade_year": "2024",
+      "question_number": "33",
+      "question_type": "multiple_choice",
+      "topic": "estatistica; medidas de posicao; medidas de dispersao",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q35",
+      "enade_year": "2024",
+      "question_number": "35",
+      "question_type": "multiple_choice",
+      "topic": "estatistica; tratamento de dados; analise exploratoria",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q37",
+      "enade_year": "2024",
+      "question_number": "37",
+      "question_type": "multiple_choice",
+      "topic": "probabilidade; genetica; ensino medio",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q38",
+      "enade_year": "2024",
+      "question_number": "38",
+      "question_type": "multiple_choice",
+      "topic": "principio multiplicativo; contagem; ensino fundamental",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q45",
+      "enade_year": "2024",
+      "question_number": "45",
+      "question_type": "multiple_choice",
+      "topic": "inequacoes; intervalos reais; conjunto solucao",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q46",
+      "enade_year": "2024",
+      "question_number": "46",
+      "question_type": "multiple_choice",
+      "topic": "teoria dos numeros; divisores; numeros amigos",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q47",
+      "enade_year": "2024",
+      "question_number": "47",
+      "question_type": "multiple_choice",
+      "topic": "educacao inclusiva; geoplano; area e perimetro",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q48",
+      "enade_year": "2024",
+      "question_number": "48",
+      "question_type": "multiple_choice",
+      "topic": "matrizes; sistemas lineares; redes de trafego",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q49",
+      "enade_year": "2024",
+      "question_number": "49",
+      "question_type": "multiple_choice",
+      "topic": "equacoes do primeiro grau; axiomas dos numeros reais",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q53",
+      "enade_year": "2024",
+      "question_number": "53",
+      "question_type": "multiple_choice",
+      "topic": "metodologias ativas; sala de aula invertida; equacoes",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q55",
+      "enade_year": "2024",
+      "question_number": "55",
+      "question_type": "multiple_choice",
+      "topic": "fracoes; proporcionalidade; reservatorio",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q56",
+      "enade_year": "2024",
+      "question_number": "56",
+      "question_type": "multiple_choice",
+      "topic": "geometria plana; retangulo; perimetro",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q58",
+      "enade_year": "2024",
+      "question_number": "58",
+      "question_type": "multiple_choice",
+      "topic": "etnomatematica; educacao matematica; cultura",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q59",
+      "enade_year": "2024",
+      "question_number": "59",
+      "question_type": "multiple_choice",
+      "topic": "numeros irracionais; propriedades dos reais; investigacao",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q61",
+      "enade_year": "2024",
+      "question_number": "61",
+      "question_type": "multiple_choice",
+      "topic": "plano cartesiano; produto cartesiano; teorema fundamental da aritmetica",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q62",
+      "enade_year": "2024",
+      "question_number": "62",
+      "question_type": "multiple_choice",
+      "topic": "educacao inclusiva; sindrome de Down; materiais manipulativos",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2024_mat_q63",
+      "enade_year": "2024",
+      "question_number": "63",
+      "question_type": "multiple_choice",
+      "topic": "discalculia; divisao; materiais concretos",
+      "official_url": "2024_Matematica_PV_1.pdf"
+    }
+  ],
+  "session_ids": [
+    "6d14ec60-3b54-4427-9573-38f664cedad4"
+  ],
+  "same_session": true,
+  "disallowed_tool_calls": [],
+  "errors": [],
+  "artifact_sanitization": {
+    "reason": "Não republicar enunciados completos do ENADE nem texto integral de chunks.",
+    "responses_removed_fields": [
+      "prompt",
+      "citations[].text"
+    ],
+    "mcp_calls_replaced_fields": [
+      "arguments.query -> query_sha256/query_length"
+    ],
+    "technical_results_preserved": true
+  }
+}

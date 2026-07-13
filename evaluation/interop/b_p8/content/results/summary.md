@@ -24,5 +24,6 @@
 - `evaluation/interop/b_p8/content/results/objective_scores.csv`: resultado objetivo por questão
 - `evaluation/interop/b_p8/content/results/citation_evaluation.csv`: avaliação de citações por questão
 - `evaluation/interop/b_p8/content/results/summary.md`: resumo final
-- `evaluation/interop/b_p8/content/results/responses_sanitized.jsonl`: respostas recuperadas sem enunciados ENADE
-- `evaluation/interop/b_p8/content/results/run_recovered.json`: metadados da sessão recuperada e limitações
+- `evaluation/interop/b_p8/content/results/run.json`: metadados originais da execução
+- `evaluation/interop/b_p8/content/results/responses.jsonl`: respostas originais com campos proibidos sanitizados
+- `evaluation/interop/b_p8/content/results/mcp_calls.jsonl`: chamadas MCP originais com queries sanitizadas

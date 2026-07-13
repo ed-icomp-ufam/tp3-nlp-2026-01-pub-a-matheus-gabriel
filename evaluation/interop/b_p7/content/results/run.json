@@ -1,0 +1,207 @@
+{
+  "partner_id": "b_p7",
+  "config_path": "evaluation/interop/config/local/b_p7_gladson.json",
+  "student_id": "interop_b_p7_content",
+  "memory_path": "evaluation\\interop\\b_p7\\content\\results\\memory.sqlite",
+  "log_path": "evaluation\\interop\\b_p7\\content\\results\\tutor_runs.jsonl",
+  "output_path": "evaluation\\interop\\b_p7\\content\\results",
+  "questions_path": "evaluation/interop/b_p7/content/questions.csv",
+  "question_texts_path": "evaluation/interop/b_p7/content/local/question_texts.json",
+  "skill": "tutor-simulado",
+  "started_at": "2026-07-12T20:57:35.843149+00:00",
+  "finished_at": "2026-07-12T21:24:55.316784+00:00",
+  "commit": "f6322602297301ec1caea458cd6e80f71b6026da",
+  "active_server": "b_p7_gladson",
+  "discipline": "Contabilidade I",
+  "area": "Ciências Contábeis",
+  "corpus_hash": "3fb5657c4ed1f57036224553f6dea0770f6fddaf28d5bcb41b888e0802172ff6",
+  "model": "meta/llama-3.1-8b-instruct",
+  "provider": "nvidia",
+  "temperature": 0,
+  "seed": 202601,
+  "k": 5,
+  "filters": null,
+  "questions_total": 20,
+  "questions_executed": 20,
+  "technical_success_count": 20,
+  "technical_error_questions": [],
+  "question_refs": [
+    {
+      "question_id": "enade_2025_cc_q16",
+      "enade_year": "2025",
+      "question_number": "16",
+      "question_type": "multiple_choice",
+      "topic": "provisoes; passivos contingentes; CPC 25",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q17",
+      "enade_year": "2025",
+      "question_number": "17",
+      "question_type": "multiple_choice",
+      "topic": "regime de competencia; etica profissional; reconhecimento de despesas",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q18",
+      "enade_year": "2025",
+      "question_number": "18",
+      "question_type": "multiple_choice",
+      "topic": "valuation; fluxo de caixa descontado; demonstrativos contabeis",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q19",
+      "enade_year": "2025",
+      "question_number": "19",
+      "question_type": "multiple_choice",
+      "topic": "balanco patrimonial; demonstracao do resultado; classificacao contabel",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q20",
+      "enade_year": "2025",
+      "question_number": "20",
+      "question_type": "multiple_choice",
+      "topic": "contabilidade publica; execucao orcamentaria; liquidacao",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q21",
+      "enade_year": "2025",
+      "question_number": "21",
+      "question_type": "multiple_choice",
+      "topic": "contabilidade de custos; custeio ABC; direcionadores de custos",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q22",
+      "enade_year": "2025",
+      "question_number": "22",
+      "question_type": "multiple_choice",
+      "topic": "analise de dados; regressao linear; receitas e publicidade",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q23",
+      "enade_year": "2025",
+      "question_number": "23",
+      "question_type": "multiple_choice",
+      "topic": "analise das demonstracoes contabeis; rentabilidade; endividamento",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q24",
+      "enade_year": "2025",
+      "question_number": "24",
+      "question_type": "multiple_choice",
+      "topic": "contabilidade de custos; margem de contribuicao; fator limitante",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q25",
+      "enade_year": "2025",
+      "question_number": "25",
+      "question_type": "multiple_choice",
+      "topic": "contabilidade de custos; ponto de equilibrio; preco minimo",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q26",
+      "enade_year": "2025",
+      "question_number": "26",
+      "question_type": "multiple_choice",
+      "topic": "custeio por absorcao; custos indiretos; rateio",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q27",
+      "enade_year": "2025",
+      "question_number": "27",
+      "question_type": "multiple_choice",
+      "topic": "arbitragem; contratos; direito empresarial",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q28",
+      "enade_year": "2025",
+      "question_number": "28",
+      "question_type": "multiple_choice",
+      "topic": "depreciacao; imobilizado; lucro real",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q29",
+      "enade_year": "2025",
+      "question_number": "29",
+      "question_type": "multiple_choice",
+      "topic": "arrendamentos; CPC 06; regime de competencia",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q30",
+      "enade_year": "2025",
+      "question_number": "30",
+      "question_type": "multiple_choice",
+      "topic": "tributacao; imposto de renda pessoa fisica; conformidade fiscal",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q31",
+      "enade_year": "2025",
+      "question_number": "31",
+      "question_type": "multiple_choice",
+      "topic": "auditoria; relatorio com ressalvas; evidencia de auditoria",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q32",
+      "enade_year": "2025",
+      "question_number": "32",
+      "question_type": "multiple_choice",
+      "topic": "contabilidade gerencial; margem de seguranca; ponto de equilibrio",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q33",
+      "enade_year": "2025",
+      "question_number": "33",
+      "question_type": "multiple_choice",
+      "topic": "analise das demonstracoes contabeis; indicadores financeiros",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q34",
+      "enade_year": "2025",
+      "question_number": "34",
+      "question_type": "multiple_choice",
+      "topic": "planejamento financeiro; previdencia complementar; decisao de investimento",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    },
+    {
+      "question_id": "enade_2025_cc_q35",
+      "enade_year": "2025",
+      "question_number": "35",
+      "question_type": "multiple_choice",
+      "topic": "auditoria interna; controles internos; inteligencia artificial generativa",
+      "official_url": "2025_ciencias_contabeis_PV_1.pdf"
+    }
+  ],
+  "session_ids": [
+    "f8268717-f586-4164-8cfe-742ea55aa606"
+  ],
+  "same_session": true,
+  "disallowed_tool_calls": [],
+  "errors": [],
+  "artifact_sanitization": {
+    "reason": "Não republicar enunciados completos do ENADE nem texto integral de chunks.",
+    "responses_removed_fields": [
+      "prompt",
+      "citations[].text"
+    ],
+    "mcp_calls_replaced_fields": [
+      "arguments.query -> query_sha256/query_length"
+    ],
+    "technical_results_preserved": true
+  }
+}
