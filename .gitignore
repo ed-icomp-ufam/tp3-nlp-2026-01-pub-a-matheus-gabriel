@@ -42,7 +42,6 @@ evaluation/**/*_report.json
 evaluation/**/*_report.jsonl
 evaluation/**/*_report.md
 evaluation/**/report.json
-docs/reports/
 
 # === Fase 2: configs de interoperabilidade e estado local ===
 !evaluation/interop/
@@ -58,7 +57,6 @@ evaluation/**/memory.sqlite*
 
 # === Artefatos temporários de documentação ===
 tmp/
-relatorio/build/
 
 # === Pacote final de evidências da Fase 1 ===
 !evaluation/contract/check_contract_result.json

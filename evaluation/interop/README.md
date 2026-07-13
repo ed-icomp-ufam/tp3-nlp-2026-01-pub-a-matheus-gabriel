@@ -75,5 +75,5 @@ médica. Assim, os dois registros medem critérios distintos.
 - [métricas da discursiva](calculo2_b_g1/content/results/discursive_metrics.csv)
 - [avaliação assistida da discursiva](calculo2_b_g1/content/results/discursive_evaluation.csv)
 
-A análise comparativa mais extensa, incluindo os casos representativos de erro,
-está em [Compilação Geral da Fase 2](../../docs/fase2_compilacao_geral.md).
+A análise comparativa e os casos representativos de erro estão consolidados no
+`RELATORIO.pdf` da raiz.

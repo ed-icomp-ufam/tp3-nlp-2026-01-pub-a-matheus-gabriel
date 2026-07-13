@@ -26,8 +26,8 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 - [x] Regressão unitária de roteamento determinístico, sem LLM — _onde: evaluation/fixtures/routing_cases.json; evaluation/structural/test_intent_routing_cases.py_
 - [x] **Fase 2** — Suíte de Conteúdo ENADE (skill `tutor-simulado`) com os 2 agentes sorteados — _onde: evaluation/interop/b_p7/content/; evaluation/interop/b_p8/content/; mapa em evaluation/content/README.md_
 - [x] **Fase 2** — Suíte Estrutural (skill `tutor-explica`) em cada conexão — _onde: evaluation/interop/b_p7/structural/; evaluation/interop/b_p8/structural/_
-- [x] Relatório de interoperabilidade em `evaluation/interop/` (logs, tabelas, análise) — _onde: evaluation/interop/README.md; resumos e planilhas em evaluation/interop/b_p7/ e evaluation/interop/b_p8/; análise comparativa em docs/fase2_compilacao_geral.md_
-- [x] Análise de erros (3–5 casos) no relatório — _onde: RELATORIO.pdf, Seção 5; fonte em relatorio/relatorio.tex_
+- [x] Relatório de interoperabilidade em `evaluation/interop/` (logs, tabelas, análise) — _onde: evaluation/interop/README.md; resumos e planilhas em evaluation/interop/b_p7/, evaluation/interop/b_p8/ e evaluation/interop/calculo2_b_g1/_
+- [x] Análise de erros (3–5 casos) no relatório — _onde: RELATORIO.pdf, Seção 5_
 
 ## Reprodutibilidade (Seção 7)
 - [x] Decodificação determinística (`temperature=0`, greedy) — _onde: agent/llm.py::build_chat_model usa temperature=0_
@@ -37,7 +37,7 @@ relatório). O preenchimento é usado como guia na correção (Seção 6.7).
 ## Entregáveis gerais
 - [x] `README.md` com setup, execução e reprodução — _onde: README.md_
 - [x] `requirements.txt` com versões fixadas — _onde: requirements.txt; validado com pip install -r requirements.txt e pip check_
-- [x] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde: RELATORIO.pdf; fonte e figuras reproduzíveis em relatorio/_
+- [x] `RELATORIO.pdf` na raiz (máx. 8 páginas, formato SBC, texto selecionável) — _onde: RELATORIO.pdf_
 
 ## Bônus técnicos
 - [x] Comparação entre dois modelos base — _onde: evaluation/model_comparison/model_comparison_summary.md; resultados por modelo em evaluation/model_comparison/_
