@@ -1,0 +1,14 @@
+{
+  "_comentario": "Configuração da Fase 2 para o componente Cálculo II (B-G1). Requer o clone do parceiro ao lado deste repositório.",
+  "contract_version": "1.0",
+  "active_server": "calculo2-iem021",
+  "servers": [
+    {
+      "name": "calculo2-iem021",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "mcp_content"],
+      "cwd": "../tp3-trilha-b-calculo2"
+    }
+  ]
+}

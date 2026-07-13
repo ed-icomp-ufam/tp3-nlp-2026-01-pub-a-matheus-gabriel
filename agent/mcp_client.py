@@ -39,10 +39,15 @@ class ContentMCPClient:
         self.config: dict[str, Any] = {}
         self.active_server = ""
         self._client: MultiServerMCPClient | None = None
+        self._session_context: Any | None = None
+        self._session: Any | None = None
+        self._tools: dict[str, Any] = {}
         self._tool_names: set[str] = set()
         self.tool_calls: list[dict[str, Any]] = []
 
     async def connect(self) -> None:
+        if self._session is not None:
+            return
         if MultiServerMCPClient is None or load_mcp_tools is None:
             raise RuntimeError(
                 "Dependencias MCP ausentes. Instale requirements.txt antes de conectar a servidores MCP."
@@ -54,17 +59,35 @@ class ContentMCPClient:
             for server in self.config.get("servers", [])
         }
         self._client = MultiServerMCPClient(connections)
-        async with self._client.session(self.active_server) as session:
-            tools = await load_mcp_tools(session)
-        self._tool_names = {tool.name for tool in tools}
+        self._session_context = self._client.session(self.active_server)
+        try:
+            self._session = await self._session_context.__aenter__()
+            tools = await load_mcp_tools(self._session)
+        except Exception:
+            await self.close()
+            raise
+        self._tools = {tool.name: tool for tool in tools}
+        self._tool_names = set(self._tools)
         missing = ALLOWED_TOOLS - self._tool_names
         if missing:
+            available_tools = sorted(self._tool_names)
+            await self.close()
             raise MCPContractError(
                 f"Servidor MCP nao expoe tools obrigatorias: {sorted(missing)}",
                 tool="connect",
                 server=self.active_server,
-                detail={"available_tools": sorted(self._tool_names)},
+                detail={"available_tools": available_tools},
             )
+
+    async def close(self) -> None:
+        """Close the persistent MCP stdio session, if one is open."""
+        if self._session_context is not None:
+            await self._session_context.__aexit__(None, None, None)
+        self._session_context = None
+        self._session = None
+        self._tools = {}
+        self._tool_names = set()
+        self._client = None
 
     def clear_tool_calls(self) -> None:
         self.tool_calls.clear()
@@ -166,26 +189,22 @@ class ContentMCPClient:
                 tool=name,
                 server=self.active_server,
             )
-        if self._client is None:
+        if self._session is None:
             await self.connect()
-        assert self._client is not None
         started = time.perf_counter()
         record = {
             "tool": name,
             "server": self.active_server,
             "args": self._safe_args(args),
         }
-        async with self._client.session(self.active_server) as session:
-            assert load_mcp_tools is not None
-            tools = {tool.name: tool for tool in await load_mcp_tools(session)}
-            if name not in tools:
-                raise MCPContractError(
-                    f"Tool MCP nao disponivel no servidor ativo: {name}",
-                    tool=name,
-                    server=self.active_server,
-                    detail={"available_tools": sorted(tools)},
-                )
-            result = await tools[name].ainvoke(args)
+        if name not in self._tools:
+            raise MCPContractError(
+                f"Tool MCP nao disponivel no servidor ativo: {name}",
+                tool=name,
+                server=self.active_server,
+                detail={"available_tools": sorted(self._tools)},
+            )
+        result = await self._tools[name].ainvoke(args)
         try:
             data = self._decode_envelope(result, tool=name)
             record["ok"] = True

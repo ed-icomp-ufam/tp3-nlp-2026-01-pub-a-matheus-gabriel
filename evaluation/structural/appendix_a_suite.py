@@ -130,6 +130,7 @@ async def main() -> None:
             _append_jsonl(RUNS_PATH, record)
 
         memory_counts = store.table_counts()
+        await loop.client.close()
 
     report = _build_report(results, initial_session_id, memory_counts)
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

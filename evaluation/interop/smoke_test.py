@@ -149,7 +149,13 @@ async def run_smoke(
     except Exception as exc:  # noqa: BLE001 - smoke must always write diagnostics
         errors.append(_error_payload(exc))
     finally:
-        if hasattr(client, "_client"):
+        close = getattr(client, "close", None)
+        if callable(close):
+            try:
+                await close()
+            except Exception as exc:  # noqa: BLE001 - preserve diagnostics on shutdown
+                errors.append(_error_payload(exc))
+        elif hasattr(client, "_client"):
             client._client = None
         result["finished_at"] = utc_now()
         _write_artifacts(output_path, result, calls)

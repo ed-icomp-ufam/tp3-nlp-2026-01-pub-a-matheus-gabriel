@@ -113,6 +113,13 @@ async def run_structural_suite(
                 run["area"] = topics.get("area") or run["area"]
                 run["corpus_hash"] = state.get("corpus_hash") or topics.get("corpus_hash") or run["corpus_hash"]
 
+    close = getattr(getattr(loop, "client", None), "close", None)
+    if callable(close):
+        try:
+            await close()
+        except Exception as exc:  # noqa: BLE001 - preserve artifacts on shutdown
+            errors.append(_error_payload(exc))
+
     run["items_executed"] = len(responses)
     run["session_ids"] = sorted({str(item.get("session_id")) for item in responses if item.get("session_id")})
     run["same_session"] = len(run["session_ids"]) == 1 and bool(run["session_ids"])
