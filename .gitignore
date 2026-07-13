@@ -52,6 +52,8 @@ docs/reports/
 !evaluation/interop/config/*.example.json
 evaluation/interop/config/local/
 evaluation/interop/config/local/**
+evaluation/interop/*/content/local/
+evaluation/interop/*/content/local/**
 
 # === Pacote final de evidências da Fase 1 ===
 !evaluation/contract/check_contract_result.json

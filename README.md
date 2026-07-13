@@ -223,6 +223,64 @@ sessao conversacional e com a skill `tutor-explica`. Ele grava:
 O arquivo `evaluation_template.csv` fica sem notas automaticas; a avaliacao
 manual deve ser preenchida depois por avaliadores humanos.
 
+### Suite de Conteudo ENADE - B-P7
+
+O catalogo versionavel das questoes fica em:
+
+```text
+evaluation/interop/b_p7/content/questions.csv
+```
+
+Formato esperado:
+
+```text
+question_id,enade_year,question_number,question_type,official_url,official_answer,official_answer_reference,topic,included,notes
+```
+
+Use `question_type=multiple_choice` para objetivas e `question_type=discursive`
+para discursivas. O catalogo nao deve conter o enunciado integral da questao.
+Para questoes objetivas, preencha `official_answer`. Para discursivas, preencha
+`official_answer_reference` com a referencia ao padrao oficial. Todas as questoes
+incluidas precisam de `official_url`.
+
+Os textos completos das questoes devem ficar apenas em arquivo local ignorado
+pelo Git:
+
+```text
+evaluation/interop/b_p7/content/local/question_texts.json
+```
+
+Formato aceito:
+
+```json
+{
+  "q2022_01": "Texto completo da questao, com alternativas quando houver.",
+  "q2022_02": {
+    "text": "Texto completo da questao discursiva."
+  }
+}
+```
+
+Depois de preencher entre 20 e 30 questoes incluidas no catalogo e seus textos
+locais correspondentes, execute:
+
+```powershell
+python -m evaluation.interop.run_content `
+  --config "evaluation/interop/config/local/b_p7_gladson.json" `
+  --partner-id "b_p7" `
+  --student-id "interop_b_p7_content" `
+  --questions "evaluation/interop/b_p7/content/questions.csv" `
+  --question-texts "evaluation/interop/b_p7/content/local/question_texts.json" `
+  --output "evaluation/interop/b_p7/content/results" `
+  --memory "evaluation/interop/b_p7/content/results/memory.sqlite" `
+  --log-path "evaluation/interop/b_p7/content/results/tutor_runs.jsonl"
+```
+
+O runner grava `run.json`, `responses.jsonl`, `mcp_calls.jsonl`,
+`objective_scores.csv`, `discursive_evaluation_template.csv`,
+`citation_evaluation_template.csv` e `summary.md`. Os templates humanos ficam
+vazios para preenchimento manual posterior.
+
 ## Validação da Fase 1
 
 ### Regressão unitária de roteamento
